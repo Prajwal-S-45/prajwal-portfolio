@@ -1,0 +1,307 @@
+export const portfolioData = {
+  personal: {
+    name: "Prajwal S A",
+    title: "Software Developer & Java Full Stack Developer",
+    subtitle: "B.Tech Computer Science and Engineering Student at REVA University",
+    location: "Bengaluru, Karnataka, India",
+    status: "Available for Software Engineering & Full Stack Roles",
+    bio: [
+      "I am an enthusiastic Computer Science undergraduate at REVA University with a strong foundation in Java, Backend Architectures, and Full Stack Development.",
+      "Passionate about building robust web applications, optimizing database queries, and solving algorithmic problems. My technical toolkit spans Java, Python, JavaScript, React, Node.js, and relational databases like MySQL.",
+      "I focus on writing clean, scalable, and well-structured code, turning complex system requirements into seamless digital experiences."
+    ],
+    socials: {
+      github: "https://github.com/",
+      linkedin: "https://linkedin.com/in/",
+      leetcode: "https://leetcode.com/",
+      hackerrank: "https://hackerrank.com/",
+      email: "mailto:contact.prajwalsa@gmail.com"
+    },
+    quickStats: [
+      { label: "Core Foundation", value: "Java & OOP" },
+      { label: "Institution", value: "REVA University" },
+      { label: "Major", value: "B.Tech CSE" },
+      { label: "Focus Areas", value: "Full Stack & Backend" }
+    ]
+  },
+
+  skills: {
+    categories: [
+      {
+        name: "Programming Languages",
+        icon: "Code",
+        skills: [
+          { name: "Java", level: "Advanced", badge: "Core Strength", experience: "Object-Oriented Programming, Collections, Multithreading, Core & Advanced Java" },
+          { name: "Python", level: "Proficient", badge: "Problem Solving", experience: "Scripting, Data Structures, Automation & Algorithm Implementation" },
+          { name: "JavaScript (ES6+)", level: "Proficient", badge: "Modern Web", experience: "Asynchronous Programming, DOM, Promises, Async/Await, Modular JS" },
+          { name: "SQL", level: "Proficient", badge: "Databases", experience: "Complex Queries, Joins, Indexing, Schema Design & Optimization" }
+        ]
+      },
+      {
+        name: "Frontend Development",
+        icon: "Layout",
+        skills: [
+          { name: "React.js", level: "Proficient", badge: "Modern UI", experience: "Hooks, Component Lifecycle, State Management, Virtual DOM" },
+          { name: "HTML5 & Semantic Web", level: "Advanced", badge: "Structure", experience: "Semantic Elements, Accessibility, Web Standards, Clean SEO Markup" },
+          { name: "CSS3 & Modern Layouts", level: "Advanced", badge: "Styling", experience: "Flexbox, CSS Grid, Custom Properties, Glassmorphism, Responsive Design" },
+          { name: "Framer Motion", level: "Intermediate", badge: "Interactions", experience: "Fluid Transitions, Scroll Triggers, Keyframes, Micro-animations" }
+        ]
+      },
+      {
+        name: "Backend & Databases",
+        icon: "Server",
+        skills: [
+          { name: "Java Backend / Servlets / Spring Basics", level: "Proficient", badge: "Server Side", experience: "MVC Architecture, RESTful API design, Request-Response cycles" },
+          { name: "Node.js & Express", level: "Proficient", badge: "API Services", experience: "REST APIs, Middleware, Routing, Server-Side Logic" },
+          { name: "MySQL", level: "Proficient", badge: "RDBMS", experience: "Relational Modeling, Foreign Keys, Stored Procedures, Normalization" },
+          { name: "Database Design", level: "Proficient", badge: "Architecture", experience: "Entity-Relationship (ER) Modeling, Integrity Constraints, ACID Properties" }
+        ]
+      },
+      {
+        name: "Tools, Systems & Concepts",
+        icon: "Cpu",
+        skills: [
+          { name: "Git & GitHub", level: "Proficient", badge: "Version Control", experience: "Branching, Collaboration, Pull Requests, Code Reviews" },
+          { name: "Data Structures & Algorithms", level: "Proficient", badge: "Problem Solving", experience: "Arrays, Linked Lists, Stacks, Queues, Trees, Recursion, Sorting" },
+          { name: "VS Code & IntelliJ IDEA", level: "Advanced", badge: "Development IDEs", experience: "Debugging, Profiling, Build Tools, Extensions" },
+          { name: "Postman", level: "Proficient", badge: "API Testing", experience: "API Validation, Request Payloads, Response Parsing" }
+        ]
+      }
+    ]
+  },
+
+  techStack: [
+    { name: "Java", category: "Languages", icon: "FaJava", color: "#f89820", description: "Primary object-oriented language for enterprise applications and algorithm solving." },
+    { name: "Python", category: "Languages", icon: "FaPython", color: "#3776ab", description: "Versatile language for scripting, algorithmic problem solving, and prototyping." },
+    { name: "JavaScript", category: "Languages", icon: "FaJs", color: "#f7df1e", description: "Core language for building interactive, asynchronous web interfaces." },
+    { name: "React.js", category: "Frontend", icon: "FaReact", color: "#61dafb", description: "Declarative, component-driven UI library for building dynamic single-page applications." },
+    { name: "Node.js", category: "Backend", icon: "FaNodeJs", color: "#68a063", description: "Event-driven runtime for building fast and scalable server-side REST APIs." },
+    { name: "MySQL", category: "Databases", icon: "SiMysql", color: "#00758f", description: "Robust relational database management system for structured data persistence." },
+    { name: "HTML5", category: "Frontend", icon: "FaHtml5", color: "#e34f26", description: "Semantic web standard for structuring clean, accessible user interfaces." },
+    { name: "CSS3", category: "Frontend", icon: "FaCss3Alt", color: "#1572b6", description: "Modern styling, responsive layouts, CSS variables, and bespoke design systems." },
+    { name: "Git", category: "Tools", icon: "FaGitAlt", color: "#f05032", description: "Distributed version control system for tracking changes and collaborative coding." },
+    { name: "GitHub", category: "Tools", icon: "FaGithub", color: "#ffffff", description: "Platform for code hosting, version management, and open-source collaboration." },
+    { name: "Postman", category: "Tools", icon: "SiPostman", color: "#ff6c37", description: "Essential tool for testing, debugging, and documenting RESTful APIs." }
+  ],
+
+  projects: [
+    {
+      id: "hospital-management-system",
+      title: "Smart Hospital & Patient Care Management System",
+      category: "Full Stack Java",
+      featured: true,
+      description: "A comprehensive hospital management platform designed to automate patient registrations, doctor appointment scheduling, medical record tracking, and billing workflows with role-based access control.",
+      architecture: "Java MVC / Servlets & JSP / MySQL / Glassmorphic Web UI",
+      tags: ["Java", "MySQL", "JDBC", "HTML5/CSS3", "JavaScript", "MVC Architecture"],
+      highlights: [
+        "Architected relational schema in MySQL with strict integrity constraints for patients, doctors, and appointments.",
+        "Implemented secure role-based authentication separating Admin, Doctor, and Patient views.",
+        "Engineered automated appointment scheduling logic preventing double-booking and time-slot conflicts.",
+        "Built responsive UI featuring clean modern data tables and appointment status dashboards."
+      ],
+      githubUrl: "https://github.com/",
+      liveUrl: null,
+      status: "Completed Project"
+    },
+    {
+      id: "ecommerce-web-platform",
+      title: "Modern E-Commerce Store & Inventory Engine",
+      category: "Full Stack Web",
+      featured: true,
+      description: "A dynamic full-stack e-commerce web application featuring a product catalog with search, categorization, interactive shopping cart, order checkout simulation, and administrative inventory controls.",
+      architecture: "React.js / Node.js & Express / MySQL REST API / CSS3",
+      tags: ["React.js", "Node.js", "Express", "MySQL", "REST APIs", "Modern CSS"],
+      highlights: [
+        "Developed modular React components with client-side state for persistent cart storage and instant updates.",
+        "Designed RESTful endpoints in Node.js/Express for product listing, pagination, and order processing.",
+        "Integrated MySQL queries for category filtering, stock tracking, and relational order item records.",
+        "Engineered smooth glassmorphism product cards with interactive hover effects and responsive grid layouts."
+      ],
+      githubUrl: "https://github.com/",
+      liveUrl: null,
+      status: "Completed Project"
+    },
+    {
+      id: "student-academic-portal",
+      title: "Student Academic Performance & Attendance Tracker",
+      category: "Java & Database",
+      featured: true,
+      description: "An academic tracking solution allowing educators and students to log course marks, track real-time attendance percentages, calculate GPA/SGPA, and generate performance summaries.",
+      architecture: "Java / MySQL / JDBC / Custom Responsive Web Interface",
+      tags: ["Java", "MySQL", "JDBC", "Database Design", "Full Stack"],
+      highlights: [
+        "Created an intuitive computation engine for multi-semester grades, credit weights, and attendance thresholds.",
+        "Utilized JDBC connection pooling for optimized, concurrent relational database read/write queries.",
+        "Designed an interactive student dashboard highlighting subject-wise breakdown and attendance alerts.",
+        "Implemented data validation to eliminate grading discrepancies and safeguard record accuracy."
+      ],
+      githubUrl: "https://github.com/",
+      liveUrl: null,
+      status: "Completed Project"
+    },
+    {
+      id: "task-management-dashboard",
+      title: "Kanban Task Management & Workflow Tracker",
+      category: "Frontend & State Management",
+      featured: false,
+      description: "A sleek, responsive task management application built with React and custom CSS, providing drag-and-drop task workflows, prioritization flags, deadline counters, and local persistence.",
+      architecture: "React.js / Custom CSS / LocalStorage / Framer Motion",
+      tags: ["React.js", "Framer Motion", "JavaScript", "Custom CSS", "UI/UX"],
+      highlights: [
+        "Engineered interactive Kanban columns (To-Do, In-Progress, Completed) with smooth layout transitions.",
+        "Implemented local storage synchronization for seamless offline persistence between sessions.",
+        "Crafted custom micro-interactions and dark-themed glassmorphic aesthetic with high contrast readability."
+      ],
+      githubUrl: "https://github.com/",
+      liveUrl: null,
+      status: "Completed Project"
+    }
+  ],
+
+  education: [
+    {
+      institution: "REVA University",
+      degree: "Bachelor of Technology (B.Tech)",
+      field: "Computer Science and Engineering",
+      period: "2021 – 2025 (Expected)",
+      location: "Bengaluru, Karnataka",
+      description: "Pursuing rigorous undergraduate coursework in core computer science, software engineering principles, algorithms, and full-stack development methodologies.",
+      coursework: [
+        "Object Oriented Programming (Java/C++)",
+        "Data Structures and Algorithms",
+        "Database Management Systems (DBMS)",
+        "Operating Systems & Computer Networks",
+        "Software Engineering & Agile Methodologies",
+        "Web Technologies & Full Stack Development"
+      ],
+      highlights: [
+        "Active member of departmental technical coding forums and project clubs.",
+        "Participated in hands-on technical workshops covering modern web frameworks and backend systems.",
+        "Consistently engaged in laboratory practicals spanning Java programming, MySQL database querying, and web application design."
+      ]
+    },
+    {
+      institution: "Pre-University College",
+      degree: "Pre-University Course (PUC / 12th Grade)",
+      field: "PCMB (Physics, Chemistry, Mathematics, Biology/CS)",
+      period: "2019 – 2021",
+      location: "Karnataka, India",
+      description: "Completed higher secondary education with a strong academic focus on analytical mathematics, physical sciences, and logical problem solving.",
+      coursework: ["Mathematics", "Physics", "Chemistry", "Logical Reasoning"],
+      highlights: ["Developed a strong mathematical and algorithmic foundation supporting analytical engineering coursework."]
+    }
+  ],
+
+  journey: [
+    {
+      year: "2021",
+      title: "Foundations in Computing & Algorithmic Logic",
+      subtitle: "REVA University Enrollment",
+      description: "Commenced B.Tech in Computer Science and Engineering. Mastered programming fundamentals, discrete mathematics, and structured logic in C and Java.",
+      tag: "Academic Milestone"
+    },
+    {
+      year: "2022",
+      title: "Deep Dive into Java & Relational Databases",
+      subtitle: "Core Engineering Concepts",
+      description: "Strengthened Object-Oriented Programming (OOP) paradigms with Java. Mastered relational database design, SQL query optimization, and normalization techniques.",
+      tag: "Technical Depth"
+    },
+    {
+      year: "2023",
+      title: "Web Technologies & Full Stack Architectures",
+      subtitle: "Hands-on Project Development",
+      description: "Expanded into modern frontend and backend development with JavaScript (ES6+), React.js, and Node.js. Built end-to-end database-driven applications connecting Java and web backends to MySQL.",
+      tag: "Full Stack Growth"
+    },
+    {
+      year: "2024 - Present",
+      title: "Advanced Problem Solving & System Readiness",
+      subtitle: "Industry Preparation & Applied Engineering",
+      description: "Focusing on building high-performance portfolio applications, practicing competitive problem solving on LeetCode/HackerRank, and refining clean code architectures for scalable enterprise software roles.",
+      tag: "Current Focus"
+    }
+  ],
+
+  certifications: [
+    {
+      title: "Java Programming & Object-Oriented Principles",
+      issuer: "Technical Training & Online Coursework",
+      date: "Verified",
+      skills: ["Java", "OOP", "Collections", "Exception Handling"],
+      credentialUrl: "#"
+    },
+    {
+      title: "Full Stack Web Development Foundations",
+      issuer: "Online Learning Platform",
+      date: "Verified",
+      skills: ["HTML5", "CSS3", "JavaScript", "React.js"],
+      credentialUrl: "#"
+    },
+    {
+      title: "Database Management Systems & SQL Fundamentals",
+      issuer: "Academic & Professional Training",
+      date: "Verified",
+      skills: ["MySQL", "Relational Modeling", "Joins", "Schema Design"],
+      credentialUrl: "#"
+    },
+    {
+      title: "Python for Problem Solving & Algorithmic Thinking",
+      issuer: "Online Learning Course",
+      date: "Verified",
+      skills: ["Python", "Data Structures", "Algorithms"],
+      credentialUrl: "#"
+    }
+  ],
+
+  codingProfiles: [
+    {
+      platform: "LeetCode",
+      username: "prajwal_sa",
+      focus: "Data Structures & Algorithms",
+      metrics: "Active Problem Solver",
+      description: "Practicing algorithmic problems across Arrays, Strings, HashMaps, Linked Lists, and Tree Traversal in Java & Python.",
+      url: "https://leetcode.com/",
+      color: "#ffa116",
+      icon: "SiLeetcode"
+    },
+    {
+      platform: "GitHub",
+      username: "prajwalsa",
+      focus: "Code Repositories & Open Source",
+      metrics: "Repositories & Projects",
+      description: "Hosting personal projects, academic source code, Java full-stack applications, and experimental web builds.",
+      url: "https://github.com/",
+      color: "#f0f6fc",
+      icon: "FaGithub"
+    },
+    {
+      platform: "HackerRank",
+      username: "prajwal_sa",
+      focus: "Java & Problem Solving Proficiency",
+      metrics: "Badges & Solved Challenges",
+      description: "Demonstrating verified proficiency in Core Java, Problem Solving fundamentals, and SQL database queries.",
+      url: "https://hackerrank.com/",
+      color: "#2ec866",
+      icon: "SiHackerrank"
+    },
+    {
+      platform: "GeeksforGeeks",
+      username: "prajwalsa",
+      focus: "Core CS Fundamentals & Practice",
+      metrics: "Practice Exercises",
+      description: "Reviewing computer science core topics including DBMS, Operating Systems, OOP concepts, and standard DSA patterns.",
+      url: "https://geeksforgeeks.org/",
+      color: "#2f8d46",
+      icon: "SiGeeksforgeeks"
+    }
+  ],
+
+  contact: {
+    email: "contact.prajwalsa@gmail.com",
+    location: "Bengaluru, Karnataka, India",
+    university: "REVA University, Bengaluru",
+    availability: "Actively seeking Full-Time / Internship roles in Software Engineering & Java Full Stack Development.",
+    messageNotice: "Feel free to reach out via the form below or directly through email. All inquiries will receive a timely response."
+  }
+};

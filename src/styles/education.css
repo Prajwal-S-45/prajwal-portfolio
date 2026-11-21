@@ -1,0 +1,194 @@
+.education-section {
+  position: relative;
+}
+
+.education-cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.education-card {
+  padding: 34px;
+}
+
+.primary-degree-card {
+  border-color: rgba(0, 240, 255, 0.25);
+  background: linear-gradient(180deg, rgba(14, 22, 45, 0.75) 0%, rgba(8, 13, 28, 0.85) 100%);
+}
+
+.edu-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.edu-institution-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.edu-icon-bubble {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.edu-institution-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.edu-degree-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.edu-field {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.edu-meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.edu-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: rgba(14, 22, 45, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+}
+
+.meta-icon {
+  color: var(--accent-cyan);
+}
+
+.edu-description {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+
+/* Coursework */
+.edu-coursework-section {
+  margin-bottom: 20px;
+}
+
+.coursework-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.cw-icon {
+  color: var(--accent-purple);
+}
+
+.coursework-pills-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.course-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.course-pill:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+/* Highlights */
+.edu-highlights-box {
+  background: rgba(14, 20, 38, 0.45);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+}
+
+.edu-highlights-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.award-icon {
+  color: var(--accent-amber);
+}
+
+.edu-highlights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edu-highlights-list li {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.5;
+}
+
+.edu-highlights-list li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--accent-cyan);
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .education-card {
+    padding: 22px;
+  }
+}

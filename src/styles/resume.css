@@ -1,0 +1,258 @@
+.resume-section {
+  position: relative;
+}
+
+.resume-outer-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.resume-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.resume-status-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+}
+
+.pulse-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+.resume-button-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Resume Sheet Card */
+.resume-sheet-card {
+  padding: 44px;
+  background: rgba(8, 14, 32, 0.9);
+  border: 1px solid rgba(99, 130, 201, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 24px;
+  border-bottom: 2px solid rgba(0, 240, 255, 0.3);
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.doc-name {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.doc-role {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  margin-bottom: 4px;
+}
+
+.doc-university {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.doc-contact-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.doc-section {
+  margin-bottom: 24px;
+}
+
+.doc-section:last-child {
+  margin-bottom: 0;
+}
+
+.doc-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-family: var(--font-mono);
+  color: #93c5fd;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.doc-icon {
+  color: var(--accent-cyan);
+}
+
+.doc-text {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+
+.doc-skills-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skill-line {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.skill-line strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.doc-projects-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.doc-project-entry {
+  padding: 12px 16px;
+  background: rgba(14, 20, 38, 0.5);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--accent-cyan);
+}
+
+.proj-head-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.proj-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.proj-cat {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-purple);
+}
+
+.proj-sub-tech {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.proj-desc-short {
+  font-size: 0.86rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.doc-edu-entry {
+  margin-bottom: 10px;
+}
+
+.edu-head-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.edu-school {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.edu-time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+}
+
+.edu-major {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .ambient-background, .navbar-header, .portfolio-footer, .scroll-to-top-btn, .resume-controls-bar {
+    display: none !important;
+  }
+  .resume-section {
+    padding: 0 !important;
+  }
+  .resume-sheet-card {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .doc-name, .proj-name, .edu-school, .skill-line strong {
+    color: #000000 !important;
+  }
+  .doc-role, .doc-section-title, .edu-time, .doc-icon {
+    color: #2563eb !important;
+  }
+  .doc-text, .skill-line, .proj-desc-short, .edu-major, .doc-university, .doc-contact-meta {
+    color: #374151 !important;
+  }
+  .doc-project-entry {
+    background: #f9fafb !important;
+    border-left-color: #2563eb !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .resume-sheet-card {
+    padding: 24px;
+  }
+  .doc-contact-meta {
+    text-align: left;
+  }
+}

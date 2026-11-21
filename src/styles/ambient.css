@@ -1,0 +1,68 @@
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background-color: var(--bg-primary);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.28;
+  will-change: transform;
+}
+
+.orb-cyan {
+  width: 520px;
+  height: 520px;
+  top: 5%;
+  left: 15%;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.7) 0%, rgba(56, 189, 248, 0.2) 65%, transparent 100%);
+}
+
+.orb-purple {
+  width: 580px;
+  height: 580px;
+  top: 40%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.65) 0%, rgba(139, 92, 246, 0.2) 70%, transparent 100%);
+}
+
+.orb-blue {
+  width: 480px;
+  height: 480px;
+  bottom: 10%;
+  left: 30%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(37, 99, 235, 0.15) 70%, transparent 100%);
+}
+
+.ambient-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 40%, black 20%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 50% 40%, black 20%, transparent 85%);
+}
+
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 50%, rgba(4, 7, 17, 0.7) 100%);
+}
+
+@media (max-width: 768px) {
+  .orb-cyan, .orb-purple, .orb-blue {
+    width: 300px;
+    height: 300px;
+    filter: blur(80px);
+    opacity: 0.22;
+  }
+}

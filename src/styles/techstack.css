@@ -1,0 +1,121 @@
+.tech-stack-section {
+  position: relative;
+}
+
+.tech-filter-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.filter-tab-btn {
+  position: relative;
+  padding: 8px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  background: rgba(14, 22, 45, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-tab-btn:hover {
+  color: #ffffff;
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+.filter-tab-btn.active {
+  color: #ffffff;
+  font-weight: 600;
+  border-color: transparent;
+}
+
+.tab-active-indicator {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  z-index: -1;
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.4);
+}
+
+.filter-tab-btn.active .tab-active-indicator {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.8) 0%, rgba(139, 92, 246, 0.8) 100%);
+}
+
+.tech-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.tech-tile-card {
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  height: 100%;
+}
+
+.tech-icon-container {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  transition: transform var(--transition-normal);
+}
+
+.tech-tile-card:hover .tech-icon-container {
+  transform: scale(1.1) rotate(4deg);
+}
+
+.tech-tile-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.tech-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.tech-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tech-cat-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.tech-desc {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .tech-stack-grid {
+    grid-template-columns: 1fr;
+  }
+}

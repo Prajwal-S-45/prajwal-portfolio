@@ -1,0 +1,164 @@
+.journey-section {
+  position: relative;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* Vertical Spine */
+.timeline-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 240, 255, 0.2) 0%,
+    rgba(0, 240, 255, 0.8) 30%,
+    rgba(139, 92, 246, 0.8) 70%,
+    rgba(139, 92, 246, 0.2) 100%
+  );
+  transform: translateX(-50%);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.timeline-nodes-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: relative;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.item-left {
+  justify-content: flex-start;
+}
+
+.item-right {
+  justify-content: flex-end;
+}
+
+.timeline-card-wrapper {
+  width: calc(50% - 40px);
+}
+
+/* Node Dot */
+.timeline-node-dot {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid var(--accent-cyan);
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px var(--accent-cyan);
+}
+
+.dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+}
+
+.item-right .timeline-node-dot {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 16px var(--accent-purple);
+}
+
+.item-right .dot-inner {
+  background: var(--accent-purple);
+}
+
+/* Card Content */
+.journey-card {
+  padding: 28px;
+}
+
+.journey-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.journey-year-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.year-icon {
+  font-size: 0.8rem;
+}
+
+.journey-tag-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.journey-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.journey-subtitle {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #93c5fd;
+  margin-bottom: 12px;
+}
+
+.journey-description {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .timeline-spine {
+    left: 20px;
+  }
+
+  .timeline-node-dot {
+    left: 20px;
+  }
+
+  .timeline-card-wrapper {
+    width: calc(100% - 50px);
+    margin-left: 50px;
+  }
+
+  .item-left, .item-right {
+    justify-content: flex-start;
+  }
+}
