@@ -26,7 +26,7 @@ import { portfolioData } from '../data/portfolioData';
 import { fadeInUp, staggerContainer } from '../utils/motionVariants';
 import '../styles/skills.css';
 
-// Map icon strings to React Icons
+// Map icon identifiers to React Icons
 const iconMap = {
   FaJava: <FaJava />,
   FaPython: <FaPython />,
@@ -64,11 +64,11 @@ const TechnicalSkills = () => {
         <SectionHeading
           badge="Technical Proficiency"
           title="Technical"
-          highlight="Skills & Stack"
-          subtitle="A categorized overview of core programming languages, web technologies, backend frameworks, and engineering tools applied across real projects."
+          highlight="Skills"
+          subtitle="Core programming languages, frontend tools, backend frameworks, databases, and developer environments."
         />
 
-        {/* Bento Grid Layout: 2 Featured cards on Top + 3 Cards on Bottom */}
+        {/* Bento Grid: 2 Top Cards + 3 Bottom Cards */}
         <motion.div
           className="skills-bento-grid"
           variants={staggerContainer}
@@ -76,7 +76,7 @@ const TechnicalSkills = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
         >
-          {categories.map((cat, index) => (
+          {categories.map((cat) => (
             <motion.div
               key={cat.id}
               variants={fadeInUp}
@@ -86,7 +86,7 @@ const TechnicalSkills = () => {
                 glowColor={cat.glowColor || 'cyan'}
                 className="skills-bento-card"
               >
-                {/* Subtle Card Top Gradient Accent Line */}
+                {/* Top Subtle Gradient Accent Line */}
                 <div className={`card-accent-line line-${cat.glowColor || 'cyan'}`} />
 
                 {/* Category Header */}
@@ -100,44 +100,29 @@ const TechnicalSkills = () => {
                       <span className="category-badge-pill">{cat.badge}</span>
                     </div>
                   </div>
-                  <span className="category-items-count">
-                    {cat.skills.length} Technologies
-                  </span>
                 </div>
 
-                <p className="category-summary-text">{cat.description}</p>
-
-                {/* Skill Items List */}
-                <div className="bento-skills-list">
+                {/* Direct Skills Badges / Chips Grid (Names & Icons Only) */}
+                <div className="skills-chips-grid">
                   {cat.skills.map((skill) => (
                     <motion.div
                       key={skill.name}
-                      className="skill-bento-tile"
-                      whileHover={{ y: -3, scale: 1.01 }}
+                      className="skill-chip"
+                      whileHover={{ scale: 1.04, y: -2 }}
+                      whileTap={{ scale: 0.98 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <div className="skill-tile-top">
-                        <div className="skill-name-cluster">
-                          <span
-                            className="skill-icon-wrap"
-                            style={{
-                              color: skill.color,
-                              backgroundColor: `${skill.color}18`,
-                              borderColor: `${skill.color}35`
-                            }}
-                          >
-                            {iconMap[skill.icon] || <FaCode />}
-                          </span>
-                          <h4 className="skill-name-text">{skill.name}</h4>
-                        </div>
-                        <span className="skill-status-tag">
-                          {skill.status}
-                        </span>
-                      </div>
-
-                      <p className="skill-narrative-desc">
-                        {skill.description}
-                      </p>
+                      <span
+                        className="skill-chip-icon"
+                        style={{
+                          color: skill.color,
+                          backgroundColor: `${skill.color}15`,
+                          borderColor: `${skill.color}35`
+                        }}
+                      >
+                        {iconMap[skill.icon] || <FaCode />}
+                      </span>
+                      <span className="skill-chip-name">{skill.name}</span>
                     </motion.div>
                   ))}
                 </div>
