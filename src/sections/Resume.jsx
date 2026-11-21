@@ -9,8 +9,9 @@ import { fadeInUp } from '../utils/motionVariants';
 import '../styles/resume.css';
 
 const Resume = () => {
-  const { personal, education, projects, skills } = portfolioData;
+  const { personal, education, projects, skills, contact } = portfolioData;
   const [copied, setCopied] = useState(false);
+  const emailAddress = contact?.email || personal?.socials?.email?.replace('mailto:', '') || 'contact.prajwalsa@gmail.com';
 
   const handlePrint = () => {
     window.print();
@@ -18,10 +19,10 @@ const Resume = () => {
 
   const handleCopyText = () => {
     const resumeText = `
-${personal.name.toUpperCase()}
+${(personal.fullName || personal.name).toUpperCase()}
 ${personal.title}
 Location: ${personal.location}
-Contact: ${personal.contact.email}
+Contact: ${emailAddress}
 Education: B.Tech Computer Science & Engineering - REVA University
 
 SUMMARY:
@@ -104,7 +105,7 @@ ${education.map(e => `* ${e.institution} - ${e.degree} in ${e.field} (${e.period
                 </div>
                 <div className="doc-contact-meta">
                   <span>{personal.location}</span>
-                  <span>{personal.contact.email}</span>
+                  <span>{emailAddress}</span>
                   <span>LinkedIn &bull; GitHub</span>
                 </div>
               </div>

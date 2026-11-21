@@ -5,6 +5,9 @@ export const portfolioData = {
     title: "Java Full Stack Developer | Software Developer",
     subtitle: "B.Tech Computer Science and Engineering Student at REVA University",
     location: "Bengaluru, Karnataka, India",
+    contact: {
+      email: "contact.prajwalsa@gmail.com"
+    },
     // Configurable availability: set configured: true/false
     availability: {
       configured: true, // Set to false to disable claiming availability
