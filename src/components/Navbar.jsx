@@ -1,18 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBars, FaTimes, FaFileAlt } from 'react-icons/fa';
-import Button from './Button';
+import { FaFileAlt, FaExternalLinkAlt } from 'react-icons/fa';
 import '../styles/navbar.css';
 
 const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Tech Stack', href: '#tech-stack' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Education', href: '#education' },
-  { name: 'Journey', href: '#journey' },
-  { name: 'Profiles', href: '#coding-profiles' },
-  { name: 'Contact', href: '#contact' }
+  { name: 'Home', href: '#hero', id: 'hero' },
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Skills', href: '#skills', id: 'skills' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Journey', href: '#journey', id: 'journey' },
+  { name: 'Contact', href: '#contact', id: 'contact' }
 ];
 
 const Navbar = () => {
@@ -20,70 +17,91 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
+  // Track scroll position to update sticky background and active section
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      // Toggle darker glassmorphism background when scrolled past 30px
+      if (window.scrollY > 30) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
 
-      // Section spy
-      const sections = ['hero', 'about', 'skills', 'tech-stack', 'projects', 'education', 'journey', 'coding-profiles', 'contact'];
-      const scrollPosition = window.scrollY + 200;
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
+      // Scroll Spy for active section indicator
+      const scrollPosition = window.scrollY + 160;
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
         if (el) {
           const top = el.offsetTop;
           const height = el.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
+            setActiveSection(item.id);
             break;
           }
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (e, href) => {
+  // Smooth scroll handler with offset calculation for floating navbar
+  const handleNavClick = (e, href, id) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+
     const targetEl = document.querySelector(href);
     if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'smooth' });
+      const navOffset = 88;
+      const elementPosition = targetEl.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+      setActiveSection(id);
     }
   };
 
   return (
-    <header className={`navbar-header ${scrolled ? 'scrolled' : ''}`}>
-      <div className="container navbar-container">
-        {/* Brand Logo */}
-        <a href="#hero" className="navbar-logo" onClick={(e) => handleNavClick(e, '#hero')}>
-          <span className="logo-symbol">&lt;</span>
-          <span className="logo-name">Prajwal</span>
-          <span className="logo-dot">.</span>
-          <span className="logo-symbol">/&gt;</span>
+    <header className={`floating-navbar-wrapper ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="navbar-glass-island">
+        {/* 1. Logo Text: PRAJWAL. */}
+        <a
+          href="#hero"
+          className="navbar-logo-link"
+          onClick={(e) => handleNavClick(e, '#hero', 'hero')}
+          aria-label="Prajwal Portfolio Home"
+        >
+          <span className="logo-brand-text">PRAJWAL</span>
+          <span className="logo-brand-dot">.</span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="navbar-nav desktop-only" aria-label="Main Navigation">
-          <ul className="nav-list">
+        {/* 2. Desktop Navigation Items */}
+        <nav className="desktop-navbar-nav" aria-label="Main Navigation">
+          <ul className="desktop-nav-list">
             {navItems.map((item) => {
-              const sectionId = item.href.replace('#', '');
-              const isActive = activeSection === sectionId;
+              const isActive = activeSection === item.id;
               return (
-                <li key={item.name} className="nav-item">
+                <li key={item.name} className="desktop-nav-item">
                   <a
                     href={item.href}
-                    className={`nav-link ${isActive ? 'active' : ''}`}
-                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`desktop-nav-link ${isActive ? 'is-active' : ''}`}
+                    onClick={(e) => handleNavClick(e, item.href, item.id)}
                   >
                     {item.name}
                     {isActive && (
                       <motion.div
-                        className="nav-active-pill"
+                        className="active-indicator-pill"
                         layoutId="activeNavIndicator"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 30
+                        }}
                       />
                     )}
                   </a>
@@ -93,68 +111,99 @@ const Navbar = () => {
           </ul>
         </nav>
 
-        {/* CTA & Mobile Menu Toggle */}
-        <div className="navbar-actions">
-          <div className="desktop-only">
-            <Button
-              href="#resume"
-              variant="outline"
-              size="sm"
-              icon={<FaFileAlt />}
-              iconPosition="left"
-              onClick={(e) => handleNavClick(e, '#resume')}
-            >
-              Resume
-            </Button>
-          </div>
+        {/* 3. Resume Button with Gradient Border */}
+        <div className="navbar-actions-group">
+          <motion.a
+            href="#resume"
+            className="gradient-border-resume-btn"
+            onClick={(e) => handleNavClick(e, '#resume', 'resume')}
+            whileHover={{ scale: 1.04, y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            aria-label="View Resume"
+          >
+            <span className="resume-btn-inner">
+              <FaFileAlt className="resume-btn-icon" />
+              <span className="resume-btn-text">Resume</span>
+            </span>
+          </motion.a>
 
+          {/* 4. Animated Hamburger Button (Mobile) */}
           <button
             type="button"
-            className="mobile-menu-toggle mobile-only"
+            className="mobile-hamburger-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+            aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <FaTimes /> : <FaBars />}
+            <motion.span
+              className="hamburger-bar"
+              animate={mobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
+              transition={{ duration: 0.25 }}
+            />
+            <motion.span
+              className="hamburger-bar"
+              animate={mobileMenuOpen ? { opacity: 0, scale: 0.5 } : { opacity: 1, scale: 1 }}
+              transition={{ duration: 0.2 }}
+            />
+            <motion.span
+              className="hamburger-bar"
+              animate={mobileMenuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
+              transition={{ duration: 0.25 }}
+            />
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* 5. Animated Mobile Dropdown Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            className="mobile-drawer"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25 }}
+            className="mobile-dropdown-menu"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
-            <nav className="mobile-nav" aria-label="Mobile Navigation">
-              <ul className="mobile-nav-list">
-                {navItems.map((item) => (
-                  <li key={item.name} className="mobile-nav-item">
-                    <a
-                      href={item.href}
-                      className="mobile-nav-link"
-                      onClick={(e) => handleNavClick(e, item.href)}
+            <nav className="mobile-menu-nav" aria-label="Mobile Navigation">
+              <ul className="mobile-menu-list">
+                {navItems.map((item, index) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <motion.li
+                      key={item.name}
+                      className="mobile-menu-item"
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.04, duration: 0.2 }}
                     >
-                      {item.name}
-                    </a>
-                  </li>
-                ))}
-                <li className="mobile-nav-item resume-item">
-                  <Button
+                      <a
+                        href={item.href}
+                        className={`mobile-menu-link ${isActive ? 'is-active' : ''}`}
+                        onClick={(e) => handleNavClick(e, item.href, item.id)}
+                      >
+                        <span className="mobile-link-name">{item.name}</span>
+                        {isActive && <span className="mobile-active-dot" />}
+                      </a>
+                    </motion.li>
+                  );
+                })}
+
+                {/* Mobile Resume Link */}
+                <motion.li
+                  className="mobile-menu-item mobile-resume-item"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: navItems.length * 0.04 + 0.05, duration: 0.2 }}
+                >
+                  <a
                     href="#resume"
-                    variant="primary"
-                    size="md"
-                    icon={<FaFileAlt />}
-                    iconPosition="left"
-                    onClick={(e) => handleNavClick(e, '#resume')}
+                    className="mobile-resume-btn"
+                    onClick={(e) => handleNavClick(e, '#resume', 'resume')}
                   >
-                    View Resume
-                  </Button>
-                </li>
+                    <FaFileAlt className="resume-icon" />
+                    <span>Download / View Resume</span>
+                  </a>
+                </motion.li>
               </ul>
             </nav>
           </motion.div>
@@ -165,4 +214,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
