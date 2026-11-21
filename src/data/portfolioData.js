@@ -39,43 +39,160 @@ export const portfolioData = {
   skills: {
     categories: [
       {
+        id: "languages",
         name: "Programming Languages",
-        icon: "Code",
+        badge: "Core Foundations",
+        description: "Primary programming languages used for algorithmic logic, object-oriented systems, and software engineering.",
+        glowColor: "cyan",
         skills: [
-          { name: "Java", level: "Advanced", badge: "Core Strength", experience: "Object-Oriented Programming, Collections, Multithreading, Core & Advanced Java" },
-          { name: "Python", level: "Proficient", badge: "Problem Solving", experience: "Scripting, Data Structures, Automation & Algorithm Implementation" },
-          { name: "JavaScript (ES6+)", level: "Proficient", badge: "Modern Web", experience: "Asynchronous Programming, DOM, Promises, Async/Await, Modular JS" },
-          { name: "SQL", level: "Proficient", badge: "Databases", experience: "Complex Queries, Joins, Indexing, Schema Design & Optimization" }
+          {
+            name: "Java",
+            icon: "FaJava",
+            color: "#f89820",
+            status: "Core Strength",
+            description: "Object-Oriented Programming, Collections framework, Exception Handling, Multithreading & Core/Advanced concepts."
+          },
+          {
+            name: "Python",
+            icon: "FaPython",
+            color: "#3776ab",
+            status: "Proficient",
+            description: "Scripting, Data Structures & Algorithms, automation, and structured problem-solving implementations."
+          },
+          {
+            name: "JavaScript",
+            icon: "FaJs",
+            color: "#f7df1e",
+            status: "Proficient",
+            description: "Modern ES6+, Asynchronous Programming (Promises, Async/Await), DOM manipulation, and dynamic client-side logic."
+          }
         ]
       },
       {
+        id: "frontend",
         name: "Frontend Development",
-        icon: "Layout",
+        badge: "User Interface",
+        description: "Crafting responsive, accessible, and high-performance interactive interfaces with clean semantics.",
+        glowColor: "blue",
         skills: [
-          { name: "React.js", level: "Proficient", badge: "Modern UI", experience: "Hooks, Component Lifecycle, State Management, Virtual DOM" },
-          { name: "HTML5 & Semantic Web", level: "Advanced", badge: "Structure", experience: "Semantic Elements, Accessibility, Web Standards, Clean SEO Markup" },
-          { name: "CSS3 & Modern Layouts", level: "Advanced", badge: "Styling", experience: "Flexbox, CSS Grid, Custom Properties, Glassmorphism, Responsive Design" },
-          { name: "Framer Motion", level: "Intermediate", badge: "Interactions", experience: "Fluid Transitions, Scroll Triggers, Keyframes, Micro-animations" }
+          {
+            name: "HTML5",
+            icon: "FaHtml5",
+            color: "#e34f26",
+            status: "Advanced",
+            description: "Semantic markup, accessibility (a11y) standards, SEO-friendly document structuring, and modern web standards."
+          },
+          {
+            name: "CSS3",
+            icon: "FaCss3Alt",
+            color: "#1572b6",
+            status: "Advanced",
+            description: "Responsive layouts with Flexbox and CSS Grid, custom properties (CSS variables), glassmorphism, and keyframe animations."
+          },
+          {
+            name: "React.js",
+            icon: "FaReact",
+            color: "#61dafb",
+            status: "Proficient",
+            description: "Declarative component design, React Hooks (useState, useEffect), state architecture, and virtual DOM performance."
+          }
         ]
       },
       {
-        name: "Backend & Databases",
-        icon: "Server",
+        id: "backend",
+        name: "Backend Development",
+        badge: "Server Architecture",
+        description: "Building robust, scalable server-side systems, MVC layers, and secure RESTful web endpoints.",
+        glowColor: "purple",
         skills: [
-          { name: "Java Backend / Servlets / Spring Basics", level: "Proficient", badge: "Server Side", experience: "MVC Architecture, RESTful API design, Request-Response cycles" },
-          { name: "Node.js & Express", level: "Proficient", badge: "API Services", experience: "REST APIs, Middleware, Routing, Server-Side Logic" },
-          { name: "MySQL", level: "Proficient", badge: "RDBMS", experience: "Relational Modeling, Foreign Keys, Stored Procedures, Normalization" },
-          { name: "Database Design", level: "Proficient", badge: "Architecture", experience: "Entity-Relationship (ER) Modeling, Integrity Constraints, ACID Properties" }
+          {
+            name: "Java Backend Development",
+            icon: "FaServer",
+            color: "#f89820",
+            status: "Core Focus",
+            description: "Multi-tier MVC architecture, Servlets, JDBC persistence, and Spring Boot foundational design."
+          },
+          {
+            name: "Node.js",
+            icon: "FaNodeJs",
+            color: "#68a063",
+            status: "Proficient",
+            description: "Event-driven runtime, Express server setup, middleware composition, and server-side request pipelines."
+          },
+          {
+            name: "REST APIs",
+            icon: "FaNetworkWired",
+            color: "#a855f7",
+            status: "Proficient",
+            description: "HTTP verbs, RESTful resource modeling, request/response payload formatting, status codes, and error handling."
+          }
         ]
       },
       {
-        name: "Tools, Systems & Concepts",
-        icon: "Cpu",
+        id: "databases",
+        name: "Databases",
+        badge: "Data Persistence",
+        description: "Relational schema engineering, data integrity, and transactional performance optimization.",
+        glowColor: "cyan",
         skills: [
-          { name: "Git & GitHub", level: "Proficient", badge: "Version Control", experience: "Branching, Collaboration, Pull Requests, Code Reviews" },
-          { name: "Data Structures & Algorithms", level: "Proficient", badge: "Problem Solving", experience: "Arrays, Linked Lists, Stacks, Queues, Trees, Recursion, Sorting" },
-          { name: "VS Code & IntelliJ IDEA", level: "Advanced", badge: "Development IDEs", experience: "Debugging, Profiling, Build Tools, Extensions" },
-          { name: "Postman", level: "Proficient", badge: "API Testing", experience: "API Validation, Request Payloads, Response Parsing" }
+          {
+            name: "MySQL",
+            icon: "SiMysql",
+            color: "#00758f",
+            status: "Proficient",
+            description: "Relational database querying, complex multi-table joins, subqueries, indexing, and schema migrations."
+          },
+          {
+            name: "Relational Database Design",
+            icon: "FaDatabase",
+            color: "#38bdf8",
+            status: "Proficient",
+            description: "Entity-Relationship (ER) modeling, 3NF normalization, foreign key constraints, and ACID transactional guarantees."
+          }
+        ]
+      },
+      {
+        id: "tools",
+        name: "Developer Tools",
+        badge: "Workflow & Ecosystem",
+        description: "Modern version control, build automation, testing platforms, and developer tooling.",
+        glowColor: "purple",
+        skills: [
+          {
+            name: "Git",
+            icon: "FaGitAlt",
+            color: "#f05032",
+            status: "Proficient",
+            description: "Distributed version control, branching models, staging, rebase, and commit history management."
+          },
+          {
+            name: "GitHub",
+            icon: "FaGithub",
+            color: "#ffffff",
+            status: "Proficient",
+            description: "Remote repository hosting, pull requests, code reviews, collaboration, and repository organization."
+          },
+          {
+            name: "VS Code",
+            icon: "VscCode",
+            color: "#007acc",
+            status: "Daily Workflow",
+            description: "Primary lightweight development environment with custom debugging configs, linting, and extensions."
+          },
+          {
+            name: "Maven",
+            icon: "SiApachemaven",
+            color: "#c71a36",
+            status: "Proficient",
+            description: "Java project lifecycle management, dependency resolution via pom.xml, and build artifact packaging."
+          },
+          {
+            name: "Postman",
+            icon: "SiPostman",
+            color: "#ff6c37",
+            status: "Proficient",
+            description: "Endpoint testing, JSON request/response inspection, parameter verification, and API documentation."
+          }
         ]
       }
     ]
