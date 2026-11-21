@@ -21,10 +21,10 @@ export const portfolioData = {
     ],
     heroIntro: "Passionate about building robust, scalable applications and solving complex real-world problems with modern full-stack architectures, clean code, and optimized relational databases.",
     socials: {
-      github: "https://github.com/",
+      github: "https://github.com/Prajwal-S-45",
       linkedin: "https://linkedin.com/in/",
-      leetcode: "https://leetcode.com/",
-      hackerrank: "https://hackerrank.com/",
+      leetcode: "https://leetcode.com/u/Prajwal_S_A/",
+      hackerrank: "https://hackerrank.com/profile/prajwal_sa",
       email: "mailto:contact.prajwalsa@gmail.com"
     },
     profileImage: null, // Place custom image in public/ or src/assets/ and specify path, or uses futuristic avatar showcase
@@ -113,75 +113,136 @@ export const portfolioData = {
 
   projects: [
     {
-      id: "hospital-management-system",
-      title: "Smart Hospital & Patient Care Management System",
-      category: "Full Stack Java",
+      id: "dayflow-hrms",
+      title: "Dayflow — Human Resource Management System",
+      category: "Full Stack",
+      categories: ["All", "Full Stack", "Backend"],
       featured: true,
-      description: "A comprehensive hospital management platform designed to automate patient registrations, doctor appointment scheduling, medical record tracking, and billing workflows with role-based access control.",
-      architecture: "Java MVC / Servlets & JSP / MySQL / Glassmorphic Web UI",
-      tags: ["Java", "MySQL", "JDBC", "HTML5/CSS3", "JavaScript", "MVC Architecture"],
-      highlights: [
-        "Architected relational schema in MySQL with strict integrity constraints for patients, doctors, and appointments.",
-        "Implemented secure role-based authentication separating Admin, Doctor, and Patient views.",
-        "Engineered automated appointment scheduling logic preventing double-booking and time-slot conflicts.",
-        "Built responsive UI featuring clean modern data tables and appointment status dashboards."
+      shortDescription: "An all-in-one HR operations portal managing employee records, attendance monitoring, and multi-tier leave authorization workflows.",
+      problemSolved: "Replaces fragmented spreadsheets and manual personnel administration with a consolidated enterprise portal that enforces role permissions and transparent attendance auditing.",
+      architecture: "React.js / Node.js & Express / MySQL Relational Schema / JWT Authentication",
+      tags: ["React.js", "Node.js", "Express", "MySQL", "JWT Auth", "REST API"],
+      keyFeatures: [
+        "Granular role-based access control separating Administrator, HR Manager, and Employee dashboards",
+        "Automated leave application pipeline with approval status notifications and balance tracking",
+        "Daily attendance check-in logging with shift timestamps and monthly summary reporting",
+        "Centralized employee directory with searchable profiles, designations, and department categorization"
       ],
-      githubUrl: "https://github.com/",
+      githubUrl: "https://github.com/Prajwal-S-45/Dayflow---Human-Resource-Management-System-",
       liveUrl: null,
-      status: "Completed Project"
+      status: "Active Repository",
+      mockupType: "hr",
+      accentColor: "#00f0ff"
     },
     {
-      id: "ecommerce-web-platform",
-      title: "Modern E-Commerce Store & Inventory Engine",
-      category: "Full Stack Web",
+      id: "music-app",
+      title: "Music-app — Real-Time Synchronized Streaming Platform",
+      category: "Full Stack",
+      categories: ["All", "Full Stack", "Frontend", "Backend"],
       featured: true,
-      description: "A dynamic full-stack e-commerce web application featuring a product catalog with search, categorization, interactive shopping cart, order checkout simulation, and administrative inventory controls.",
-      architecture: "React.js / Node.js & Express / MySQL REST API / CSS3",
-      tags: ["React.js", "Node.js", "Express", "MySQL", "REST APIs", "Modern CSS"],
-      highlights: [
-        "Developed modular React components with client-side state for persistent cart storage and instant updates.",
-        "Designed RESTful endpoints in Node.js/Express for product listing, pagination, and order processing.",
-        "Integrated MySQL queries for category filtering, stock tracking, and relational order item records.",
-        "Engineered smooth glassmorphism product cards with interactive hover effects and responsive grid layouts."
+      shortDescription: "A collaborative real-time audio streaming platform that synchronizes music playback, scrubbing, and room playlists across remote users.",
+      problemSolved: "Enables seamless communal music listening across long distances without playback lag or audio desynchronization between participants.",
+      architecture: "React.js / WebSockets (Socket.IO) / Node.js / Express / MySQL Persistence",
+      tags: ["React.js", "Socket.IO", "WebSockets", "Node.js", "Express", "MySQL"],
+      keyFeatures: [
+        "Instant room creation and unique room code invite links for group listening sessions",
+        "Sub-millisecond playback event synchronization (play, pause, seek, and track transitions) via WebSockets",
+        "Dynamic shared queue where room members can suggest and upvote upcoming tracks",
+        "Persistent playlist history and catalog management backed by relational MySQL tables"
       ],
-      githubUrl: "https://github.com/",
+      githubUrl: "https://github.com/Prajwal-S-45/Music-app",
       liveUrl: null,
-      status: "Completed Project"
+      status: "Verified Open Source",
+      mockupType: "music",
+      accentColor: "#a855f7"
     },
     {
-      id: "student-academic-portal",
-      title: "Student Academic Performance & Attendance Tracker",
-      category: "Java & Database",
+      id: "multi-vendor-ecommerce",
+      title: "Multi-Vendor E-Commerce Platform",
+      category: "Backend",
+      categories: ["All", "Backend", "Full Stack"],
       featured: true,
-      description: "An academic tracking solution allowing educators and students to log course marks, track real-time attendance percentages, calculate GPA/SGPA, and generate performance summaries.",
-      architecture: "Java / MySQL / JDBC / Custom Responsive Web Interface",
-      tags: ["Java", "MySQL", "JDBC", "Database Design", "Full Stack"],
-      highlights: [
-        "Created an intuitive computation engine for multi-semester grades, credit weights, and attendance thresholds.",
-        "Utilized JDBC connection pooling for optimized, concurrent relational database read/write queries.",
-        "Designed an interactive student dashboard highlighting subject-wise breakdown and attendance alerts.",
-        "Implemented data validation to eliminate grading discrepancies and safeguard record accuracy."
+      shortDescription: "A scalable marketplace engine providing independent merchant management, dynamic cart synchronization, and transactional order checkout.",
+      problemSolved: "Solves multi-merchant inventory isolation, commission reconciliation, and concurrent stock deduction without race conditions in high-volume stores.",
+      architecture: "Java / Spring MVC Architecture / MySQL Relational Database / RESTful API",
+      tags: ["Java", "Spring Boot", "MySQL", "REST APIs", "JDBC", "ACID Transactions"],
+      keyFeatures: [
+        "Merchant isolation architecture allowing independent store vendors to manage catalog pricing and stock",
+        "Relational database schema with foreign key constraints, indexes, and ACID transaction safety",
+        "Customer cart calculations with discount rules, tax estimations, and simulated checkout pipelines",
+        "Comprehensive administrative dashboard for vendor approvals and category hierarchy management"
       ],
-      githubUrl: "https://github.com/",
+      githubUrl: "https://github.com/Prajwal-S-45/Multi-Vendor-E-Commerce-Platform",
       liveUrl: null,
-      status: "Completed Project"
+      status: "Core Java Project",
+      mockupType: "ecommerce",
+      accentColor: "#f89820"
     },
     {
-      id: "task-management-dashboard",
-      title: "Kanban Task Management & Workflow Tracker",
-      category: "Frontend & State Management",
+      id: "ai-architecture-review",
+      title: "AI-Powered Architecture Review Assistant",
+      category: "AI / ML",
+      categories: ["All", "AI / ML", "Backend"],
       featured: false,
-      description: "A sleek, responsive task management application built with React and custom CSS, providing drag-and-drop task workflows, prioritization flags, deadline counters, and local persistence.",
-      architecture: "React.js / Custom CSS / LocalStorage / Framer Motion",
-      tags: ["React.js", "Framer Motion", "JavaScript", "Custom CSS", "UI/UX"],
-      highlights: [
-        "Engineered interactive Kanban columns (To-Do, In-Progress, Completed) with smooth layout transitions.",
-        "Implemented local storage synchronization for seamless offline persistence between sessions.",
-        "Crafted custom micro-interactions and dark-themed glassmorphic aesthetic with high contrast readability."
+      shortDescription: "An intelligent developer tooling assistant evaluating distributed system designs, architectural diagrams, and scalability vulnerabilities.",
+      problemSolved: "Automates tedious peer architecture audits by proactively spotting single points of failure, microservice anti-patterns, and unoptimized coupling before code deployment.",
+      architecture: "JavaScript / Node.js / Generative LLM Prompts / System Design Parser",
+      tags: ["JavaScript", "Node.js", "AI/LLM Integration", "System Architecture", "REST APIs"],
+      keyFeatures: [
+        "Automated parsing of architecture specifications and structural component diagrams",
+        "Identification of single points of failure, network bottlenecks, and database read/write limits",
+        "Contextual optimization suggestions referencing cloud-native best practices (12-factor apps, CQRS)",
+        "Structured glassmorphic report generation with severity rankings and mitigation guides"
       ],
-      githubUrl: "https://github.com/",
+      githubUrl: "https://github.com/Prajwal-S-45/AI-Powered-Architecture-Review-Assistant",
       liveUrl: null,
-      status: "Completed Project"
+      status: "AI Engineering",
+      mockupType: "architecture",
+      accentColor: "#38bdf8"
+    },
+    {
+      id: "arbitrage-detection-engine",
+      title: "AI-Powered Real-Time Arbitrage Detection Engine",
+      category: "AI / ML",
+      categories: ["All", "AI / ML", "Backend"],
+      featured: false,
+      shortDescription: "A high-frequency algorithmic detection engine that monitors live price feeds to detect cross-exchange triangular arbitrage opportunities.",
+      problemSolved: "Discovers and evaluates spatial price differences across trading pairs in fractions of a second, factoring in network fees and slippage to find profitable opportunities.",
+      architecture: "Node.js / JavaScript / WebSocket Stream Processing / Algorithmic Graph Solver",
+      tags: ["JavaScript", "Node.js", "WebSockets", "Data Pipelines", "Algorithms", "AI/ML"],
+      keyFeatures: [
+        "Low-latency streaming pipeline ingesting concurrent live market order book data",
+        "Negative cycle detection and Bellman-Ford graph algorithms for triangular currency arbitrage",
+        "Real-time fee, slippage, and execution threshold modeling for realistic net return verification",
+        "Live interactive streaming terminal visualizing active spread signals and latency telemetry"
+      ],
+      githubUrl: "https://github.com/Prajwal-S-45/AI-Powered-Real-Time-Arbitrage-Detection-Engine",
+      liveUrl: null,
+      status: "Algorithmic Engine",
+      mockupType: "arbitrage",
+      accentColor: "#10b981"
+    },
+    {
+      id: "climax-climate-intelligence",
+      title: "ClimaX — AI-Powered Climate Intelligence for MSMEs",
+      category: "AI / ML",
+      categories: ["All", "AI / ML", "Full Stack", "Frontend"],
+      featured: false,
+      shortDescription: "An AI-powered sustainability analytics platform for MSMEs that translates utility bills and business metrics into actionable emissions and cost-reduction plans.",
+      problemSolved: "Helps small enterprises identify clear, budget-friendly carbon and energy efficiency measures without hiring costly sustainability consultants.",
+      architecture: "TypeScript / React / AI Analytics Engine / Data Visualization Dashboard",
+      tags: ["TypeScript", "React", "AI Analytics", "ESG Metrics", "Full Stack"],
+      keyFeatures: [
+        "Automated utility billing ingestion and energy consumption pattern breakdown",
+        "Algorithmic climate action recommendations tailored to enterprise budget constraints",
+        "Carbon footprint tracking with projected ROI and energy expense reductions",
+        "Interactive analytics charts depicting environmental compliance and sustainability progress"
+      ],
+      githubUrl: "https://github.com/Prajwal-S-45/ClimaX-AI-Powered-Climate-Intelligence-for-MSMEs",
+      liveUrl: null,
+      status: "Climate Intelligence",
+      mockupType: "climax",
+      accentColor: "#14b8a6"
     }
   ],
 

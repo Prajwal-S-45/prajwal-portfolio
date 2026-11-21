@@ -36,7 +36,7 @@ CORE SKILLS:
 - Tools: Git, GitHub, VS Code, IntelliJ IDEA, Postman
 
 KEY PROJECTS:
-${projects.map(p => `* ${p.title} (${p.category}) - ${p.architecture}\n  ${p.description}`).join('\n\n')}
+${projects.map(p => `* ${p.title} (${p.category}) - ${p.architecture}\n  ${p.shortDescription || p.description}`).join('\n\n')}
 
 EDUCATION:
 ${education.map(e => `* ${e.institution} - ${e.degree} in ${e.field} (${e.period})`).join('\n')}
@@ -154,7 +154,7 @@ ${education.map(e => `* ${e.institution} - ${e.degree} in ${e.field} (${e.period
                         <span className="proj-cat">{proj.category}</span>
                       </div>
                       <div className="proj-sub-tech">{proj.architecture}</div>
-                      <p className="proj-desc-short">{proj.description}</p>
+                      <p className="proj-desc-short">{proj.shortDescription || proj.description}</p>
                     </div>
                   ))}
                 </div>
