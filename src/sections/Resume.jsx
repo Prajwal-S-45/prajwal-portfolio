@@ -183,3 +183,4 @@ ${education.map(e => `* ${e.institution} - ${e.degree} in ${e.field} (${e.period
 };
 
 export default Resume;
+

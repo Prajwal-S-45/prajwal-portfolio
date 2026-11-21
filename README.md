@@ -86,3 +86,4 @@ All portfolio content is centralized in:
 src/data/portfolioData.js
 ```
 Update your social URLs, projects, or bio in one place without touching JSX or CSS.
+

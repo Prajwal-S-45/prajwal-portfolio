@@ -1,15 +1,22 @@
 export const portfolioData = {
   personal: {
-    name: "Prajwal S A",
-    title: "Software Developer & Java Full Stack Developer",
+    name: "Prajwal",
+    fullName: "Prajwal S A",
+    title: "Java Full Stack Developer | Software Developer",
     subtitle: "B.Tech Computer Science and Engineering Student at REVA University",
     location: "Bengaluru, Karnataka, India",
-    status: "Available for Software Engineering & Full Stack Roles",
+    // Configurable availability: set configured: true/false
+    availability: {
+      configured: true, // Set to false to disable claiming availability
+      statusText: "Available for Opportunities",
+      neutralText: "B.Tech CSE • REVA University"
+    },
     bio: [
       "I am an enthusiastic Computer Science undergraduate at REVA University with a strong foundation in Java, Backend Architectures, and Full Stack Development.",
       "Passionate about building robust web applications, optimizing database queries, and solving algorithmic problems. My technical toolkit spans Java, Python, JavaScript, React, Node.js, and relational databases like MySQL.",
       "I focus on writing clean, scalable, and well-structured code, turning complex system requirements into seamless digital experiences."
     ],
+    heroIntro: "Passionate about building robust, scalable applications and solving complex real-world problems with modern full-stack architectures, clean code, and optimized relational databases.",
     socials: {
       github: "https://github.com/",
       linkedin: "https://linkedin.com/in/",
@@ -17,6 +24,7 @@ export const portfolioData = {
       hackerrank: "https://hackerrank.com/",
       email: "mailto:contact.prajwalsa@gmail.com"
     },
+    profileImage: null, // Place custom image in public/ or src/assets/ and specify path, or uses futuristic avatar showcase
     quickStats: [
       { label: "Core Foundation", value: "Java & OOP" },
       { label: "Institution", value: "REVA University" },
@@ -305,3 +313,4 @@ export const portfolioData = {
     messageNotice: "Feel free to reach out via the form below or directly through email. All inquiries will receive a timely response."
   }
 };
+

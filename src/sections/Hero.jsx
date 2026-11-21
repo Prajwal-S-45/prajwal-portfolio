@@ -1,175 +1,276 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaEnvelope, FaFileDownload, FaCode, FaDatabase, FaServer, FaJava, FaReact } from 'react-icons/fa';
+import {
+  FaArrowRight,
+  FaFileDownload,
+  FaGithub,
+  FaLinkedin,
+  FaJava,
+  FaReact,
+  FaServer,
+  FaChevronDown,
+  FaCode
+} from 'react-icons/fa';
 import { SiMysql } from 'react-icons/si';
 import Button from '../components/Button';
 import { portfolioData } from '../data/portfolioData';
-import { fadeInUp, staggerContainer, floatingElement } from '../utils/motionVariants';
+import {
+  fadeInUp,
+  staggerContainer,
+  floatingElement
+} from '../utils/motionVariants';
 import '../styles/hero.css';
 
 const Hero = () => {
   const { personal } = portfolioData;
+  const isAvailable = personal.availability?.configured;
+
+  const scrollToAbout = () => {
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <section id="hero" className="hero-section">
-      <div className="container hero-container">
+      {/* Subtle Animated Blue & Purple Ambient Lights within Hero */}
+      <div className="hero-ambient-lights" aria-hidden="true">
         <motion.div
-          className="hero-grid"
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* Left Column: Text & CTAs */}
-          <div className="hero-content">
-            {/* Status Pill */}
-            <motion.div variants={fadeInUp} className="hero-status-badge">
-              <span className="status-ping" />
-              <span className="status-text">{personal.status}</span>
+          className="hero-light-orb hero-light-cyan"
+          animate={{
+            x: [0, 30, -20, 0],
+            y: [0, -30, 20, 0],
+            scale: [1, 1.12, 0.95, 1],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: 'easeInOut'
+          }}
+        />
+        <motion.div
+          className="hero-light-orb hero-light-purple"
+          animate={{
+            x: [0, -35, 25, 0],
+            y: [0, 25, -25, 0],
+            scale: [1, 1.15, 0.92, 1],
+          }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: 'easeInOut'
+          }}
+        />
+        {/* Subtle geometric particles grid */}
+        <div className="hero-geometric-grid" />
+      </div>
+
+      <div className="container hero-container">
+        <div className="hero-content-wrapper">
+          {/* Left Column: Information & CTAs */}
+          <motion.div
+            className="hero-text-col"
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+          >
+            {/* 1. Subtle Availability Indicator (Configurable) */}
+            <motion.div variants={fadeInUp} className="hero-badge-wrapper">
+              <div className={`hero-availability-pill ${isAvailable ? 'is-available' : 'is-neutral'}`}>
+                <span className="availability-ping-outer">
+                  <span className="availability-ping-core" />
+                </span>
+                <span className="availability-label">
+                  {isAvailable ? personal.availability.statusText : personal.availability.neutralText}
+                </span>
+              </div>
             </motion.div>
 
-            {/* Intro Greeting */}
-            <motion.div variants={fadeInUp} className="hero-subheading">
-              <span className="code-tag">&lt;p&gt;</span>
-              <span>Hello, I am</span>
-              <span className="code-tag">&lt;/p&gt;</span>
+            {/* 2. Main Heading: "Hi, I'm Prajwal." */}
+            <motion.div variants={fadeInUp} className="hero-greeting-box">
+              <span className="greeting-eyebrow">
+                <span className="eyebrow-accent">&lt;greeting&gt;</span> Welcome to my digital workspace <span className="eyebrow-accent">&lt;/greeting&gt;</span>
+              </span>
+              <h1 className="hero-main-title">
+                Hi, I'm <span className="gradient-text hero-name-highlight">Prajwal</span>.
+              </h1>
             </motion.div>
 
-            {/* Hero Main Name */}
-            <motion.h1 variants={fadeInUp} className="hero-title">
-              Prajwal <span className="gradient-text">S A</span>
-            </motion.h1>
-
-            {/* Role Title */}
-            <motion.h2 variants={fadeInUp} className="hero-role">
-              {personal.title}
+            {/* 3. Professional Title: "Java Full Stack Developer | Software Developer." */}
+            <motion.h2 variants={fadeInUp} className="hero-title-role">
+              <span className="role-segment">Java Full Stack Developer</span>
+              <span className="role-divider">|</span>
+              <span className="role-segment">Software Developer</span>
             </motion.h2>
 
-            {/* Bio Description */}
-            <motion.p variants={fadeInUp} className="hero-description">
-              B.Tech Computer Science student at <strong className="highlight-text">REVA University</strong>. Passionate about engineering high-performance <strong className="highlight-text">Java Backend Systems</strong>, robust relational databases with <strong className="highlight-text">MySQL</strong>, and modern reactive user interfaces with <strong className="highlight-text">React</strong>.
+            {/* 4. Short Professional Introduction */}
+            <motion.p variants={fadeInUp} className="hero-intro-text">
+              I specialize in building <strong className="text-white">scalable applications</strong> and solving <strong className="text-white">real-world problems</strong>. With a strong foundation in <span className="text-cyan">Java</span>, <span className="text-cyan">MySQL</span>, and modern <span className="text-cyan">Full Stack</span> architectures, I engineer clean, reliable, and high-performance digital solutions.
             </motion.p>
 
-            {/* Action Buttons */}
-            <motion.div variants={fadeInUp} className="hero-cta-group">
+            {/* 5. Two Prominent Buttons: Explore My Work & Download Resume */}
+            <motion.div variants={fadeInUp} className="hero-actions-group">
               <Button
                 href="#projects"
                 variant="primary"
                 size="lg"
                 icon={<FaArrowRight />}
                 iconPosition="right"
+                className="hero-primary-btn"
               >
-                Explore Projects
+                Explore My Work
               </Button>
               <Button
-                href="#contact"
+                href="#resume"
                 variant="secondary"
                 size="lg"
-                icon={<FaEnvelope />}
+                icon={<FaFileDownload />}
                 iconPosition="left"
+                className="hero-secondary-btn"
               >
-                Get In Touch
+                Download Resume
               </Button>
             </motion.div>
 
-            {/* Micro Highlights Pill Row */}
-            <motion.div variants={fadeInUp} className="hero-tech-pills">
-              <span className="tech-pill-label">Core Focus:</span>
-              <div className="tech-pill-list">
-                <span className="tech-mini-pill"><FaJava /> Java OOP</span>
-                <span className="tech-mini-pill"><FaServer /> Backend & APIs</span>
-                <span className="tech-mini-pill"><SiMysql /> MySQL</span>
-                <span className="tech-mini-pill"><FaReact /> React.js</span>
+            {/* 6. GitHub and LinkedIn Social Links */}
+            <motion.div variants={fadeInUp} className="hero-socials-row">
+              <span className="socials-label">Connect:</span>
+              <div className="social-links-list">
+                <a
+                  href={personal.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hero-social-pill"
+                  aria-label="GitHub Profile"
+                >
+                  <FaGithub className="social-icon" />
+                  <span className="social-name">GitHub</span>
+                </a>
+                <a
+                  href={personal.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hero-social-pill"
+                  aria-label="LinkedIn Profile"
+                >
+                  <FaLinkedin className="social-icon" />
+                  <span className="social-name">LinkedIn</span>
+                </a>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Futuristic Interactive Code Matrix Terminal */}
+          {/* Right Column: Professional Profile Image Area with Floating Animation */}
           <motion.div
-            className="hero-visual-wrapper"
+            className="hero-media-col"
             variants={fadeInUp}
+            initial="hidden"
+            animate="visible"
           >
-            {/* Floating Decorative Badges */}
             <motion.div
-              className="floating-tech-card float-top-right"
+              className="profile-showcase-container"
               variants={floatingElement}
               initial="initial"
               animate="animate"
             >
-              <div className="tech-card-icon java-icon"><FaJava /></div>
-              <div className="tech-card-info">
-                <span className="tech-card-title">Java Specialist</span>
-                <span className="tech-card-sub">Core & OOP Design</span>
+              {/* Outer Rotating Cyber Glow Ring */}
+              <div className="profile-glowing-ring" />
+
+              {/* Glassmorphic Profile Card Frame */}
+              <div className="profile-glass-frame">
+                {personal.profileImage ? (
+                  <img
+                    src={personal.profileImage}
+                    alt={personal.fullName || "Prajwal S A"}
+                    className="profile-photo"
+                  />
+                ) : (
+                  <div className="profile-avatar-placeholder">
+                    <div className="avatar-cyber-grid" />
+                    <div className="avatar-center-emblem">
+                      <div className="emblem-initials">PS</div>
+                      <div className="emblem-code-badge">&lt;dev/&gt;</div>
+                    </div>
+                    {/* High-tech inner detail lines */}
+                    <div className="cyber-circle-inner" />
+                    <div className="cyber-circle-outer" />
+                  </div>
+                )}
+
+                {/* Profile Identity Overlay Bar */}
+                <div className="profile-identity-bar">
+                  <span className="identity-tag">Software Engineer</span>
+                  <span className="identity-sub">REVA University</span>
+                </div>
               </div>
+
+              {/* Floating Decorative Tech Badges */}
+              <motion.div
+                className="profile-float-badge badge-top-right"
+                animate={{ y: [-5, 5, -5] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <div className="badge-icon-box java-tint">
+                  <FaJava />
+                </div>
+                <div className="badge-text-box">
+                  <span className="badge-title">Java Full Stack</span>
+                  <span className="badge-subtitle">Enterprise & Core OOP</span>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="profile-float-badge badge-bottom-left"
+                animate={{ y: [6, -6, 6] }}
+                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <div className="badge-icon-box problem-tint">
+                  <FaCode />
+                </div>
+                <div className="badge-text-box">
+                  <span className="badge-title">Problem Solving</span>
+                  <span className="badge-subtitle">Algorithms & SQL</span>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="profile-float-badge badge-center-left"
+                animate={{ x: [-4, 4, -4] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <div className="badge-icon-box server-tint">
+                  <FaServer />
+                </div>
+                <div className="badge-text-box">
+                  <span className="badge-title">Backend Architecture</span>
+                  <span className="badge-subtitle">APIs & Microservices</span>
+                </div>
+              </motion.div>
             </motion.div>
-
-            <motion.div
-              className="floating-tech-card float-bottom-left"
-              animate={{
-                y: [8, -8, 8],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-            >
-              <div className="tech-card-icon mysql-icon"><SiMysql /></div>
-              <div className="tech-card-info">
-                <span className="tech-card-title">Relational DB</span>
-                <span className="tech-card-sub">MySQL & Schemas</span>
-              </div>
-            </motion.div>
-
-            {/* Futuristic Glass Terminal Card */}
-            <div className="glass-terminal-card">
-              <div className="terminal-header">
-                <div className="terminal-dots">
-                  <span className="dot dot-red" />
-                  <span className="dot dot-yellow" />
-                  <span className="dot dot-green" />
-                </div>
-                <div className="terminal-title">
-                  <FaCode className="term-icon" /> DeveloperProfile.java
-                </div>
-                <div className="terminal-badge">JDK 21</div>
-              </div>
-
-              <div className="terminal-body">
-                <pre className="code-block">
-                  <code>
-                    <span className="code-keyword">package</span> com.prajwalsa.developer;<br /><br />
-                    <span className="code-keyword">public class</span> <span className="code-class">Engineer</span> <span className="code-keyword">implements</span> <span className="code-interface">FullStackDeveloper</span> &#123;<br />
-                    &nbsp;&nbsp;<span className="code-keyword">private final String</span> name = <span className="code-string">"{personal.name}"</span>;<br />
-                    &nbsp;&nbsp;<span className="code-keyword">private final String</span> university = <span className="code-string">"REVA University"</span>;<br />
-                    &nbsp;&nbsp;<span className="code-keyword">private final String</span> major = <span className="code-string">"B.Tech CSE"</span>;<br />
-                    &nbsp;&nbsp;<span className="code-keyword">private final String[]</span> primaryStack = &#123;<br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;<span className="code-string">"Java"</span>, <span className="code-string">"MySQL"</span>, <span className="code-string">"React"</span>, <span className="code-string">"Node.js"</span><br />
-                    &nbsp;&nbsp;&#125;;<br /><br />
-                    &nbsp;&nbsp;<span className="code-annotation">@Override</span><br />
-                    &nbsp;&nbsp;<span className="code-keyword">public void</span> <span className="code-method">engineerSolutions</span>() &#123;<br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;<span className="code-keyword">this</span>.designCleanArchitecture();<br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;<span className="code-keyword">this</span>.optimizeDatabaseQueries();<br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;<span className="code-keyword">this</span>.buildScalableApplications();<br />
-                    &nbsp;&nbsp;&#125;<br />
-                    &#125;
-                  </code>
-                </pre>
-              </div>
-
-              {/* Terminal Footer Status Bar */}
-              <div className="terminal-footer">
-                <div className="term-status-left">
-                  <span className="term-branch-icon">&#9094;</span> main
-                  <span className="term-separator">&bull;</span> UTF-8
-                </div>
-                <div className="term-status-right">
-                  <span className="term-ready-dot" /> BUILD SUCCESS
-                </div>
-              </div>
-            </div>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
+
+      {/* 7. Animated Scroll-Down Indicator */}
+      <motion.div
+        className="hero-scroll-indicator"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1, duration: 0.6 }}
+        onClick={scrollToAbout}
+        role="button"
+        tabIndex={0}
+        aria-label="Scroll down to About section"
+      >
+        <div className="mouse-scroll-icon">
+          <div className="mouse-wheel-dot" />
+        </div>
+        <div className="scroll-text-group">
+          <span className="scroll-text">Scroll Down</span>
+          <FaChevronDown className="scroll-chevron-icon" />
+        </div>
+      </motion.div>
     </section>
   );
 };

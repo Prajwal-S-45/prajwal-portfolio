@@ -32,3 +32,4 @@ const SectionHeading = ({ badge, title, highlight, subtitle, align = 'center' })
 };
 
 export default SectionHeading;
+
