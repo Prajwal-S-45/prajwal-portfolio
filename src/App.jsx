@@ -5,6 +5,7 @@ import AmbientBackground from './components/AmbientBackground';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
 import About from './sections/About';
+import ProfessionalSummary from './sections/ProfessionalSummary';
 import TechnicalSkills from './sections/TechnicalSkills';
 import TechStack from './sections/TechStack';
 import Projects from './sections/Projects';
@@ -62,6 +63,9 @@ function App() {
 
         {/* About Me */}
         <About />
+
+        {/* Professional Summary */}
+        <ProfessionalSummary />
 
         {/* Technical Skills */}
         <TechnicalSkills />

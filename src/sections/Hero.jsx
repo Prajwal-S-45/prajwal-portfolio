@@ -5,19 +5,14 @@ import {
   FaFileDownload,
   FaGithub,
   FaLinkedin,
-  FaJava,
-  FaReact,
-  FaServer,
-  FaChevronDown,
-  FaCode
+  FaChevronDown
 } from 'react-icons/fa';
-import { SiMysql } from 'react-icons/si';
 import Button from '../components/Button';
+import DeveloperAvatar3D from '../components/DeveloperAvatar3D';
 import { portfolioData } from '../data/portfolioData';
 import {
   fadeInUp,
-  staggerContainer,
-  floatingElement
+  staggerContainer
 } from '../utils/motionVariants';
 import '../styles/hero.css';
 
@@ -109,7 +104,7 @@ const Hero = () => {
               I specialize in building <strong className="text-white">scalable applications</strong> and solving <strong className="text-white">real-world problems</strong>. With a strong foundation in <span className="text-cyan">Java</span>, <span className="text-cyan">MySQL</span>, and modern <span className="text-cyan">Full Stack</span> architectures, I engineer clean, reliable, and high-performance digital solutions.
             </motion.p>
 
-            {/* 5. Two Prominent Buttons: Explore My Work & Download Resume */}
+            {/* 5. Two Prominent Buttons: Explore Projects & Download Resume */}
             <motion.div variants={fadeInUp} className="hero-actions-group">
               <Button
                 href="#projects"
@@ -119,7 +114,7 @@ const Hero = () => {
                 iconPosition="right"
                 className="hero-primary-btn"
               >
-                Explore My Work
+                Explore Projects
               </Button>
               <Button
                 href="#resume"
@@ -161,93 +156,14 @@ const Hero = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Professional Profile Image Area with Floating Animation */}
+          {/* Right Column: Animated 3D Developer Avatar */}
           <motion.div
             className="hero-media-col"
             variants={fadeInUp}
             initial="hidden"
             animate="visible"
           >
-            <motion.div
-              className="profile-showcase-container"
-              variants={floatingElement}
-              initial="initial"
-              animate="animate"
-            >
-              {/* Outer Rotating Cyber Glow Ring */}
-              <div className="profile-glowing-ring" />
-
-              {/* Glassmorphic Profile Card Frame */}
-              <div className="profile-glass-frame">
-                {personal.profileImage ? (
-                  <img
-                    src={personal.profileImage}
-                    alt={personal.fullName || "Prajwal S A"}
-                    className="profile-photo"
-                  />
-                ) : (
-                  <div className="profile-avatar-placeholder">
-                    <div className="avatar-cyber-grid" />
-                    <div className="avatar-center-emblem">
-                      <div className="emblem-initials">PS</div>
-                      <div className="emblem-code-badge">&lt;dev/&gt;</div>
-                    </div>
-                    {/* High-tech inner detail lines */}
-                    <div className="cyber-circle-inner" />
-                    <div className="cyber-circle-outer" />
-                  </div>
-                )}
-
-                {/* Profile Identity Overlay Bar */}
-                <div className="profile-identity-bar">
-                  <span className="identity-tag">Software Engineer</span>
-                  <span className="identity-sub">REVA University</span>
-                </div>
-              </div>
-
-              {/* Floating Decorative Tech Badges */}
-              <motion.div
-                className="profile-float-badge badge-top-right"
-                animate={{ y: [-5, 5, -5] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <div className="badge-icon-box java-tint">
-                  <FaJava />
-                </div>
-                <div className="badge-text-box">
-                  <span className="badge-title">Java Full Stack</span>
-                  <span className="badge-subtitle">Enterprise & Core OOP</span>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="profile-float-badge badge-bottom-left"
-                animate={{ y: [6, -6, 6] }}
-                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <div className="badge-icon-box problem-tint">
-                  <FaCode />
-                </div>
-                <div className="badge-text-box">
-                  <span className="badge-title">Problem Solving</span>
-                  <span className="badge-subtitle">Algorithms & SQL</span>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="profile-float-badge badge-center-left"
-                animate={{ x: [-4, 4, -4] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <div className="badge-icon-box server-tint">
-                  <FaServer />
-                </div>
-                <div className="badge-text-box">
-                  <span className="badge-title">Backend Architecture</span>
-                  <span className="badge-subtitle">APIs & Microservices</span>
-                </div>
-              </motion.div>
-            </motion.div>
+            <DeveloperAvatar3D />
           </motion.div>
         </div>
       </div>
