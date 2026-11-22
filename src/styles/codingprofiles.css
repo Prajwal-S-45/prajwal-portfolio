@@ -16,6 +16,16 @@
   padding: 32px;
   position: relative;
   overflow: hidden;
+  background: rgba(4, 7, 18, 0.94);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 45px -15px rgba(0, 0, 0, 0.85);
+  transition: all var(--transition-normal);
+}
+
+.github-dashboard-card:hover {
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.95), 0 0 25px rgba(0, 240, 255, 0.15);
 }
 
 .dashboard-card-glow-edge {
@@ -24,8 +34,8 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
-  opacity: 0.8;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-cyan), var(--accent-electric));
+  opacity: 0.85;
 }
 
 /* Header & Avatar */
@@ -369,6 +379,29 @@
 .leetcode-dashboard-card {
   padding: 28px;
   margin-bottom: 22px;
+  background: rgba(4, 7, 18, 0.94);
+  border: 1px solid rgba(255, 161, 22, 0.25);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 45px -15px rgba(0, 0, 0, 0.85);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.leetcode-dashboard-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ffa116, var(--accent-red));
+  opacity: 0.8;
+}
+
+.leetcode-dashboard-card:hover {
+  border-color: rgba(255, 161, 22, 0.5);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.95), 0 0 25px rgba(255, 161, 22, 0.15);
 }
 
 .leetcode-card-header {
@@ -609,4 +642,21 @@
   .secondary-platforms-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Overdrive Mode for Coding Profiles */
+body.theme-overdrive .github-dashboard-card:hover {
+  border-color: rgba(255, 0, 60, 0.55);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.95), 0 0 30px rgba(255, 0, 60, 0.25);
+}
+
+body.theme-overdrive .github-profile-cta-btn:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  box-shadow: 0 4px 14px rgba(255, 0, 60, 0.3);
+}
+
+body.theme-overdrive .repo-mini-chip:hover {
+  background: rgba(255, 0, 60, 0.08);
+  border-color: rgba(255, 0, 60, 0.35);
 }

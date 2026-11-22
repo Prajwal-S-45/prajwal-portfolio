@@ -31,14 +31,14 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(0, 240, 255, 0.8) 0%,
-    rgba(56, 189, 248, 0.9) 30%,
-    rgba(168, 85, 247, 0.9) 70%,
-    rgba(0, 240, 255, 0.3) 100%
+    rgba(255, 0, 60, 0.9) 0%,
+    rgba(168, 85, 247, 0.9) 35%,
+    rgba(0, 240, 255, 0.9) 70%,
+    rgba(0, 112, 243, 0.4) 100%
   );
   box-shadow: 
-    0 0 15px rgba(0, 240, 255, 0.5),
-    0 0 25px rgba(168, 85, 247, 0.3);
+    0 0 15px rgba(255, 0, 60, 0.5),
+    0 0 25px rgba(0, 240, 255, 0.4);
 }
 
 .timeline-items-flow {
@@ -102,21 +102,38 @@
 /* Journey Milestone Glass Card */
 .journey-glass-card {
   padding: 26px 30px;
-  background: rgba(9, 15, 34, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-xl);
+  background: rgba(4, 7, 18, 0.94);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  border-radius: var(--radius-lg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 14px 35px -12px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 14px 35px -12px rgba(0, 0, 0, 0.85);
+  position: relative;
+  overflow: hidden;
   transition: all var(--transition-normal);
+}
+
+.journey-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-cyan));
+  opacity: 0.7;
 }
 
 .journey-glass-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(0, 240, 255, 0.35);
+  border-color: rgba(0, 240, 255, 0.45);
   box-shadow: 
-    0 20px 45px -12px rgba(0, 0, 0, 0.75),
-    0 0 25px rgba(0, 240, 255, 0.15);
+    0 20px 45px -12px rgba(0, 0, 0, 0.95),
+    0 0 25px rgba(0, 240, 255, 0.18);
+}
+
+.journey-glass-card:hover::before {
+  opacity: 1;
 }
 
 .journey-card-top-bar {
@@ -193,4 +210,15 @@
   .journey-glass-card {
     padding: 20px 22px;
   }
+}
+
+/* Overdrive Mode for Journey */
+body.theme-overdrive .journey-glass-card:hover {
+  border-color: rgba(255, 0, 60, 0.55);
+  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.95), 0 0 25px rgba(255, 0, 60, 0.25);
+}
+
+body.theme-overdrive .timeline-node-beacon {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 16px rgba(255, 0, 60, 0.7);
 }

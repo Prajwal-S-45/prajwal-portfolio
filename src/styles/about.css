@@ -1,248 +1,260 @@
-/* ============================================================
-   ABOUT ME SECTION
-   ============================================================ */
-
+/* ==========================================================================
+   ABOUT ME SECTION — CYBERPUNK EDITORIAL LAYOUT
+   ========================================================================== */
 .about-section {
   position: relative;
   overflow: hidden;
 }
 
-/* Narrative Glass Header Card */
-.about-narrative-wrapper {
-  margin-bottom: 46px;
+.about-asymmetric-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: start;
 }
 
-.about-narrative-card {
-  padding: 38px 42px;
-  background: rgba(9, 15, 34, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-xl);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 16px 45px -15px rgba(0, 0, 0, 0.7);
+/* ==========================================================================
+   Left Column: Terminal Manifest Card
+   ========================================================================== */
+.about-terminal-col {
+  position: sticky;
+  top: 100px;
 }
 
-.narrative-top-row {
+.about-terminal-card {
+  padding: 0;
+  border-radius: var(--radius-lg);
+  background: rgba(6, 11, 25, 0.92);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(0, 240, 255, 0.1);
+  overflow: hidden;
+}
+
+.terminal-header-bar {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding-bottom: 24px;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: rgba(4, 7, 18, 0.85);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  margin-bottom: 24px;
+}
+
+.terminal-dots-cluster {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.term-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.term-dot.red { background: #ff003c; }
+.term-dot.yellow { background: #fcee0a; }
+.term-dot.green { background: #10b981; }
+
+.terminal-file-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.terminal-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.terminal-code-body {
+  padding: 22px 24px;
+  overflow-x: auto;
+}
+
+.code-block-content {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.code-keyword {
+  color: #ff003c;
+  font-weight: 600;
+}
+
+.code-pkg {
+  color: #38bdf8;
+}
+
+.code-comment {
+  color: #64748b;
+  font-style: italic;
+}
+
+.code-class {
+  color: #00f0ff;
+  font-weight: 700;
+}
+
+.code-fn {
+  color: #a855f7;
+  font-weight: 600;
+}
+
+.code-str {
+  color: #fcee0a;
+}
+
+.terminal-footer-meta {
+  padding: 14px 24px;
+  background: rgba(4, 7, 18, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.meta-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-.narrative-avatar-emblem {
-  width: 68px;
-  height: 68px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(139, 92, 246, 0.3));
-  border: 1.5px solid rgba(0, 240, 255, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
-  flex-shrink: 0;
-}
-
-.emblem-text {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 800;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.narrative-lead-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.lead-university-badge {
+.meta-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--accent-cyan);
-  background: rgba(0, 240, 255, 0.08);
-  border: 1px solid rgba(0, 240, 255, 0.25);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  margin-bottom: 6px;
-  width: fit-content;
-}
-
-.badge-cap-icon {
-  font-size: 0.82rem;
-}
-
-.narrative-name {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 3px;
-}
-
-.narrative-role-text {
-  font-size: 0.98rem;
-  color: #93c5fd;
-  font-weight: 500;
-}
-
-.narrative-location-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.88rem;
+  font-size: 0.74rem;
   color: var(--text-secondary);
-  background: rgba(14, 22, 45, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-}
-
-.loc-pin {
-  color: var(--accent-cyan);
-}
-
-.narrative-body-text {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.narrative-body-text p {
-  font-size: 1.02rem;
-  color: var(--text-secondary);
-  line-height: 1.75;
-}
-
-.narrative-body-text strong {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* 6 Key Pillars */
-.about-pillars-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.pillars-section-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.pillars-count-tag {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--text-muted);
   background: rgba(255, 255, 255, 0.04);
+  padding: 4px 10px;
+  border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
 }
 
-.about-pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+.meta-icon {
+  color: var(--accent-cyan);
 }
 
-.pillar-card {
-  padding: 26px;
-  height: 100%;
+/* ==========================================================================
+   Right Column: 5 Thematic Dimensions Grid
+   ========================================================================== */
+.about-dimensions-col {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  background: rgba(9, 15, 34, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: var(--radius-xl);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  gap: 16px;
+}
+
+.dimension-cyber-card {
+  position: relative;
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  background: rgba(6, 12, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
   transition: all var(--transition-normal);
 }
 
-.pillar-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(0, 240, 255, 0.35);
-  box-shadow: 
-    0 16px 40px -12px rgba(0, 0, 0, 0.7),
-    0 0 20px rgba(0, 240, 255, 0.12);
+.dim-glow-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  opacity: 0.7;
 }
 
-.pillar-card-top {
+.dim-card-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 18px;
+  gap: 14px;
+  margin-bottom: 12px;
 }
 
-.pillar-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
+.dim-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
   border: 1px solid;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   flex-shrink: 0;
   transition: transform var(--transition-fast);
 }
 
-.pillar-card:hover .pillar-icon-box {
-  transform: scale(1.1) rotate(4deg);
+.dim-title-group {
+  display: flex;
+  flex-direction: column;
 }
 
-.pillar-tag-badge {
+.dim-tag {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
 }
 
-.pillar-title {
-  font-size: 1.15rem;
+.dim-title {
+  font-size: 1.12rem;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 8px;
+  margin: 0;
 }
 
-.pillar-description {
+.dim-content {
   font-size: 0.88rem;
   color: var(--text-secondary);
   line-height: 1.6;
+  margin: 0;
 }
 
-/* Responsive */
+.dimension-cyber-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 240, 255, 0.12);
+}
+
+.dimension-cyber-card:hover .dim-icon-box {
+  transform: scale(1.08) rotate(3deg);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
 @media (max-width: 991px) {
-  .about-pillars-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .about-asymmetric-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .about-terminal-col {
+    position: static;
   }
 }
 
-@media (max-width: 640px) {
-  .about-narrative-card {
-    padding: 24px 20px;
+@media (max-width: 600px) {
+  .terminal-code-body {
+    padding: 18px 16px;
   }
-  .about-pillars-grid {
-    grid-template-columns: 1fr;
+  .code-block-content {
+    font-size: 0.76rem;
   }
-  .narrative-top-row {
-    flex-direction: column;
-    align-items: flex-start;
+  .dimension-cyber-card {
+    padding: 18px 16px;
   }
 }

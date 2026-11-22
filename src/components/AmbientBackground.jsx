@@ -80,6 +80,19 @@ const AmbientBackground = () => {
           ease: 'easeInOut',
         }}
       />
+      <motion.div
+        className="ambient-orb orb-red"
+        animate={{
+          x: [0, -40, 35, 0],
+          y: [0, -30, 45, 0],
+          scale: [1, 1.18, 0.9, 1],
+        }}
+        transition={{
+          duration: 20,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
 
       {/* 2. Mouse-Following Ambient Spotlight */}
       <div className="ambient-spotlight" />

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaFileAlt, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaFileAlt, FaExternalLinkAlt, FaBolt, FaSun } from 'react-icons/fa';
 import '../styles/navbar.css';
 
 const navItems = [
@@ -16,6 +16,28 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('portfolio_theme') || 'cyber';
+  });
+
+  useEffect(() => {
+    if (theme === 'overdrive') {
+      document.body.classList.add('theme-overdrive');
+    } else {
+      document.body.classList.remove('theme-overdrive');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'cyber' ? 'overdrive' : 'cyber';
+    setTheme(nextTheme);
+    localStorage.setItem('portfolio_theme', nextTheme);
+    if (nextTheme === 'overdrive') {
+      document.body.classList.add('theme-overdrive');
+    } else {
+      document.body.classList.remove('theme-overdrive');
+    }
+  };
 
   // Track scroll position to update sticky background and active section
   useEffect(() => {
@@ -117,8 +139,19 @@ const Navbar = () => {
           </ul>
         </nav>
 
-        {/* 3. Resume Button with Gradient Border */}
+        {/* 3. Resume Button & Theme Toggle */}
         <div className="navbar-actions-group">
+          {/* Cyberpunk Theme Toggle */}
+          <button
+            type="button"
+            className="navbar-theme-toggle-btn"
+            onClick={toggleTheme}
+            aria-label={`Toggle visual mode (current: ${theme})`}
+            title={`Switch to ${theme === 'cyber' ? 'Overdrive Red' : 'Neon Cyan'} theme`}
+          >
+            {theme === 'cyber' ? <FaBolt className="theme-toggle-icon bolt-cyan" /> : <FaSun className="theme-toggle-icon sun-red" />}
+          </button>
+
           <motion.a
             href="#resume"
             className="gradient-border-resume-btn"
@@ -193,6 +226,23 @@ const Navbar = () => {
                     </motion.li>
                   );
                 })}
+
+                {/* Mobile Theme Toggle */}
+                <motion.li
+                  className="mobile-menu-item"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: navItems.length * 0.04 + 0.02, duration: 0.2 }}
+                >
+                  <button
+                    type="button"
+                    className="mobile-theme-toggle-btn"
+                    onClick={toggleTheme}
+                  >
+                    {theme === 'cyber' ? <FaBolt className="theme-toggle-icon bolt-cyan" /> : <FaSun className="theme-toggle-icon sun-red" />}
+                    <span>Theme: {theme === 'cyber' ? 'Neon Cyan' : 'Overdrive Red'}</span>
+                  </button>
+                </motion.li>
 
                 {/* Mobile Resume Link */}
                 <motion.li

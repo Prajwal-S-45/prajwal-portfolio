@@ -1,35 +1,43 @@
 :root {
-  /* Color Palette - Deep Space & Futuristic Dark */
-  --bg-primary: #040711;
-  --bg-secondary: #080d1e;
-  --bg-tertiary: #0e162f;
-  --bg-card: rgba(13, 20, 38, 0.7);
-  --bg-card-hover: rgba(19, 29, 56, 0.85);
-  --bg-card-border: rgba(99, 130, 201, 0.14);
-  --bg-card-border-hover: rgba(0, 240, 255, 0.35);
+  /* ==========================================================================
+     CYBERPUNK FUTURISTIC PALETTE
+     ========================================================================== */
+  --bg-primary: #02040a;
+  --bg-secondary: #050a18;
+  --bg-tertiary: #091228;
+  --bg-card: rgba(7, 13, 29, 0.85);
+  --bg-card-hover: rgba(10, 20, 44, 0.94);
+  --bg-card-border: rgba(0, 240, 255, 0.16);
+  --bg-card-border-hover: rgba(0, 240, 255, 0.55);
 
-  /* Accent Colors */
+  /* Cyberpunk Core Accents */
+  --accent-red: #ff003c;
+  --accent-red-glow: rgba(255, 0, 60, 0.35);
   --accent-cyan: #00f0ff;
-  --accent-blue: #3b82f6;
-  --accent-indigo: #6366f1;
+  --accent-cyan-glow: rgba(0, 240, 255, 0.35);
+  --accent-electric: #0070f3;
+  --accent-blue: #38bdf8;
   --accent-purple: #8b5cf6;
   --accent-violet: #a855f7;
   --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
+  --accent-neon-yellow: #fcee0a;
 
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #00f0ff 0%, #3b82f6 50%, #8b5cf6 100%);
-  --gradient-secondary: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-  --gradient-glow: linear-gradient(135deg, rgba(0, 240, 255, 0.25) 0%, rgba(139, 92, 246, 0.25) 100%);
-  --gradient-card-border: linear-gradient(135deg, rgba(0, 240, 255, 0.3), rgba(139, 92, 246, 0.1), rgba(255, 255, 255, 0.05));
-  --gradient-surface: linear-gradient(180deg, rgba(16, 24, 48, 0.75) 0%, rgba(8, 13, 30, 0.85) 100%);
+  --gradient-cyber: linear-gradient(135deg, #ff003c 0%, #a855f7 50%, #00f0ff 100%);
+  --gradient-primary: linear-gradient(135deg, #00f0ff 0%, #3b82f6 50%, #a855f7 100%);
+  --gradient-secondary: linear-gradient(135deg, #ff003c 0%, #ec4899 100%);
+  --gradient-cyan-blue: linear-gradient(135deg, #00f0ff 0%, #0070f3 100%);
+  --gradient-glow: linear-gradient(135deg, rgba(255, 0, 60, 0.25) 0%, rgba(0, 240, 255, 0.25) 100%);
+  --gradient-card-border: linear-gradient(135deg, rgba(0, 240, 255, 0.4), rgba(255, 0, 60, 0.2), rgba(255, 255, 255, 0.05));
+  --gradient-surface: linear-gradient(180deg, rgba(10, 18, 38, 0.85) 0%, rgba(4, 8, 18, 0.95) 100%);
 
   /* Text Colors */
   --text-main: #f1f5f9;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
   --text-highlight: #ffffff;
-  --text-accent: #38bdf8;
+  --text-accent: #00f0ff;
+  --text-cyber-red: #ff2a5f;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -38,21 +46,23 @@
 
   /* Borders & Shadows */
   --border-glass: 1px solid rgba(255, 255, 255, 0.08);
-  --border-glass-glow: 1px solid rgba(0, 240, 255, 0.3);
-  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.35);
-  --shadow-glow-cyan: 0 0 25px rgba(0, 240, 255, 0.18);
-  --shadow-glow-purple: 0 0 25px rgba(139, 92, 246, 0.2);
-  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --shadow-card-hover: 0 20px 40px -15px rgba(0, 240, 255, 0.15), 0 0 25px rgba(139, 92, 246, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --border-glass-glow: 1px solid rgba(0, 240, 255, 0.35);
+  --border-cyber-red: 1px solid rgba(255, 0, 60, 0.35);
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.45);
+  --shadow-glow-cyan: 0 0 25px rgba(0, 240, 255, 0.25);
+  --shadow-glow-red: 0 0 25px rgba(255, 0, 60, 0.25);
+  --shadow-glow-purple: 0 0 25px rgba(168, 85, 247, 0.25);
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-card-hover: 0 20px 45px -15px rgba(0, 240, 255, 0.2), 0 0 30px rgba(255, 0, 60, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 
   /* Layout Spacing */
-  --section-padding-y: 100px;
-  --container-max-width: 1240px;
+  --section-padding-y: 110px;
+  --container-max-width: 1260px;
   --container-padding-x: 24px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
   /* Transitions */
@@ -70,3 +80,14 @@
   }
 }
 
+
+/* Theme Overdrive Accent Shift */
+body.theme-overdrive {
+  --accent-cyan: #ff003c;
+  --accent-cyan-glow: rgba(255, 0, 60, 0.4);
+  --accent-red: #00f0ff;
+  --accent-red-glow: rgba(0, 240, 255, 0.4);
+  --gradient-primary: linear-gradient(135deg, #ff003c 0%, #ff2a5f 50%, #00f0ff 100%);
+  --bg-card-border: rgba(255, 0, 60, 0.22);
+  --bg-card-border-hover: rgba(255, 0, 60, 0.6);
+}

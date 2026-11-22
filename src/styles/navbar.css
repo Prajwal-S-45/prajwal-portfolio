@@ -147,6 +147,62 @@
   gap: 12px;
 }
 
+/* Cyberpunk Theme Mode Toggle */
+.navbar-theme-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: rgba(6, 12, 28, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: #ffffff;
+  padding: 0;
+}
+
+.navbar-theme-toggle-btn:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.4);
+  transform: scale(1.06);
+}
+
+.theme-toggle-icon.bolt-cyan {
+  color: #00f0ff;
+  font-size: 0.92rem;
+  filter: drop-shadow(0 0 6px #00f0ff);
+}
+
+.theme-toggle-icon.sun-red {
+  color: #ff003c;
+  font-size: 0.92rem;
+  filter: drop-shadow(0 0 6px #ff003c);
+}
+
+.mobile-theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mobile-theme-toggle-btn:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.08);
+}
+
 .gradient-border-resume-btn {
   position: relative;
   display: inline-flex;

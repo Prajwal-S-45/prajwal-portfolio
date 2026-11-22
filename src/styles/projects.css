@@ -19,36 +19,40 @@
 
 .filter-btn {
   position: relative;
-  padding: 8px 18px;
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
-  font-weight: 500;
+  padding: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--text-secondary);
-  border-radius: var(--radius-full);
-  background: rgba(14, 22, 45, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+  background: rgba(8, 12, 28, 0.7);
+  border: 1px solid rgba(0, 240, 255, 0.15);
   cursor: pointer;
   transition: all var(--transition-fast);
+  backdrop-filter: blur(8px);
 }
 
 .filter-btn:hover {
   color: #ffffff;
-  border-color: rgba(0, 240, 255, 0.3);
+  border-color: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
 }
 
 .filter-btn.active {
   color: #ffffff;
-  font-weight: 600;
-  border-color: transparent;
+  font-weight: 700;
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
 }
 
 .filter-pill-glow {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.85) 0%, rgba(139, 92, 246, 0.85) 100%);
-  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, rgba(255, 0, 60, 0.85) 0%, rgba(0, 240, 255, 0.85) 100%);
+  border-radius: var(--radius-sm);
   z-index: -1;
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.45);
 }
 
 /* 2. Modern Bento Grid */
@@ -67,19 +71,39 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: rgba(9, 14, 32, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(4, 7, 18, 0.92);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  box-shadow: 0 16px 40px -15px rgba(0, 0, 0, 0.85);
+  position: relative;
   transition: all var(--transition-normal);
 }
 
+.project-bento-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-cyan), var(--accent-electric));
+  opacity: 0.6;
+  z-index: 5;
+  transition: opacity var(--transition-fast);
+}
+
 .project-bento-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(0, 240, 255, 0.35);
+  transform: translateY(-6px);
+  border-color: rgba(0, 240, 255, 0.5);
   box-shadow: 
-    0 20px 45px -15px rgba(0, 0, 0, 0.75),
-    0 0 25px rgba(0, 240, 255, 0.15);
+    0 24px 50px -15px rgba(0, 0, 0, 0.9),
+    0 0 30px rgba(0, 240, 255, 0.22),
+    0 0 50px rgba(255, 0, 60, 0.12);
+}
+
+.project-bento-card:hover::before {
+  opacity: 1;
 }
 
 /* Visual Mockup Banner Frame */
@@ -636,16 +660,21 @@
 }
 
 .view-details-btn {
-  background: rgba(0, 240, 255, 0.12);
-  border: 1px solid rgba(0, 240, 255, 0.35);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.4);
   color: var(--accent-cyan);
   flex: 1;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
 }
 
 .view-details-btn:hover {
-  background: rgba(0, 240, 255, 0.22);
+  background: rgba(0, 240, 255, 0.2);
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 16px rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  color: #ffffff;
 }
 
 .btn-arrow {
@@ -653,19 +682,49 @@
 }
 
 .view-details-btn:hover .btn-arrow {
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 .github-btn {
-  background: rgba(14, 22, 45, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 12, 26, 0.85);
+  border: 1px solid rgba(255, 0, 60, 0.35);
   color: #ffffff;
 }
 
 .github-btn:hover {
-  background: rgba(22, 34, 70, 0.9);
-  border-color: #ffffff;
+  background: rgba(255, 0, 60, 0.15);
+  border-color: var(--accent-red);
+  box-shadow: 0 0 16px rgba(255, 0, 60, 0.35);
   transform: translateY(-2px);
+}
+
+/* Overdrive Mode for Projects */
+body.theme-overdrive .filter-btn.active {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 20px rgba(255, 0, 60, 0.4);
+}
+
+body.theme-overdrive .filter-pill-glow {
+  background: linear-gradient(135deg, rgba(255, 0, 60, 0.95) 0%, rgba(252, 238, 10, 0.8) 100%);
+  box-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+}
+
+body.theme-overdrive .project-bento-card:hover {
+  border-color: rgba(255, 0, 60, 0.6);
+  box-shadow: 
+    0 24px 50px -15px rgba(0, 0, 0, 0.95),
+    0 0 35px rgba(255, 0, 60, 0.3);
+}
+
+body.theme-overdrive .view-details-btn {
+  border-color: rgba(255, 0, 60, 0.45);
+  color: var(--accent-red);
+}
+
+body.theme-overdrive .view-details-btn:hover {
+  background: rgba(255, 0, 60, 0.2);
+  border-color: var(--accent-red);
+  box-shadow: 0 0 20px rgba(255, 0, 60, 0.45);
 }
 
 /* ============================================================

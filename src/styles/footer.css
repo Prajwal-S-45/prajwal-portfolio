@@ -1,8 +1,8 @@
 .portfolio-footer {
   position: relative;
   z-index: 10;
-  background: #03060f;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #02040a;
+  border-top: 1px solid rgba(0, 240, 255, 0.15);
   padding-top: 70px;
   padding-bottom: 30px;
   overflow: hidden;
@@ -12,10 +12,11 @@
   content: '';
   position: absolute;
   top: 0;
-  left: 20%;
-  right: 20%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.6), rgba(139, 92, 246, 0.6), transparent);
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-red) 30%, var(--accent-cyan) 70%, transparent);
+  box-shadow: 0 0 12px var(--accent-cyan);
 }
 
 .footer-top-grid {
@@ -192,5 +193,22 @@ button.footer-link {
     grid-template-columns: 1fr;
     gap: 36px;
   }
+}
+
+/* Overdrive Mode for Footer */
+body.theme-overdrive .portfolio-footer::before {
+  background: linear-gradient(90deg, transparent, var(--accent-red) 50%, transparent);
+  box-shadow: 0 0 12px var(--accent-red);
+}
+
+body.theme-overdrive .footer-link:hover {
+  color: var(--accent-red);
+}
+
+body.theme-overdrive .footer-social-btn:hover {
+  background: rgba(255, 0, 60, 0.15);
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  box-shadow: 0 0 16px rgba(255, 0, 60, 0.4);
 }
 

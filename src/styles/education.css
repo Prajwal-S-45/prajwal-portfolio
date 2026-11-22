@@ -18,26 +18,26 @@
 .education-glass-card {
   position: relative;
   padding: 36px 40px;
-  background: rgba(9, 15, 34, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-xl);
+  background: rgba(4, 7, 18, 0.94);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  border-radius: var(--radius-lg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 16px 45px -15px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 16px 45px -15px rgba(0, 0, 0, 0.85);
   overflow: hidden;
   transition: all var(--transition-normal);
 }
 
 .education-glass-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(0, 240, 255, 0.35);
+  border-color: rgba(0, 240, 255, 0.45);
   box-shadow: 
-    0 22px 50px -15px rgba(0, 0, 0, 0.8),
-    0 0 30px rgba(0, 240, 255, 0.12);
+    0 22px 50px -15px rgba(0, 0, 0, 0.95),
+    0 0 30px rgba(0, 240, 255, 0.18);
 }
 
 .is-university-card {
-  border-color: rgba(0, 240, 255, 0.22);
+  border-color: rgba(0, 240, 255, 0.28);
 }
 
 /* Glowing Top Trim */
@@ -50,11 +50,11 @@
 }
 
 .edu-top-trim.trim-cyan {
-  background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-cyan));
 }
 
 .edu-top-trim.trim-purple {
-  background: linear-gradient(90deg, transparent, #a855f7, transparent);
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
 }
 
 /* Header Cluster */
@@ -431,4 +431,20 @@
     padding-left: 18px;
     padding-right: 18px;
   }
+}
+
+/* Overdrive Mode for Education */
+body.theme-overdrive .education-glass-card:hover {
+  border-color: rgba(255, 0, 60, 0.55);
+  box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.95), 0 0 30px rgba(255, 0, 60, 0.25);
+}
+
+body.theme-overdrive .modal-done-btn {
+  border-color: rgba(255, 0, 60, 0.4);
+  color: var(--accent-red);
+}
+
+body.theme-overdrive .modal-done-btn:hover {
+  background: var(--accent-red);
+  color: #ffffff;
 }

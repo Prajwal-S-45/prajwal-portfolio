@@ -9,7 +9,10 @@ import {
   FaBookReader,
   FaGraduationCap,
   FaMapMarkerAlt,
-  FaCheckCircle
+  FaTerminal,
+  FaCompass,
+  FaRoad,
+  FaShieldAlt
 } from 'react-icons/fa';
 import SectionHeading from '../components/SectionHeading';
 import GlassCard from '../components/GlassCard';
@@ -17,54 +20,46 @@ import { portfolioData } from '../data/portfolioData';
 import { fadeInUp, staggerContainer } from '../utils/motionVariants';
 import '../styles/about.css';
 
-const pillars = [
+const aboutDimensions = [
   {
-    id: "programming",
-    title: "Programming",
-    icon: <FaCode />,
+    id: "background",
+    title: "My Background",
+    icon: <FaGraduationCap />,
     color: "#00f0ff",
-    tag: "Core Discipline",
-    description: "Writing clean, modular, and maintainable code in Java, Python, and JavaScript with strong adherence to Object-Oriented principles."
+    tag: "Education & Roots",
+    content: "Computer Science & Engineering undergraduate at REVA University, Bengaluru. Rooted in strong theoretical foundations of computer systems, object-oriented design, and database engineering."
   },
   {
-    id: "problem-solving",
-    title: "Problem Solving",
-    icon: <FaLightbulb />,
-    color: "#f59e0b",
-    tag: "Algorithmic Logic",
-    description: "Approaching complex software challenges with structured algorithmic thinking, data structures, and optimized time/space complexity."
-  },
-  {
-    id: "backend-dev",
-    title: "Backend Development",
+    id: "development-interests",
+    title: "Development Interests",
     icon: <FaServer />,
+    color: "#ff003c",
+    tag: "Architecture & Scale",
+    content: "Building high-performance Java backend services, architecting normalized MySQL schemas, exploring RESTful microservices, and developing real-time synchronized applications using WebSockets."
+  },
+  {
+    id: "technical-direction",
+    title: "Technical Direction",
+    icon: <FaCompass />,
     color: "#a855f7",
-    tag: "Server Architecture",
-    description: "Designing scalable server-side systems, RESTful web services, multi-tier MVC architectures, and secure API endpoints."
+    tag: "Future Roadmap",
+    content: "Expanding deep expertise across the enterprise Spring ecosystem, cloud-native deployments, distributed concurrency, and integrating intelligent AI APIs into production systems."
   },
   {
-    id: "database-mgmt",
-    title: "Database Management",
-    icon: <FaDatabase />,
+    id: "approach",
+    title: "Approach to Development",
+    icon: <FaShieldAlt />,
     color: "#38bdf8",
-    tag: "Relational Persistence",
-    description: "Architecting normalized relational schemas in MySQL, optimizing complex SQL queries, and ensuring ACID transactional consistency."
+    tag: "Engineering Philosophy",
+    content: "Writing clean, modular code following SOLID principles. Prioritizing defensive schema design (ACID compliance), predictable API contracts, and optimal time/space complexity (O(N), O(log N))."
   },
   {
-    id: "practical-apps",
-    title: "Building Practical Applications",
-    icon: <FaLaptopCode />,
+    id: "learning-journey",
+    title: "Learning Journey",
+    icon: <FaRoad />,
     color: "#10b981",
-    tag: "Applied Engineering",
-    description: "Translating real-world user requirements into end-to-end full-stack applications—from intuitive frontends to persistent backends."
-  },
-  {
-    id: "continuous-learning",
-    title: "Continuous Learning",
-    icon: <FaBookReader />,
-    color: "#ec4899",
-    tag: "Growth Mindset",
-    description: "Proactively expanding my technical toolkit, exploring distributed systems, modern frameworks, and industry best practices."
+    tag: "Continuous Evolution",
+    content: "Self-driven engineer actively practicing daily coding patterns on LeetCode, contributing to open-source GitHub repositories, and transforming complex specifications into deployable software."
   }
 ];
 
@@ -75,90 +70,95 @@ const About = () => {
     <section id="about" className="section-wrapper about-section">
       <div className="container">
         <SectionHeading
-          badge="Professional Profile"
+          badge="// 01. PROFILE_MANIFEST"
           title="About"
-          highlight="Me"
-          subtitle="A Computer Science and Engineering student at REVA University dedicated to Java Full Stack Development, robust backend architectures, and continuous learning."
+          highlight="My Journey"
+          subtitle="A comprehensive look at my engineering philosophy, technical background, and approach to building scalable software."
         />
 
-        {/* Narrative Glass Header Card */}
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="about-narrative-wrapper"
-        >
-          <GlassCard glowColor="cyan" className="about-narrative-card">
-            <div className="narrative-top-row">
-              <div className="narrative-avatar-emblem">
-                <span className="emblem-text">PS</span>
-              </div>
-              <div className="narrative-lead-info">
-                <span className="lead-university-badge">
-                  <FaGraduationCap className="badge-cap-icon" /> REVA University &bull; B.Tech CSE
-                </span>
-                <h3 className="narrative-name">{personal.fullName || "Prajwal S A"}</h3>
-                <p className="narrative-role-text">{personal.title}</p>
-              </div>
-              <div className="narrative-location-box">
-                <FaMapMarkerAlt className="loc-pin" />
-                <span>{personal.location}</span>
-              </div>
-            </div>
-
-            <div className="narrative-body-text">
-              <p>
-                I am a <strong>Computer Science and Engineering student</strong> at <strong>REVA University</strong> with a strong passion for <strong>Java Full Stack Development</strong>. My technical foundation centers on building reliable server-side systems, designing structured relational databases, and crafting responsive user experiences.
-              </p>
-              <p>
-                Driven by curiosity and a commitment to continuous learning, I enjoy transforming complex requirements into functional, scalable software. Whether modeling database schemas, optimizing backend APIs, or solving algorithmic problems, I focus on writing clean, well-architected code that delivers measurable value.
-              </p>
-            </div>
-          </GlassCard>
-        </motion.div>
-
-        {/* 6 Key Pillars Bento Grid */}
-        <div className="about-pillars-header">
-          <h3 className="pillars-section-title">
-            <span className="gradient-text">Core Engineering Pillars</span> & Focus Areas
-          </h3>
-          <span className="pillars-count-tag">6 Focus Disciplines</span>
-        </div>
-
-        <motion.div
-          className="about-pillars-grid"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-        >
-          {pillars.map((pillar) => (
-            <motion.div key={pillar.id} variants={fadeInUp}>
-              <GlassCard
-                glowColor={pillar.id.includes('database') || pillar.id.includes('programming') ? 'cyan' : 'purple'}
-                className="pillar-card"
-              >
-                <div className="pillar-card-top">
-                  <div
-                    className="pillar-icon-box"
-                    style={{
-                      color: pillar.color,
-                      backgroundColor: `${pillar.color}15`,
-                      borderColor: `${pillar.color}35`
-                    }}
-                  >
-                    {pillar.icon}
-                  </div>
-                  <span className="pillar-tag-badge">{pillar.tag}</span>
+        <div className="about-asymmetric-layout">
+          {/* Left Column: Cyberpunk Interactive Code Manifest Card */}
+          <motion.div
+            variants={fadeInUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="about-terminal-col"
+          >
+            <GlassCard glowColor="cyan" className="about-terminal-card">
+              <div className="terminal-header-bar">
+                <div className="terminal-dots-cluster">
+                  <span className="term-dot red" />
+                  <span className="term-dot yellow" />
+                  <span className="term-dot green" />
                 </div>
+                <span className="terminal-file-title">PrajwalManifest.java</span>
+                <span className="terminal-status-pill">STATUS: ONLINE</span>
+              </div>
 
-                <h4 className="pillar-title">{pillar.title}</h4>
-                <p className="pillar-description">{pillar.description}</p>
-              </GlassCard>
-            </motion.div>
-          ))}
-        </motion.div>
+              <div className="terminal-code-body">
+                <pre className="code-block-content">
+                  <code>
+                    <span className="code-keyword">package</span> <span className="code-pkg">com.prajwal.identity</span>;{'\n\n'}
+                    <span className="code-comment">/**{'\n'} * Verified Software Developer Profile{'\n'} * Core: Java Full Stack & System Engineering{'\n'} */</span>{'\n'}
+                    <span className="code-keyword">public class</span> <span className="code-class">DeveloperProfile</span> {'{'}{'\n'}
+                    {'  '}<span className="code-keyword">private final String</span> name = <span className="code-str">"Prajwal S A"</span>;{'\n'}
+                    {'  '}<span className="code-keyword">private final String</span> institution = <span className="code-str">"REVA University"</span>;{'\n'}
+                    {'  '}<span className="code-keyword">private final String</span> degree = <span className="code-str">"B.Tech CSE"</span>;{'\n'}
+                    {'  '}<span className="code-keyword">private final String</span> location = <span className="code-str">"Bengaluru, India"</span>;{'\n\n'}
+                    {'  '}<span className="code-keyword">public String</span> <span className="code-fn">getMission</span>() {'{'}{'\n'}
+                    {'    '}<span className="code-keyword">return</span> <span className="code-str">"Architect scalable systems, "</span> +{'\n'}
+                    {'           '}<span className="code-str">"optimize relational databases, "</span> +{'\n'}
+                    {'           '}<span className="code-str">"and engineer robust web products."</span>;{'\n'}
+                    {'  '}{'}'}{'\n'}
+                    {'}'}
+                  </code>
+                </pre>
+              </div>
+
+              <div className="terminal-footer-meta">
+                <div className="meta-badge-row">
+                  <span className="meta-badge">
+                    <FaGraduationCap className="meta-icon" /> REVA University
+                  </span>
+                  <span className="meta-badge">
+                    <FaMapMarkerAlt className="meta-icon" /> Bengaluru, IN
+                  </span>
+                </div>
+              </div>
+            </GlassCard>
+          </motion.div>
+
+          {/* Right Column: 5 Thematic Dimensions Grid */}
+          <motion.div
+            className="about-dimensions-col"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.12 }}
+          >
+            {aboutDimensions.map((dim, idx) => (
+              <motion.div key={dim.id} variants={fadeInUp}>
+                <div className="dimension-cyber-card">
+                  <div className="dim-glow-edge" style={{ background: `linear-gradient(90deg, transparent, ${dim.color}, transparent)` }} />
+                  <div className="dim-card-header">
+                    <div
+                      className="dim-icon-box"
+                      style={{ color: dim.color, borderColor: `${dim.color}40`, backgroundColor: `${dim.color}15` }}
+                    >
+                      {dim.icon}
+                    </div>
+                    <div className="dim-title-group">
+                      <span className="dim-tag" style={{ color: dim.color }}>{dim.tag}</span>
+                      <h4 className="dim-title">{dim.title}</h4>
+                    </div>
+                  </div>
+                  <p className="dim-content">{dim.content}</p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -30,37 +30,38 @@ body {
   min-height: 100vh;
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar - Cyberpunk Neon Track */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: #02040a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(99, 130, 201, 0.25);
-  border-radius: var(--radius-full);
+  background: linear-gradient(180deg, #ff003c 0%, #00f0ff 100%);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 240, 255, 0.5);
+  background: #00f0ff;
+  box-shadow: 0 0 10px #00f0ff;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(0, 240, 255, 0.25);
+  background: rgba(0, 240, 255, 0.3);
   color: #ffffff;
 }
 
-/* Typography Defaults */
+/* Typography Defaults - Bold Cinematic Header Styling */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-highlight);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 p {
@@ -112,30 +113,35 @@ code, pre {
   z-index: 2;
 }
 
-/* Animated Gradient Text */
+/* ==========================================================================
+   CYBERPUNK HUD GRADIENTS & TEXT
+   ========================================================================== */
 .gradient-text,
 .animated-gradient-text {
-  background: linear-gradient(135deg, #00f0ff 0%, #3b82f6 25%, #a855f7 50%, #ec4899 75%, #00f0ff 100%);
+  background: linear-gradient(135deg, #ff003c 0%, #a855f7 35%, #00f0ff 70%, #ff003c 100%);
   background-size: 250% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   display: inline-block;
-  animation: shineGradientText 8s linear infinite;
+  animation: shineCyberGradient 7s linear infinite;
   will-change: background-position;
 }
 
-@keyframes shineGradientText {
-  0% {
-    background-position: 0% center;
-  }
-  100% {
-    background-position: 250% center;
-  }
+@keyframes shineCyberGradient {
+  0% { background-position: 0% center; }
+  100% { background-position: 250% center; }
 }
 
 .gradient-text-cyan {
-  background: linear-gradient(135deg, #00f0ff 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, #00f0ff 0%, #0070f3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-red {
+  background: linear-gradient(135deg, #ff003c 0%, #ff2a5f 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -148,42 +154,51 @@ code, pre {
   background-clip: text;
 }
 
-/* Glassmorphism Cards */
-.glass-panel {
-  background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--bg-card-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+/* Tactical HUD Badges */
+.cyber-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 4px;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: #00f0ff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.15);
 }
 
-.glass-panel:hover {
+.cyber-hud-badge.red-accent {
+  background: rgba(255, 0, 60, 0.08);
+  border-color: rgba(255, 0, 60, 0.4);
+  color: #ff003c;
+  box-shadow: 0 0 12px rgba(255, 0, 60, 0.15);
+}
+
+.hud-bracket {
+  opacity: 0.5;
+  font-weight: 700;
+}
+
+/* Cyber Tactical Panel */
+.cyber-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.cyber-panel:hover {
   border-color: var(--bg-card-border-hover);
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Glowing Border Accent */
-.glowing-border {
-  position: relative;
-}
-
-.glowing-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.4), rgba(139, 92, 246, 0.1), transparent);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Subtle Grid Background Pattern */
+/* Subtle Tactical Grid Overlay */
 .cyber-grid {
   position: fixed;
   top: 0;
@@ -193,17 +208,17 @@ code, pre {
   pointer-events: none;
   z-index: 1;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 50px 50px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 80%);
+    linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 0, 60, 0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 85%);
 }
 
 /* Bento Grid System */
 .bento-grid {
   display: grid;
-  gap: 20px;
+  gap: 22px;
 }
 
 @media (min-width: 768px) {
@@ -220,8 +235,7 @@ code, pre {
 
 @media (max-width: 767px) {
   :root {
-    --section-padding-y: 60px;
+    --section-padding-y: 75px;
     --container-padding-x: 18px;
   }
 }
-

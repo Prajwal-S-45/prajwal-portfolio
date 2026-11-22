@@ -46,6 +46,14 @@
   background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(37, 99, 235, 0.15) 70%, transparent 100%);
 }
 
+.orb-red {
+  width: 520px;
+  height: 520px;
+  bottom: 25%;
+  right: 18%;
+  background: radial-gradient(circle, rgba(255, 0, 60, 0.48) 0%, rgba(168, 85, 247, 0.15) 65%, transparent 100%);
+}
+
 /* ==========================================================================
    Mouse-Following Ambient Spotlight
    ========================================================================== */
@@ -53,9 +61,10 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    700px circle at var(--spotlight-x, 50vw) var(--spotlight-y, 40vh),
-    rgba(0, 240, 255, 0.055) 0%,
-    rgba(168, 85, 247, 0.025) 35%,
+    720px circle at var(--spotlight-x, 50vw) var(--spotlight-y, 40vh),
+    rgba(0, 240, 255, 0.06) 0%,
+    rgba(255, 0, 60, 0.035) 30%,
+    rgba(168, 85, 247, 0.02) 55%,
     transparent 75%
   );
   pointer-events: none;
