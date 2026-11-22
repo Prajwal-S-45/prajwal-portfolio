@@ -294,3 +294,141 @@
     align-items: flex-start;
   }
 }
+
+
+/* ============================================================
+   EDUCATION MODAL OVERLAY
+   ============================================================ */
+
+.education-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(3, 6, 17, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.education-modal-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  max-height: 88vh;
+  background: rgba(8, 14, 30, 0.96);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  border-radius: var(--radius-xl);
+  box-shadow: 
+    0 25px 70px rgba(0, 0, 0, 0.85),
+    0 0 35px rgba(0, 240, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.education-modal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(4, 7, 18, 0.65);
+}
+
+.modal-badge-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+  display: inline-block;
+}
+
+.education-modal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.education-modal-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.education-modal-close-btn:hover {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  transform: rotate(90deg);
+}
+
+.education-modal-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+
+.education-cards-wrapper.in-modal {
+  gap: 22px;
+}
+
+.education-modal-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(4, 7, 18, 0.65);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.modal-footer-note {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.modal-done-btn {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: var(--accent-cyan);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.modal-done-btn:hover {
+  background: var(--accent-cyan);
+  color: #040711;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .education-modal-top-bar,
+  .education-modal-body,
+  .education-modal-bottom-bar {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

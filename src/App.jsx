@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import ScrollProgress from './components/ScrollProgress';
 import CustomCursor from './components/CustomCursor';
 import AmbientBackground from './components/AmbientBackground';
@@ -15,8 +15,32 @@ import Resume from './sections/Resume';
 import Contact from './sections/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import EducationModal from './components/EducationModal';
 
 function App() {
+  const [isEducationModalOpen, setIsEducationModalOpen] = useState(false);
+
+  // Automatically open education modal if URL hash is #education
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === '#education') {
+        setIsEducationModalOpen(true);
+      }
+    };
+
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+    return () => window.removeEventListener('hashchange', checkHash);
+  }, []);
+
+  const handleCloseEducation = () => {
+    setIsEducationModalOpen(false);
+    // Clear hash if it was #education without jumping
+    if (window.location.hash === '#education') {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
   return (
     <div className="portfolio-app-root">
       {/* 1. Viewport Top Neon Scroll Progress Bar */}
@@ -64,11 +88,17 @@ function App() {
         <Contact />
       </main>
 
-      {/* Footer */}
-      <Footer />
+      {/* Footer with Education Modal Trigger */}
+      <Footer onOpenEducation={() => setIsEducationModalOpen(true)} />
 
       {/* Floating Scroll To Top Button */}
       <ScrollToTop />
+
+      {/* Dedicated Education Modal */}
+      <EducationModal
+        isOpen={isEducationModalOpen}
+        onClose={handleCloseEducation}
+      />
     </div>
   );
 }

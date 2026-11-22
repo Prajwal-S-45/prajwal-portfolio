@@ -4,7 +4,7 @@ import { SiLeetcode, SiHackerrank } from 'react-icons/si';
 import { portfolioData } from '../data/portfolioData';
 import '../styles/footer.css';
 
-const Footer = () => {
+const Footer = ({ onOpenEducation }) => {
   const { personal } = portfolioData;
 
   const quickNav = [
@@ -46,9 +46,23 @@ const Footer = () => {
             <ul className="footer-nav-links">
               {quickNav.map((link) => (
                 <li key={link.name}>
-                  <a href={link.href} className="footer-link">
-                    {link.name}
-                  </a>
+                  {link.name === 'Education' ? (
+                    <button
+                      type="button"
+                      className="footer-link"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        if (onOpenEducation) onOpenEducation();
+                      }}
+                      title="View Education Background & Academic Credentials"
+                    >
+                      {link.name}
+                    </button>
+                  ) : (
+                    <a href={link.href} className="footer-link">
+                      {link.name}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
