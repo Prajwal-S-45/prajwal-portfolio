@@ -161,7 +161,7 @@ ${education.map(e => `* ${e.institution} - ${e.degree} in ${e.branch || e.field}
               </div>
 
               {/* Document Section: Education */}
-              <div className="doc-section">
+              <div className="doc-section" id="education">
                 <h5 className="doc-section-title">
                   <FaGraduationCap className="doc-icon" /> Education & Academic Credentials
                 </h5>

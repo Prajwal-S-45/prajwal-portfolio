@@ -8,7 +8,6 @@ import About from './sections/About';
 import TechnicalSkills from './sections/TechnicalSkills';
 import TechStack from './sections/TechStack';
 import Projects from './sections/Projects';
-import Education from './sections/Education';
 import Journey from './sections/Journey';
 import Certifications from './sections/Certifications';
 import CodingProfiles from './sections/CodingProfiles';
@@ -48,9 +47,6 @@ function App() {
 
         {/* Featured Projects */}
         <Projects />
-
-        {/* Education */}
-        <Education />
 
         {/* Professional Journey */}
         <Journey />
