@@ -55,24 +55,6 @@
 }
 
 /* ==========================================================================
-   Mouse-Following Ambient Spotlight
-   ========================================================================== */
-.ambient-spotlight {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    720px circle at var(--spotlight-x, 50vw) var(--spotlight-y, 40vh),
-    rgba(0, 240, 255, 0.06) 0%,
-    rgba(255, 0, 60, 0.035) 30%,
-    rgba(168, 85, 247, 0.02) 55%,
-    transparent 75%
-  );
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-  will-change: background;
-}
-
-/* ==========================================================================
    Lightweight CSS Floating Background Particles
    ========================================================================== */
 .ambient-particles-layer {
@@ -155,9 +137,6 @@
     height: 300px;
     filter: blur(80px);
     opacity: 0.22;
-  }
-  .ambient-spotlight {
-    background: radial-gradient(circle at 50% 30%, rgba(0, 240, 255, 0.05), transparent 70%);
   }
   .ambient-particles-layer {
     opacity: 0.6;

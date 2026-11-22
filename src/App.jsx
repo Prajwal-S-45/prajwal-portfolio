@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import ScrollProgress from './components/ScrollProgress';
 import CustomCursor from './components/CustomCursor';
 import AmbientBackground from './components/AmbientBackground';
+import CursorSpotlight from './components/CursorSpotlight';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
 import About from './sections/About';
@@ -50,8 +51,11 @@ function App() {
       {/* 2. Custom Glowing Cursor (Desktop Only) */}
       <CustomCursor />
 
-      {/* 3. Futuristic Ambient Dynamic Lighting, Particles & Spotlight */}
+      {/* 3. Futuristic Ambient Dynamic Lighting & Particles */}
       <AmbientBackground />
+
+      {/* 3.1. Interactive Cursor-Following Ambient Spotlight (Multi-Layer Lerp) */}
+      <CursorSpotlight />
 
       {/* 4. Navbar */}
       <Navbar />

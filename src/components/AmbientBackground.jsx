@@ -1,45 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import '../styles/ambient.css';
 
 const AmbientBackground = () => {
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    // Only track spotlight on desktop devices with fine pointers
-    const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    if (!mediaQuery.matches || reducedMotionQuery.matches) return;
-
-    let rafId = null;
-    let targetX = window.innerWidth / 2;
-    let targetY = window.innerHeight / 2;
-
-    const handleMouseMove = (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-
-      if (!rafId) {
-        rafId = requestAnimationFrame(() => {
-          if (containerRef.current) {
-            containerRef.current.style.setProperty('--spotlight-x', `${targetX}px`);
-            containerRef.current.style.setProperty('--spotlight-y', `${targetY}px`);
-          }
-          rafId = null;
-        });
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   return (
-    <div ref={containerRef} className="ambient-background" aria-hidden="true">
+    <div className="ambient-background" aria-hidden="true">
       {/* 1. Dynamic Ambient Glowing Orbs */}
       <motion.div
         className="ambient-orb orb-cyan"
@@ -94,10 +59,7 @@ const AmbientBackground = () => {
         }}
       />
 
-      {/* 2. Mouse-Following Ambient Spotlight */}
-      <div className="ambient-spotlight" />
-
-      {/* 3. Floating Background Particles (Pure Lightweight CSS) */}
+      {/* 2. Floating Background Particles (Pure Lightweight CSS) */}
       <div className="ambient-particles-layer">
         <span className="particle p1" />
         <span className="particle p2" />
