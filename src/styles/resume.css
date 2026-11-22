@@ -220,11 +220,28 @@
     background: #ffffff !important;
     color: #111827 !important;
   }
-  .ambient-background, .navbar-header, .portfolio-footer, .scroll-to-top-btn, .resume-controls-bar {
+  .floating-navbar-wrapper,
+  .ambient-background,
+  .custom-cursor-root,
+  .scroll-progress-track,
+  .portfolio-footer,
+  .scroll-to-top-btn,
+  .resume-controls-bar,
+  #hero,
+  #about,
+  #skills,
+  #tech-stack,
+  #projects,
+  #education,
+  #journey,
+  #certifications,
+  #coding-profiles,
+  #contact {
     display: none !important;
   }
   .resume-section {
     padding: 0 !important;
+    margin: 0 !important;
   }
   .resume-sheet-card {
     background: #ffffff !important;

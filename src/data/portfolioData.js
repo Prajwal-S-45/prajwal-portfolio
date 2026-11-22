@@ -22,7 +22,7 @@ export const portfolioData = {
     heroIntro: "Passionate about building robust, scalable applications and solving complex real-world problems with modern full-stack architectures, clean code, and optimized relational databases.",
     socials: {
       github: "https://github.com/Prajwal-S-45",
-      linkedin: "https://linkedin.com/in/",
+      linkedin: "https://www.linkedin.com/in/prajwal-s-a",
       leetcode: "https://leetcode.com/u/Prajwal_S_A/",
       hackerrank: "https://hackerrank.com/profile/prajwal_sa",
       email: "mailto:contact.prajwalsa@gmail.com"
