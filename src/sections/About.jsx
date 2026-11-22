@@ -1,135 +1,163 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaLaptopCode, FaDatabase, FaServer, FaCheckCircle, FaMapMarkerAlt } from 'react-icons/fa';
+import {
+  FaCode,
+  FaLightbulb,
+  FaServer,
+  FaDatabase,
+  FaLaptopCode,
+  FaBookReader,
+  FaGraduationCap,
+  FaMapMarkerAlt,
+  FaCheckCircle
+} from 'react-icons/fa';
 import SectionHeading from '../components/SectionHeading';
 import GlassCard from '../components/GlassCard';
 import { portfolioData } from '../data/portfolioData';
 import { fadeInUp, staggerContainer } from '../utils/motionVariants';
 import '../styles/about.css';
 
+const pillars = [
+  {
+    id: "programming",
+    title: "Programming",
+    icon: <FaCode />,
+    color: "#00f0ff",
+    tag: "Core Discipline",
+    description: "Writing clean, modular, and maintainable code in Java, Python, and JavaScript with strong adherence to Object-Oriented principles."
+  },
+  {
+    id: "problem-solving",
+    title: "Problem Solving",
+    icon: <FaLightbulb />,
+    color: "#f59e0b",
+    tag: "Algorithmic Logic",
+    description: "Approaching complex software challenges with structured algorithmic thinking, data structures, and optimized time/space complexity."
+  },
+  {
+    id: "backend-dev",
+    title: "Backend Development",
+    icon: <FaServer />,
+    color: "#a855f7",
+    tag: "Server Architecture",
+    description: "Designing scalable server-side systems, RESTful web services, multi-tier MVC architectures, and secure API endpoints."
+  },
+  {
+    id: "database-mgmt",
+    title: "Database Management",
+    icon: <FaDatabase />,
+    color: "#38bdf8",
+    tag: "Relational Persistence",
+    description: "Architecting normalized relational schemas in MySQL, optimizing complex SQL queries, and ensuring ACID transactional consistency."
+  },
+  {
+    id: "practical-apps",
+    title: "Building Practical Applications",
+    icon: <FaLaptopCode />,
+    color: "#10b981",
+    tag: "Applied Engineering",
+    description: "Translating real-world user requirements into end-to-end full-stack applications—from intuitive frontends to persistent backends."
+  },
+  {
+    id: "continuous-learning",
+    title: "Continuous Learning",
+    icon: <FaBookReader />,
+    color: "#ec4899",
+    tag: "Growth Mindset",
+    description: "Proactively expanding my technical toolkit, exploring distributed systems, modern frameworks, and industry best practices."
+  }
+];
+
 const About = () => {
   const { personal } = portfolioData;
-
-  const coreFocusAreas = [
-    {
-      icon: <FaLaptopCode />,
-      title: "Full Stack Web Engineering",
-      desc: "Architecting interactive single-page frontends using React paired with robust Node.js / Java REST services."
-    },
-    {
-      icon: <FaServer />,
-      title: "Java & Backend Architecture",
-      desc: "Applying Object-Oriented principles, multi-layered MVC patterns, and clean code standards for scalable backends."
-    },
-    {
-      icon: <FaDatabase />,
-      title: "Relational Database Design",
-      desc: "Designing normalized schemas, writing performant SQL queries, and managing ACID transactions in MySQL."
-    },
-    {
-      icon: <FaGraduationCap />,
-      title: "Analytical Problem Solving",
-      desc: "Applying Data Structures and Algorithms with systematic complexity analysis in Java and Python."
-    }
-  ];
 
   return (
     <section id="about" className="section-wrapper about-section">
       <div className="container">
         <SectionHeading
-          badge="Profile Overview"
+          badge="Professional Profile"
           title="About"
-          highlight="My Journey"
-          subtitle="A passionate Computer Science student dedicated to mastering Java, backend architectures, and high-performance full-stack web applications."
+          highlight="Me"
+          subtitle="A Computer Science and Engineering student at REVA University dedicated to Java Full Stack Development, robust backend architectures, and continuous learning."
         />
 
-        {/* Bento Grid Layout */}
+        {/* Narrative Glass Header Card */}
         <motion.div
-          className="about-bento-grid"
-          variants={staggerContainer}
+          variants={fadeInUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
+          className="about-narrative-wrapper"
         >
-          {/* Main Story Bento Card */}
-          <motion.div variants={fadeInUp} className="bento-card-main">
-            <GlassCard glowColor="cyan" className="about-main-card">
-              <div className="about-bio-header">
-                <div className="bio-avatar-glow">
-                  <span className="avatar-initials">PS</span>
-                </div>
-                <div className="bio-header-info">
-                  <h3 className="bio-name">{personal.name}</h3>
-                  <p className="bio-title">{personal.title}</p>
-                  <p className="bio-location">
-                    <FaMapMarkerAlt className="location-icon" /> {personal.location}
-                  </p>
-                </div>
+          <GlassCard glowColor="cyan" className="about-narrative-card">
+            <div className="narrative-top-row">
+              <div className="narrative-avatar-emblem">
+                <span className="emblem-text">PS</span>
               </div>
+              <div className="narrative-lead-info">
+                <span className="lead-university-badge">
+                  <FaGraduationCap className="badge-cap-icon" /> REVA University &bull; B.Tech CSE
+                </span>
+                <h3 className="narrative-name">{personal.fullName || "Prajwal S A"}</h3>
+                <p className="narrative-role-text">{personal.title}</p>
+              </div>
+              <div className="narrative-location-box">
+                <FaMapMarkerAlt className="loc-pin" />
+                <span>{personal.location}</span>
+              </div>
+            </div>
 
-              <div className="about-bio-body">
-                {personal.bio.map((paragraph, index) => (
-                  <p key={index} className="bio-paragraph">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-
-              {/* Quick Info Grid */}
-              <div className="bio-specs-grid">
-                <div className="spec-item">
-                  <span className="spec-label">Education</span>
-                  <span className="spec-value">B.Tech CSE &bull; REVA University</span>
-                </div>
-                <div className="spec-item">
-                  <span className="spec-label">Core Specialization</span>
-                  <span className="spec-value">Java & Full Stack Development</span>
-                </div>
-                <div className="spec-item">
-                  <span className="spec-label">Key Technologies</span>
-                  <span className="spec-value">Java, Python, React, MySQL, Node.js</span>
-                </div>
-                <div className="spec-item">
-                  <span className="spec-label">Current Goal</span>
-                  <span className="spec-value">Software Engineering Opportunities</span>
-                </div>
-              </div>
-            </GlassCard>
-          </motion.div>
-
-          {/* Academic Profile Bento Card */}
-          <motion.div variants={fadeInUp} className="bento-card-academic">
-            <GlassCard glowColor="purple" className="academic-highlight-card">
-              <div className="card-badge-header">
-                <FaGraduationCap className="card-header-icon" />
-                <span className="card-badge-tag">Academic Excellence</span>
-              </div>
-              <h4 className="card-sub-title">REVA University</h4>
-              <p className="academic-degree">B.Tech in Computer Science and Engineering</p>
-              <p className="academic-summary">
-                Gaining rigorous theoretical knowledge and practical hands-on engineering in core computing domains.
+            <div className="narrative-body-text">
+              <p>
+                I am a <strong>Computer Science and Engineering student</strong> at <strong>REVA University</strong> with a strong passion for <strong>Java Full Stack Development</strong>. My technical foundation centers on building reliable server-side systems, designing structured relational databases, and crafting responsive user experiences.
               </p>
-              <ul className="academic-check-list">
-                <li><FaCheckCircle className="check-icon" /> Strong foundation in OOP and Java fundamentals</li>
-                <li><FaCheckCircle className="check-icon" /> Relational Database Management Systems (DBMS)</li>
-                <li><FaCheckCircle className="check-icon" /> Data Structures & Algorithmic complexity</li>
-                <li><FaCheckCircle className="check-icon" /> Operating Systems & Computer Networks</li>
-              </ul>
-            </GlassCard>
-          </motion.div>
+              <p>
+                Driven by curiosity and a commitment to continuous learning, I enjoy transforming complex requirements into functional, scalable software. Whether modeling database schemas, optimizing backend APIs, or solving algorithmic problems, I focus on writing clean, well-architected code that delivers measurable value.
+              </p>
+            </div>
+          </GlassCard>
+        </motion.div>
 
-          {/* Core Focus Areas Bento Grid (4 smaller items) */}
-          <div className="bento-card-features-container">
-            {coreFocusAreas.map((area, idx) => (
-              <motion.div key={idx} variants={fadeInUp}>
-                <GlassCard glowColor="blue" className="focus-feature-card">
-                  <div className="feature-icon-wrapper">{area.icon}</div>
-                  <h4 className="feature-title">{area.title}</h4>
-                  <p className="feature-desc">{area.desc}</p>
-                </GlassCard>
-              </motion.div>
-            ))}
-          </div>
+        {/* 6 Key Pillars Bento Grid */}
+        <div className="about-pillars-header">
+          <h3 className="pillars-section-title">
+            <span className="gradient-text">Core Engineering Pillars</span> & Focus Areas
+          </h3>
+          <span className="pillars-count-tag">6 Focus Disciplines</span>
+        </div>
+
+        <motion.div
+          className="about-pillars-grid"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          {pillars.map((pillar) => (
+            <motion.div key={pillar.id} variants={fadeInUp}>
+              <GlassCard
+                glowColor={pillar.id.includes('database') || pillar.id.includes('programming') ? 'cyan' : 'purple'}
+                className="pillar-card"
+              >
+                <div className="pillar-card-top">
+                  <div
+                    className="pillar-icon-box"
+                    style={{
+                      color: pillar.color,
+                      backgroundColor: `${pillar.color}15`,
+                      borderColor: `${pillar.color}35`
+                    }}
+                  >
+                    {pillar.icon}
+                  </div>
+                  <span className="pillar-tag-badge">{pillar.tag}</span>
+                </div>
+
+                <h4 className="pillar-title">{pillar.title}</h4>
+                <p className="pillar-description">{pillar.description}</p>
+              </GlassCard>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>
@@ -137,4 +165,3 @@ const About = () => {
 };
 
 export default About;
-

@@ -39,7 +39,7 @@ KEY PROJECTS:
 ${projects.map(p => `* ${p.title} (${p.category}) - ${p.architecture}\n  ${p.shortDescription || p.description}`).join('\n\n')}
 
 EDUCATION:
-${education.map(e => `* ${e.institution} - ${e.degree} in ${e.field} (${e.period})`).join('\n')}
+${education.map(e => `* ${e.institution} - ${e.degree} in ${e.branch || e.field} (${e.period})`).join('\n')}
     `.trim();
 
     navigator.clipboard.writeText(resumeText).then(() => {
@@ -171,7 +171,7 @@ ${education.map(e => `* ${e.institution} - ${e.degree} in ${e.field} (${e.period
                       <span className="edu-school">{edu.institution}</span>
                       <span className="edu-time">{edu.period}</span>
                     </div>
-                    <div className="edu-major">{edu.degree} — {edu.field} ({edu.location})</div>
+                    <div className="edu-major">{edu.degree} — {edu.branch || edu.field} ({edu.location})</div>
                   </div>
                 ))}
               </div>

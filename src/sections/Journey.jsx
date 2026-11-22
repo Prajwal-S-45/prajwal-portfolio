@@ -1,11 +1,32 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaFlag, FaCalendarAlt, FaCheckCircle } from 'react-icons/fa';
+import {
+  FaCode,
+  FaJava,
+  FaGlobe,
+  FaLayerGroup,
+  FaDatabase,
+  FaLaptopCode,
+  FaTerminal,
+  FaRocket,
+  FaCheckCircle
+} from 'react-icons/fa';
 import SectionHeading from '../components/SectionHeading';
 import GlassCard from '../components/GlassCard';
 import { portfolioData } from '../data/portfolioData';
 import { fadeInUp, staggerContainer } from '../utils/motionVariants';
 import '../styles/journey.css';
+
+const journeyIcons = {
+  start: <FaCode />,
+  java: <FaJava />,
+  web: <FaGlobe />,
+  fullstack: <FaLayerGroup />,
+  database: <FaDatabase />,
+  projects: <FaLaptopCode />,
+  dsa: <FaTerminal />,
+  growth: <FaRocket />
+};
 
 const Journey = () => {
   const { journey } = portfolioData;
@@ -14,52 +35,58 @@ const Journey = () => {
     <section id="journey" className="section-wrapper journey-section">
       <div className="container">
         <SectionHeading
-          badge="Growth & Milestones"
-          title="Professional"
+          badge="Evolution & Milestones"
+          title="My Developer"
           highlight="Journey"
-          subtitle="A progression of technical depth, university milestones, and hands-on software development evolution."
+          subtitle="A progressive timeline tracking my growth from initial programming logic to building production-ready full-stack applications."
         />
 
-        <div className="timeline-container">
-          {/* Glowing Vertical Spine */}
-          <div className="timeline-spine" />
+        <div className="journey-timeline-wrapper">
+          {/* Luminous Glowing Vertical Spine */}
+          <div className="timeline-glowing-spine" aria-hidden="true">
+            <div className="spine-light-beam" />
+          </div>
 
           <motion.div
-            className="timeline-nodes-wrapper"
+            className="timeline-items-flow"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.12 }}
           >
             {journey.map((item, index) => {
               const isEven = index % 2 === 0;
               return (
                 <motion.div
-                  key={item.year}
+                  key={item.step}
                   variants={fadeInUp}
-                  className={`timeline-item ${isEven ? 'item-left' : 'item-right'}`}
+                  className={`timeline-entry ${isEven ? 'entry-left' : 'entry-right'}`}
                 >
-                  {/* Central Node Beacon */}
-                  <div className="timeline-node-dot">
-                    <span className="dot-inner" />
+                  {/* Central Glowing Node with Icon */}
+                  <div className="timeline-node-beacon">
+                    <span className="beacon-ring" />
+                    <span className="beacon-center-dot">
+                      {item.step}
+                    </span>
                   </div>
 
-                  {/* Card Content */}
-                  <div className="timeline-card-wrapper">
+                  {/* Glassmorphic Milestone Card */}
+                  <div className="timeline-card-anchor">
                     <GlassCard
-                      glowColor={isEven ? "cyan" : "purple"}
-                      className="journey-card"
+                      glowColor={isEven ? 'cyan' : 'purple'}
+                      className="journey-glass-card"
                     >
-                      <div className="journey-card-header">
-                        <span className="journey-year-badge">
-                          <FaCalendarAlt className="year-icon" /> {item.year}
+                      <div className="journey-card-top-bar">
+                        <div className="journey-icon-chip">
+                          {journeyIcons[item.icon] || <FaCode />}
+                        </div>
+                        <span className="journey-step-tag">
+                          STEP {item.step} &bull; {item.category}
                         </span>
-                        <span className="journey-tag-pill">{item.tag}</span>
                       </div>
 
-                      <h3 className="journey-title">{item.title}</h3>
-                      <h4 className="journey-subtitle">{item.subtitle}</h4>
-                      <p className="journey-description">{item.description}</p>
+                      <h3 className="journey-milestone-title">{item.title}</h3>
+                      <p className="journey-milestone-desc">{item.description}</p>
                     </GlassCard>
                   </div>
                 </motion.div>
@@ -73,4 +100,3 @@ const Journey = () => {
 };
 
 export default Journey;
-

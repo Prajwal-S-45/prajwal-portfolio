@@ -249,65 +249,99 @@ export const portfolioData = {
   education: [
     {
       institution: "REVA University",
-      degree: "Bachelor of Technology (B.Tech)",
-      field: "Computer Science and Engineering",
+      degree: "Bachelor of Technology",
+      branch: "Computer Science and Engineering",
       period: "2021 – 2025 (Expected)",
-      location: "Bengaluru, Karnataka",
-      description: "Pursuing rigorous undergraduate coursework in core computer science, software engineering principles, algorithms, and full-stack development methodologies.",
+      location: "Bengaluru, Karnataka, India",
+      academicScore: "Current CGPA: 8.5 / 10", // Editable in centralized data
+      status: "Final Year Undergraduate",
+      description: "Pursuing a comprehensive curriculum in Computer Science and Engineering with a focus on Object-Oriented Programming, scalable backend architectures, relational databases, and algorithmic problem solving.",
       coursework: [
-        "Object Oriented Programming (Java/C++)",
-        "Data Structures and Algorithms",
-        "Database Management Systems (DBMS)",
-        "Operating Systems & Computer Networks",
-        "Software Engineering & Agile Methodologies",
-        "Web Technologies & Full Stack Development"
+        "Object Oriented Programming (Java)",
+        "Data Structures & Algorithms",
+        "Database Management Systems (MySQL)",
+        "Operating Systems",
+        "Computer Networks",
+        "Software Engineering & Agile"
       ],
       highlights: [
-        "Active member of departmental technical coding forums and project clubs.",
-        "Participated in hands-on technical workshops covering modern web frameworks and backend systems.",
-        "Consistently engaged in laboratory practicals spanning Java programming, MySQL database querying, and web application design."
+        "Active member of departmental coding forums and technical workshops.",
+        "Consistently built practical laboratory systems integrating Java backends with MySQL databases.",
+        "Hands-on development experience in full-stack web architectures and software design patterns."
       ]
     },
     {
       institution: "Pre-University College",
-      degree: "Pre-University Course (PUC / 12th Grade)",
-      field: "PCMB (Physics, Chemistry, Mathematics, Biology/CS)",
+      degree: "Pre-University Course (PUC / 12th)",
+      branch: "PCMB (Physics, Chemistry, Mathematics, Biology/CS)",
       period: "2019 – 2021",
       location: "Karnataka, India",
-      description: "Completed higher secondary education with a strong academic focus on analytical mathematics, physical sciences, and logical problem solving.",
+      academicScore: "Aggregate: First Class with Distinction", // Editable in centralized data
+      status: "Completed",
+      description: "Completed higher secondary education with a rigorous analytical focus on mathematics, logical reasoning, and physical sciences.",
       coursework: ["Mathematics", "Physics", "Chemistry", "Logical Reasoning"],
-      highlights: ["Developed a strong mathematical and algorithmic foundation supporting analytical engineering coursework."]
+      highlights: [
+        "Built a strong mathematical and logical foundation that paved the way for engineering coursework."
+      ]
     }
   ],
 
   journey: [
     {
-      year: "2021",
-      title: "Foundations in Computing & Algorithmic Logic",
-      subtitle: "REVA University Enrollment",
-      description: "Commenced B.Tech in Computer Science and Engineering. Mastered programming fundamentals, discrete mathematics, and structured logic in C and Java.",
-      tag: "Academic Milestone"
+      step: "01",
+      title: "Started Programming",
+      category: "Foundations",
+      description: "Began my journey into computer science by mastering fundamental programming concepts, basic algorithms, and procedural problem-solving logic.",
+      icon: "start"
     },
     {
-      year: "2022",
-      title: "Deep Dive into Java & Relational Databases",
-      subtitle: "Core Engineering Concepts",
-      description: "Strengthened Object-Oriented Programming (OOP) paradigms with Java. Mastered relational database design, SQL query optimization, and normalization techniques.",
-      tag: "Technical Depth"
+      step: "02",
+      title: "Learned Java & Programming Fundamentals",
+      category: "Core Language",
+      description: "Dove deep into Object-Oriented Programming (OOP) with Java—mastering classes, encapsulation, inheritance, polymorphism, abstraction, and the Java Collections Framework.",
+      icon: "java"
     },
     {
-      year: "2023",
-      title: "Web Technologies & Full Stack Architectures",
-      subtitle: "Hands-on Project Development",
-      description: "Expanded into modern frontend and backend development with JavaScript (ES6+), React.js, and Node.js. Built end-to-end database-driven applications connecting Java and web backends to MySQL.",
-      tag: "Full Stack Growth"
+      step: "03",
+      title: "Explored Web Development",
+      category: "Frontend",
+      description: "Discovered the world of web technologies. Built responsive interfaces using semantic HTML5, modern CSS3 layouts (Flexbox/Grid), and asynchronous JavaScript (ES6+).",
+      icon: "web"
     },
     {
-      year: "2024 - Present",
-      title: "Advanced Problem Solving & System Readiness",
-      subtitle: "Industry Preparation & Applied Engineering",
-      description: "Focusing on building high-performance portfolio applications, practicing competitive problem solving on LeetCode/HackerRank, and refining clean code architectures for scalable enterprise software roles.",
-      tag: "Current Focus"
+      step: "04",
+      title: "Developed Full-Stack Applications",
+      category: "Full Stack",
+      description: "Connected interactive client-side frontends (React.js) with server-side runtimes (Node.js/Express and Java Servlets), mastering RESTful API design and JSON data exchange.",
+      icon: "fullstack"
+    },
+    {
+      step: "05",
+      title: "Database Management & Relational Modeling",
+      category: "Databases",
+      description: "Mastered relational database management systems using MySQL. Engineered normalized schemas, enforced foreign key constraints, and wrote optimized multi-table SQL queries.",
+      icon: "database"
+    },
+    {
+      step: "06",
+      title: "Worked on Practical Projects",
+      category: "Applied Engineering",
+      description: "Applied full-stack knowledge to build real-world applications including Dayflow HRMS, a real-time synchronized music streaming app with WebSockets, and a multi-vendor marketplace.",
+      icon: "projects"
+    },
+    {
+      step: "07",
+      title: "Practiced Coding Problems",
+      category: "Problem Solving",
+      description: "Consistently practice Data Structures and Algorithms on LeetCode and HackerRank, focusing on Arrays, Strings, HashMaps, Linked Lists, Trees, and algorithmic efficiency.",
+      icon: "dsa"
+    },
+    {
+      step: "08",
+      title: "Continued Learning Software Development",
+      category: "Continuous Growth",
+      description: "Continuously deepening my expertise in enterprise backend architectures, clean code principles, system design, and emerging industry technologies.",
+      icon: "growth"
     }
   ],
 
