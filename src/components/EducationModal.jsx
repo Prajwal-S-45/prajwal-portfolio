@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaTimes,
@@ -34,7 +35,7 @@ const EducationModal = ({ isOpen, onClose }) => {
     }
   }, [isOpen, onClose]);
 
-  return (
+  const modalContent = (
     <AnimatePresence>
       {isOpen && (
         <div className="education-modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label="Education Credentials Modal">
@@ -168,6 +169,8 @@ const EducationModal = ({ isOpen, onClose }) => {
       )}
     </AnimatePresence>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : null;
 };
 
 export default EducationModal;

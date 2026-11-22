@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaGithub,
@@ -226,16 +227,26 @@ const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
 
-  // Close modal with Escape key
+  // Close modal with Escape key and lock body scroll
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedProject(null);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+
+    if (selectedProject) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProject]);
 
   const filteredProjects = activeCategory === 'All'
     ? projects
@@ -380,114 +391,135 @@ const Projects = () => {
         </motion.div>
       </div>
 
-      {/* 3. Interactive Project Details Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <div className="project-modal-backdrop" onClick={() => setSelectedProject(null)}>
-            <motion.div
-              className="project-modal-dialog"
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: 20 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
+      {/* 3. Interactive Project Details Modal (Rendered directly in document.body via Portal) */}
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {selectedProject && (
+            <div
+              className="project-modal-backdrop"
+              onClick={() => setSelectedProject(null)}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${selectedProject.title} Project Details`}
             >
-              {/* Modal Close Button */}
-              <button
-                type="button"
-                className="modal-close-btn"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close Project Modal"
+              <motion.div
+                className="project-modal-dialog"
+                initial={{ opacity: 0, scale: 0.94, y: 24 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 24 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                onClick={(e) => e.stopPropagation()}
               >
-                <FaTimes />
-              </button>
+                {/* Glowing Top Trim Laser */}
+                <div className="modal-top-trim" />
 
-              {/* Modal Top Mockup Preview */}
-              <div className="modal-mockup-header">
-                <ProjectMockup type={selectedProject.mockupType} color={selectedProject.accentColor} />
-              </div>
-
-              {/* Modal Content */}
-              <div className="modal-body">
-                <div className="modal-category-row">
-                  <span className="modal-category-badge">{selectedProject.category}</span>
-                  <span className="modal-status-badge">{selectedProject.status}</span>
-                </div>
-
-                <h2 className="modal-title">{selectedProject.title}</h2>
-                <p className="modal-desc">{selectedProject.shortDescription}</p>
-
-                {/* Problem Solved Callout */}
-                <div className="modal-callout-box">
-                  <h4 className="callout-heading">
-                    <FaLightbulb className="callout-icon" /> Problem Addressed:
-                  </h4>
-                  <p className="callout-content">{selectedProject.problemSolved}</p>
-                </div>
-
-                {/* Architecture Specs */}
-                <div className="modal-arch-section">
-                  <h4 className="modal-subheading">
-                    <FaCodeBranch className="sub-icon" /> Architecture & Data Layer:
-                  </h4>
-                  <p className="modal-arch-text">{selectedProject.architecture}</p>
-                </div>
-
-                {/* Key Features List */}
-                <div className="modal-features-section">
-                  <h4 className="modal-subheading">
-                    <FaCheckCircle className="sub-icon" /> Key Engineering Features:
-                  </h4>
-                  <ul className="modal-features-list">
-                    {selectedProject.keyFeatures.map((feat, fIdx) => (
-                      <li key={fIdx}>
-                        <FaCheckCircle className="feat-check" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Technologies Used Badges */}
-                <div className="modal-tech-section">
-                  <h4 className="modal-subheading">
-                    <FaLayerGroup className="sub-icon" /> Technologies Applied:
-                  </h4>
-                  <div className="modal-tech-pills">
-                    {selectedProject.tags.map((tag) => (
-                      <span key={tag} className="modal-tech-pill">
-                        {tag}
-                      </span>
-                    ))}
+                {/* Sticky High-Tech HUD Header Bar */}
+                <div className="modal-top-hud-bar">
+                  <div className="modal-hud-telemetry">
+                    <span className="modal-hud-bracket">[</span>
+                    <span className="modal-hud-text">SYS_PROJECT // SPEC_VIEW</span>
+                    <span className="modal-hud-bracket">]</span>
+                    <span className="modal-hud-dot" />
                   </div>
+                  <button
+                    type="button"
+                    className="modal-hud-close-btn"
+                    onClick={() => setSelectedProject(null)}
+                    aria-label="Close Project Modal"
+                  >
+                    <FaTimes className="close-x-icon" />
+                    <span className="close-btn-text">CLOSE [ESC]</span>
+                  </button>
                 </div>
 
-                {/* Modal Footer Links */}
-                <div className="modal-actions-footer">
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="modal-action-btn github-action"
-                  >
-                    <FaGithub /> View GitHub Repository
-                  </a>
-                  {selectedProject.liveUrl && (
+                {/* Modal Top Mockup Preview */}
+                <div className="modal-mockup-header">
+                  <ProjectMockup type={selectedProject.mockupType} color={selectedProject.accentColor} />
+                </div>
+
+                {/* Modal Content */}
+                <div className="modal-body">
+                  <div className="modal-category-row">
+                    <span className="modal-category-badge">{selectedProject.category}</span>
+                    <span className="modal-status-badge">{selectedProject.status}</span>
+                  </div>
+
+                  <h2 className="modal-title">{selectedProject.title}</h2>
+                  <p className="modal-desc">{selectedProject.shortDescription}</p>
+
+                  {/* Problem Solved Callout */}
+                  <div className="modal-callout-box">
+                    <h4 className="callout-heading">
+                      <FaLightbulb className="callout-icon" /> Problem Addressed:
+                    </h4>
+                    <p className="callout-content">{selectedProject.problemSolved}</p>
+                  </div>
+
+                  {/* Architecture Specs */}
+                  <div className="modal-arch-section">
+                    <h4 className="modal-subheading">
+                      <FaCodeBranch className="sub-icon" /> Architecture & Data Layer:
+                    </h4>
+                    <p className="modal-arch-text">{selectedProject.architecture}</p>
+                  </div>
+
+                  {/* Key Features List */}
+                  <div className="modal-features-section">
+                    <h4 className="modal-subheading">
+                      <FaCheckCircle className="sub-icon" /> Key Engineering Features:
+                    </h4>
+                    <ul className="modal-features-list">
+                      {selectedProject.keyFeatures.map((feat, fIdx) => (
+                        <li key={fIdx}>
+                          <FaCheckCircle className="feat-check" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Technologies Used Badges */}
+                  <div className="modal-tech-section">
+                    <h4 className="modal-subheading">
+                      <FaLayerGroup className="sub-icon" /> Technologies Applied:
+                    </h4>
+                    <div className="modal-tech-pills">
+                      {selectedProject.tags.map((tag) => (
+                        <span key={tag} className="modal-tech-pill">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Modal Footer Links */}
+                  <div className="modal-actions-footer">
                     <a
-                      href={selectedProject.liveUrl}
+                      href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="modal-action-btn live-action"
+                      className="modal-action-btn github-action"
                     >
-                      <FaExternalLinkAlt /> Open Live Demo
+                      <FaGithub /> View GitHub Repository
                     </a>
-                  )}
+                    {selectedProject.liveUrl && (
+                      <a
+                        href={selectedProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="modal-action-btn live-action"
+                      >
+                        <FaExternalLinkAlt /> Open Live Demo
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   );
 };

@@ -303,14 +303,14 @@
 .education-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 2500;
-  background: rgba(3, 6, 17, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  z-index: 999999;
+  background: rgba(1, 3, 8, 0.92);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 36px 20px;
   overflow-y: auto;
 }
 

@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaFileAlt, FaBolt, FaSun } from 'react-icons/fa';
+import { FaFileAlt, FaExternalLinkAlt, FaBolt, FaSun } from 'react-icons/fa';
 import '../styles/navbar.css';
 
 const navItems = [
-  { name: 'Home', href: '#hero', id: 'hero', index: '01' },
-  { name: 'About', href: '#about', id: 'about', index: '02' },
-  { name: 'Skills', href: '#skills', id: 'skills', index: '03' },
-  { name: 'Projects', href: '#projects', id: 'projects', index: '04' },
-  { name: 'Journey', href: '#journey', id: 'journey', index: '05' },
-  { name: 'Contact', href: '#contact', id: 'contact', index: '06' }
+  { name: 'Home', href: '#hero', id: 'hero' },
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Skills', href: '#skills', id: 'skills' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Journey', href: '#journey', id: 'journey' },
+  { name: 'Contact', href: '#contact', id: 'contact' }
 ];
 
 const Navbar = () => {
@@ -42,7 +42,8 @@ const Navbar = () => {
   // Track scroll position to update sticky background and active section
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 25) {
+      // Toggle darker glassmorphism background when scrolled past 30px
+      if (window.scrollY > 30) {
         setScrolled(true);
       } else {
         setScrolled(false);
@@ -54,7 +55,7 @@ const Navbar = () => {
         return;
       }
 
-      // Scroll Spy for active section indicator
+      // Scroll Spy for active section indicator (iterating backwards for precise detection)
       const scrollPosition = window.scrollY + 180;
       for (let i = navItems.length - 1; i >= 0; i--) {
         const item = navItems[i];
@@ -81,7 +82,7 @@ const Navbar = () => {
 
     const targetEl = document.querySelector(href);
     if (targetEl) {
-      const navOffset = 85;
+      const navOffset = 88;
       const elementPosition = targetEl.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - navOffset;
 
@@ -96,29 +97,18 @@ const Navbar = () => {
   return (
     <header className={`floating-navbar-wrapper ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="navbar-glass-island">
-        {/* Glowing Top Laser Beam */}
-        <div className="nav-top-laser-beam" />
+        {/* 1. Logo Text: PRAJWAL. */}
+        <a
+          href="#hero"
+          className="navbar-logo-link"
+          onClick={(e) => handleNavClick(e, '#hero', 'hero')}
+          aria-label="Prajwal Portfolio Home"
+        >
+          <span className="logo-brand-text">PRAJWAL</span>
+          <span className="logo-brand-dot">.</span>
+        </a>
 
-        {/* Left Section: Futuristic Brand Logo & Telemetry Indicator */}
-        <div className="nav-brand-cluster">
-          <a
-            href="#hero"
-            className="navbar-logo-link"
-            onClick={(e) => handleNavClick(e, '#hero', 'hero')}
-            aria-label="Prajwal Portfolio Home"
-          >
-            <span className="logo-bracket">[</span>
-            <span className="logo-brand-text">PRAJWAL</span>
-            <span className="logo-brand-tag">_DEV</span>
-            <span className="logo-bracket">]</span>
-          </a>
-          <span className="nav-online-beacon" title="System Online">
-            <span className="beacon-core-dot" />
-            <span className="beacon-ping-ring" />
-          </span>
-        </div>
-
-        {/* Center: Desktop Navigation Items */}
+        {/* 2. Desktop Navigation Items */}
         <nav className="desktop-navbar-nav" aria-label="Main Navigation">
           <ul className="desktop-nav-list">
             {navItems.map((item) => {
@@ -130,16 +120,15 @@ const Navbar = () => {
                     className={`desktop-nav-link ${isActive ? 'is-active' : ''}`}
                     onClick={(e) => handleNavClick(e, item.href, item.id)}
                   >
-                    <span className="nav-index-num">{item.index}.</span>
-                    <span className="nav-label-text">{item.name}</span>
+                    {item.name}
                     {isActive && (
                       <motion.div
                         className="active-indicator-pill"
                         layoutId="activeNavIndicator"
                         transition={{
                           type: 'spring',
-                          stiffness: 420,
-                          damping: 32
+                          stiffness: 380,
+                          damping: 30
                         }}
                       />
                     )}
@@ -150,46 +139,34 @@ const Navbar = () => {
           </ul>
         </nav>
 
-        {/* Right Section: Theme Toggle & Tactical Resume CTA */}
+        {/* 3. Resume Button & Theme Toggle */}
         <div className="navbar-actions-group">
-          {/* Cyberpunk Theme Toggle with HUD Tag */}
+          {/* Cyberpunk Theme Toggle */}
           <button
             type="button"
-            className={`navbar-theme-toggle-btn ${theme === 'overdrive' ? 'is-overdrive' : 'is-cyber'}`}
+            className="navbar-theme-toggle-btn"
             onClick={toggleTheme}
             aria-label={`Toggle visual mode (current: ${theme})`}
             title={`Switch to ${theme === 'cyber' ? 'Overdrive Red' : 'Neon Cyan'} theme`}
           >
-            {theme === 'cyber' ? (
-              <>
-                <FaBolt className="theme-toggle-icon bolt-cyan" />
-                <span className="theme-toggle-label">CYBER</span>
-              </>
-            ) : (
-              <>
-                <FaSun className="theme-toggle-icon sun-red" />
-                <span className="theme-toggle-label">OVRD</span>
-              </>
-            )}
+            {theme === 'cyber' ? <FaBolt className="theme-toggle-icon bolt-cyan" /> : <FaSun className="theme-toggle-icon sun-red" />}
           </button>
 
-          {/* Tactical Resume Button */}
           <motion.a
             href="#resume"
-            className="cyber-nav-resume-btn"
+            className="gradient-border-resume-btn"
             onClick={(e) => handleNavClick(e, '#resume', 'resume')}
             whileHover={{ scale: 1.04, y: -1 }}
-            whileTap={{ scale: 0.96 }}
+            whileTap={{ scale: 0.97 }}
             aria-label="View Resume"
           >
             <span className="resume-btn-inner">
               <FaFileAlt className="resume-btn-icon" />
-              <span className="resume-btn-text">RESUME</span>
+              <span className="resume-btn-text">Resume</span>
             </span>
-            <span className="btn-accent-glow" />
           </motion.a>
 
-          {/* Animated Hamburger Button (Mobile) */}
+          {/* 4. Animated Hamburger Button (Mobile) */}
           <button
             type="button"
             className="mobile-hamburger-btn"
@@ -216,21 +193,16 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Animated Mobile Dropdown Menu (HUD Drawer) */}
+      {/* 5. Animated Mobile Dropdown Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             className="mobile-dropdown-menu"
-            initial={{ opacity: 0, y: -14, scale: 0.98 }}
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -14, scale: 0.98 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="mobile-drawer-header">
-              <span className="mobile-drawer-title">[SYS_NAVIGATION // MENU]</span>
-              <span className="mobile-status-tag">ONLINE</span>
-            </div>
-
             <nav className="mobile-menu-nav" aria-label="Mobile Navigation">
               <ul className="mobile-menu-list">
                 {navItems.map((item, index) => {
@@ -239,18 +211,17 @@ const Navbar = () => {
                     <motion.li
                       key={item.name}
                       className="mobile-menu-item"
-                      initial={{ opacity: 0, x: -12 }}
+                      initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.035, duration: 0.2 }}
+                      transition={{ delay: index * 0.04, duration: 0.2 }}
                     >
                       <a
                         href={item.href}
                         className={`mobile-menu-link ${isActive ? 'is-active' : ''}`}
                         onClick={(e) => handleNavClick(e, item.href, item.id)}
                       >
-                        <span className="mobile-link-index">{item.index} //</span>
                         <span className="mobile-link-name">{item.name}</span>
-                        {isActive && <span className="mobile-active-tag">ACTIVE</span>}
+                        {isActive && <span className="mobile-active-dot" />}
                       </a>
                     </motion.li>
                   );
@@ -261,7 +232,7 @@ const Navbar = () => {
                   className="mobile-menu-item"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: navItems.length * 0.035 + 0.02, duration: 0.2 }}
+                  transition={{ delay: navItems.length * 0.04 + 0.02, duration: 0.2 }}
                 >
                   <button
                     type="button"
@@ -269,7 +240,7 @@ const Navbar = () => {
                     onClick={toggleTheme}
                   >
                     {theme === 'cyber' ? <FaBolt className="theme-toggle-icon bolt-cyan" /> : <FaSun className="theme-toggle-icon sun-red" />}
-                    <span>THEME: {theme === 'cyber' ? 'CYBER NEON' : 'OVERDRIVE RED'}</span>
+                    <span>Theme: {theme === 'cyber' ? 'Neon Cyan' : 'Overdrive Red'}</span>
                   </button>
                 </motion.li>
 
@@ -278,7 +249,7 @@ const Navbar = () => {
                   className="mobile-menu-item mobile-resume-item"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: navItems.length * 0.035 + 0.05, duration: 0.2 }}
+                  transition={{ delay: navItems.length * 0.04 + 0.05, duration: 0.2 }}
                 >
                   <a
                     href="#resume"
@@ -286,7 +257,7 @@ const Navbar = () => {
                     onClick={(e) => handleNavClick(e, '#resume', 'resume')}
                   >
                     <FaFileAlt className="resume-icon" />
-                    <span>VIEW RESUME // CREDENTIALS</span>
+                    <span>Download / View Resume</span>
                   </a>
                 </motion.li>
               </ul>
