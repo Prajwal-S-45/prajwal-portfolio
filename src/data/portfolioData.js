@@ -378,32 +378,50 @@ export const portfolioData = {
 
   codingProfiles: [
     {
-      platform: "LeetCode",
-      username: "prajwal_sa",
-      focus: "Data Structures & Algorithms",
-      metrics: "Active Problem Solver",
-      description: "Practicing algorithmic problems across Arrays, Strings, HashMaps, Linked Lists, and Tree Traversal in Java & Python.",
-      url: "https://leetcode.com/",
-      color: "#ffa116",
-      icon: "SiLeetcode"
+      platform: "GitHub",
+      username: "Prajwal-S-45",
+      focus: "Open Source Repositories & Full Stack Development",
+      metrics: "14 Public Repositories",
+      description: "Actively building full-stack applications, AI developer tools, and algorithmic systems with verified commits.",
+      url: "https://github.com/Prajwal-S-45",
+      color: "#f0f6fc",
+      icon: "FaGithub",
+      verifiedStats: {
+        publicRepos: 14,
+        followers: 7,
+        following: 8,
+        bio: "B.Tech CSE | Aspiring developer | AI enthusiast | Java & DSA",
+        avatarUrl: "https://avatars.githubusercontent.com/u/165166755?v=4",
+        languages: [
+          { name: "JavaScript", count: 4, percentage: 40, color: "#f7df1e" },
+          { name: "Python", count: 3, percentage: 30, color: "#3776ab" },
+          { name: "Java", count: 2, percentage: 20, color: "#f89820" },
+          { name: "TypeScript", count: 1, percentage: 10, color: "#3178c6" }
+        ]
+      }
     },
     {
-      platform: "GitHub",
-      username: "prajwalsa",
-      focus: "Code Repositories & Open Source",
-      metrics: "Repositories & Projects",
-      description: "Hosting personal projects, academic source code, Java full-stack applications, and experimental web builds.",
-      url: "https://github.com/",
-      color: "#f0f6fc",
-      icon: "FaGithub"
+      platform: "LeetCode",
+      username: "Prajwal_S_A",
+      focus: "Data Structures & Algorithms in Java",
+      metrics: "Active Problem Solver",
+      description: "Practicing algorithmic patterns across Arrays, Strings, HashMaps, Linked Lists, Binary Trees, and complexity optimization in Java.",
+      url: "https://leetcode.com/u/Prajwal_S_A/",
+      color: "#ffa116",
+      icon: "SiLeetcode",
+      problemSolvingHighlights: [
+        "Core focus on optimal time & space complexity (O(N) & O(log N))",
+        "Key patterns: Two Pointers, Sliding Window, Binary Search & Tree Traversals",
+        "Dedicated tracking repository on GitHub: Leetcode-Problem-Solved"
+      ]
     },
     {
       platform: "HackerRank",
       username: "prajwal_sa",
-      focus: "Java & Problem Solving Proficiency",
-      metrics: "Badges & Solved Challenges",
-      description: "Demonstrating verified proficiency in Core Java, Problem Solving fundamentals, and SQL database queries.",
-      url: "https://hackerrank.com/",
+      focus: "Java & Database Proficiency",
+      metrics: "Verified Skills",
+      description: "Demonstrating verified proficiency in Core Java, Object-Oriented principles, and relational SQL query challenges.",
+      url: "https://hackerrank.com/profile/prajwal_sa",
       color: "#2ec866",
       icon: "SiHackerrank"
     },
@@ -411,7 +429,7 @@ export const portfolioData = {
       platform: "GeeksforGeeks",
       username: "prajwalsa",
       focus: "Core CS Fundamentals & Practice",
-      metrics: "Practice Exercises",
+      metrics: "Concept Practice",
       description: "Reviewing computer science core topics including DBMS, Operating Systems, OOP concepts, and standard DSA patterns.",
       url: "https://geeksforgeeks.org/",
       color: "#2f8d46",
