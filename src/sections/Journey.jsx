@@ -8,13 +8,11 @@ import {
   FaDatabase,
   FaLaptopCode,
   FaTerminal,
-  FaRocket,
-  FaCheckCircle
+  FaRocket
 } from 'react-icons/fa';
 import SectionHeading from '../components/SectionHeading';
 import GlassCard from '../components/GlassCard';
 import { portfolioData } from '../data/portfolioData';
-import { fadeInUp, staggerContainer } from '../utils/motionVariants';
 import '../styles/journey.css';
 
 const journeyIcons = {
@@ -29,7 +27,7 @@ const journeyIcons = {
 };
 
 const Journey = () => {
-  const { journey } = portfolioData;
+  const journey = portfolioData?.journey || [];
 
   return (
     <section id="journey" className="section-wrapper journey-section">
@@ -47,22 +45,20 @@ const Journey = () => {
             <div className="spine-light-beam" />
           </div>
 
-          <motion.div
-            className="timeline-items-flow"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.12 }}
-          >
+          {/* Timeline Items Flow - Animating each card individually for 100% reliable visibility */}
+          <div className="timeline-items-flow">
             {journey.map((item, index) => {
               const isEven = index % 2 === 0;
               return (
                 <motion.div
                   key={item.step}
-                  variants={fadeInUp}
                   className={`timeline-entry ${isEven ? 'entry-left' : 'entry-right'}`}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.5, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  {/* Central Glowing Node with Icon */}
+                  {/* Central Glowing Node with Step Badge */}
                   <div className="timeline-node-beacon">
                     <span className="beacon-ring" />
                     <span className="beacon-center-dot">
@@ -92,7 +88,7 @@ const Journey = () => {
                 </motion.div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

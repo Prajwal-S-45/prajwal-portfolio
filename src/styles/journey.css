@@ -54,6 +54,7 @@
   position: relative;
   display: flex;
   width: 100%;
+  opacity: 1; /* Fallback for immediate visibility */
 }
 
 .entry-left {
