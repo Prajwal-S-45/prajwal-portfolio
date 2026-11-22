@@ -228,7 +228,7 @@ const Contact = () => {
                   </div>
                   <div className="detail-meta">
                     <span className="detail-label">LinkedIn Network</span>
-                    <span className="detail-value">linkedin.com/in/Prajwal-S-A</span>
+                    <span className="detail-value">linkedin.com/in/prajwal-angadi-45ps</span>
                   </div>
                   <span className="external-link-arrow">
                     <FaExternalLinkAlt />

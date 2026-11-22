@@ -104,7 +104,7 @@ export const validateContactForm = ({ name, email, subject, message }) => {
 /**
  * Sends or prepares the message depending on the configured provider.
  */
-export const sendContactMessage = async (formData, recipientEmail = 'contact.prajwalsa@gmail.com') => {
+export const sendContactMessage = async (formData, recipientEmail = 'angadiprajwal88@gmail.com') => {
   const { currentProvider } = SERVICE_CONFIG;
 
   switch (currentProvider) {

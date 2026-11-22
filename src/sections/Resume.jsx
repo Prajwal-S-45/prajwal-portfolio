@@ -11,7 +11,7 @@ import '../styles/resume.css';
 const Resume = () => {
   const { personal, education, projects, skills, contact } = portfolioData;
   const [copied, setCopied] = useState(false);
-  const emailAddress = contact?.email || personal?.socials?.email?.replace('mailto:', '') || 'contact.prajwalsa@gmail.com';
+  const emailAddress = contact?.email || personal?.socials?.email?.replace('mailto:', '') || 'angadiprajwal88@gmail.com';
 
   const handlePrint = () => {
     window.print();

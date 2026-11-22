@@ -6,7 +6,7 @@ export const portfolioData = {
     subtitle: "B.Tech Computer Science and Engineering Student at REVA University",
     location: "Bengaluru, Karnataka, India",
     contact: {
-      email: "contact.prajwalsa@gmail.com"
+      email: "angadiprajwal88@gmail.com"
     },
     // Configurable availability: set configured: true/false
     availability: {
@@ -22,10 +22,10 @@ export const portfolioData = {
     heroIntro: "Passionate about building robust, scalable applications and solving complex real-world problems with modern full-stack architectures, clean code, and optimized relational databases.",
     socials: {
       github: "https://github.com/Prajwal-S-45",
-      linkedin: "https://www.linkedin.com/in/prajwal-s-a",
+      linkedin: "https://www.linkedin.com/in/prajwal-angadi-45ps/",
       leetcode: "https://leetcode.com/u/Prajwal_S_A/",
       hackerrank: "https://hackerrank.com/profile/prajwal_sa",
-      email: "mailto:contact.prajwalsa@gmail.com"
+      email: "mailto:angadiprajwal88@gmail.com"
     },
     profileImage: null, // Place custom image in public/ or src/assets/ and specify path, or uses futuristic avatar showcase
     quickStats: [
@@ -438,7 +438,7 @@ export const portfolioData = {
   ],
 
   contact: {
-    email: "contact.prajwalsa@gmail.com",
+    email: "angadiprajwal88@gmail.com",
     location: "Bengaluru, Karnataka, India",
     university: "REVA University, Bengaluru",
     availability: "Actively seeking Full-Time / Internship roles in Software Engineering & Java Full Stack Development.",

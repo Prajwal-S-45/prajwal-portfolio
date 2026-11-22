@@ -219,7 +219,7 @@ const Hero = () => {
                   aria-label="LinkedIn Profile"
                 >
                   <FaLinkedin className="social-icon" />
-                  <span className="social-name">linkedin.com/in/prajwal-s-a</span>
+                  <span className="social-name">linkedin.com/in/prajwal-angadi-45ps</span>
                   <FaExternalLinkAlt className="external-tiny" />
                 </a>
               </div>
