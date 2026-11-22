@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Custom Cursor (Desktop Only)
+   ========================================================================== */
+.custom-cursor-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Hide native cursor when custom cursor is active on fine-pointer desktop */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor .custom-btn,
+  body.has-custom-cursor .filter-btn,
+  body.has-custom-cursor .repo-mini-chip,
+  body.has-custom-cursor .project-mockup-wrapper {
+    cursor: none !important;
+  }
+}
+
+/* Outer Ring */
+.cursor-ring {
+  position: fixed;
+  top: -18px;
+  left: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 240, 255, 0.45);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+  pointer-events: none;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              top 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              left 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease,
+              box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+/* Inner Dot */
+.cursor-dot {
+  position: fixed;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #00f0ff;
+  box-shadow: 0 0 8px #00f0ff, 0 0 14px rgba(0, 240, 255, 0.7);
+  pointer-events: none;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+  will-change: transform;
+}
+
+/* Hover States (Over links, buttons, interactive targets) */
+.cursor-ring.is-hovered {
+  top: -26px;
+  left: -26px;
+  width: 52px;
+  height: 52px;
+  border-color: rgba(0, 240, 255, 0.9);
+  background-color: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.cursor-dot.is-hovered {
+  transform: scale(0.5);
+  background-color: #ffffff;
+}
+
+/* Clicking State */
+.cursor-ring.is-clicking {
+  transform: scale(0.85);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.6);
+}
+
+/* Gracefully hide on touch devices or reduced-motion */
+@media (hover: none) or (pointer: coarse) {
+  .custom-cursor-root {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-root {
+    display: none !important;
+  }
+}

@@ -1,4 +1,6 @@
 import React from 'react';
+import ScrollProgress from './components/ScrollProgress';
+import CustomCursor from './components/CustomCursor';
 import AmbientBackground from './components/AmbientBackground';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
@@ -18,49 +20,55 @@ import ScrollToTop from './components/ScrollToTop';
 function App() {
   return (
     <div className="portfolio-app-root">
-      {/* Futuristic Ambient Dynamic Lighting & Grid */}
+      {/* 1. Viewport Top Neon Scroll Progress Bar */}
+      <ScrollProgress />
+
+      {/* 2. Custom Glowing Cursor (Desktop Only) */}
+      <CustomCursor />
+
+      {/* 3. Futuristic Ambient Dynamic Lighting, Particles & Spotlight */}
       <AmbientBackground />
 
-      {/* 1. Navbar */}
+      {/* 4. Navbar */}
       <Navbar />
 
       {/* Main Content Sections */}
       <main id="main-content">
-        {/* 2. Hero */}
+        {/* Hero */}
         <Hero />
 
-        {/* 3. About Me */}
+        {/* About Me */}
         <About />
 
-        {/* 4. Technical Skills */}
+        {/* Technical Skills */}
         <TechnicalSkills />
 
-        {/* 5. Tech Stack */}
+        {/* Tech Stack */}
         <TechStack />
 
-        {/* 6. Featured Projects */}
+        {/* Featured Projects */}
         <Projects />
 
-        {/* 7. Education */}
+        {/* Education */}
         <Education />
 
-        {/* 8. Professional Journey */}
+        {/* Professional Journey */}
         <Journey />
 
-        {/* 9. Certifications and Achievements */}
+        {/* Certifications and Achievements */}
         <Certifications />
 
-        {/* 10. Coding Profiles */}
+        {/* Coding Profiles & Stats */}
         <CodingProfiles />
 
-        {/* 11. Resume */}
+        {/* Resume */}
         <Resume />
 
-        {/* 12. Contact */}
+        {/* Contact */}
         <Contact />
       </main>
 
-      {/* 13. Footer */}
+      {/* Footer */}
       <Footer />
 
       {/* Floating Scroll To Top Button */}
@@ -70,4 +78,3 @@ function App() {
 }
 
 export default App;
-

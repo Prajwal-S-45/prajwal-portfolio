@@ -27,14 +27,20 @@ const Navbar = () => {
         setScrolled(false);
       }
 
-      // Scroll Spy for active section indicator
-      const scrollPosition = window.scrollY + 160;
-      for (const item of navItems) {
+      // Check if user is scrolled near bottom of page
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
+        setActiveSection('contact');
+        return;
+      }
+
+      // Scroll Spy for active section indicator (iterating backwards for precise detection)
+      const scrollPosition = window.scrollY + 180;
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const item = navItems[i];
         const el = document.getElementById(item.id);
         if (el) {
           const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
+          if (scrollPosition >= top) {
             setActiveSection(item.id);
             break;
           }

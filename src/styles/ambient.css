@@ -7,8 +7,13 @@
   pointer-events: none;
   z-index: 0;
   background-color: var(--bg-primary);
+  --spotlight-x: 50vw;
+  --spotlight-y: 40vh;
 }
 
+/* ==========================================================================
+   Ambient Glowing Orbs
+   ========================================================================== */
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
@@ -41,6 +46,80 @@
   background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(37, 99, 235, 0.15) 70%, transparent 100%);
 }
 
+/* ==========================================================================
+   Mouse-Following Ambient Spotlight
+   ========================================================================== */
+.ambient-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    700px circle at var(--spotlight-x, 50vw) var(--spotlight-y, 40vh),
+    rgba(0, 240, 255, 0.055) 0%,
+    rgba(168, 85, 247, 0.025) 35%,
+    transparent 75%
+  );
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  will-change: background;
+}
+
+/* ==========================================================================
+   Lightweight CSS Floating Background Particles
+   ========================================================================== */
+.ambient-particles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatParticleUp linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Individual particle positions, durations, delays & styles */
+.particle.p1 { left: 8%; width: 3px; height: 3px; background: rgba(0, 240, 255, 0.4); animation-duration: 18s; animation-delay: 0s; }
+.particle.p2 { left: 18%; width: 2px; height: 2px; background: rgba(168, 85, 247, 0.45); animation-duration: 24s; animation-delay: 3s; }
+.particle.p3 { left: 28%; width: 4px; height: 4px; background: rgba(0, 240, 255, 0.3); animation-duration: 20s; animation-delay: 7s; }
+.particle.p4 { left: 38%; width: 2px; height: 2px; background: rgba(59, 130, 246, 0.4); animation-duration: 26s; animation-delay: 1s; }
+.particle.p5 { left: 48%; width: 3px; height: 3px; background: rgba(168, 85, 247, 0.35); animation-duration: 22s; animation-delay: 5s; }
+.particle.p6 { left: 58%; width: 2px; height: 2px; background: rgba(0, 240, 255, 0.35); animation-duration: 19s; animation-delay: 9s; }
+.particle.p7 { left: 68%; width: 3px; height: 3px; background: rgba(56, 189, 248, 0.4); animation-duration: 25s; animation-delay: 2s; }
+.particle.p8 { left: 78%; width: 2px; height: 2px; background: rgba(168, 85, 247, 0.3); animation-duration: 21s; animation-delay: 6s; }
+.particle.p9 { left: 88%; width: 3px; height: 3px; background: rgba(0, 240, 255, 0.4); animation-duration: 27s; animation-delay: 4s; }
+.particle.p10 { left: 14%; width: 2px; height: 2px; background: rgba(147, 197, 253, 0.35); animation-duration: 23s; animation-delay: 8s; }
+.particle.p11 { left: 52%; width: 3px; height: 3px; background: rgba(0, 240, 255, 0.3); animation-duration: 20s; animation-delay: 11s; }
+.particle.p12 { left: 82%; width: 2px; height: 2px; background: rgba(192, 132, 252, 0.35); animation-duration: 28s; animation-delay: 13s; }
+
+@keyframes floatParticleUp {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(25px);
+    opacity: 0.4;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(-20px);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Cyber Grid & Vignette Layers
+   ========================================================================== */
 .ambient-grid-overlay {
   position: absolute;
   inset: 0;
@@ -58,6 +137,9 @@
   background: radial-gradient(circle at 50% 50%, transparent 50%, rgba(4, 7, 17, 0.7) 100%);
 }
 
+/* ==========================================================================
+   Responsive & Accessibility
+   ========================================================================== */
 @media (max-width: 768px) {
   .orb-cyan, .orb-purple, .orb-blue {
     width: 300px;
@@ -65,5 +147,20 @@
     filter: blur(80px);
     opacity: 0.22;
   }
+  .ambient-spotlight {
+    background: radial-gradient(circle at 50% 30%, rgba(0, 240, 255, 0.05), transparent 70%);
+  }
+  .ambient-particles-layer {
+    opacity: 0.6;
+  }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb {
+    animation: none !important;
+  }
+  .particle {
+    animation: none !important;
+    display: none;
+  }
+}

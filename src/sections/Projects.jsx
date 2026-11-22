@@ -280,7 +280,7 @@ const Projects = () => {
           animate="visible"
           layout
         >
-          <AnimatePresence>
+          <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
               const isLarge = project.featured;
               return (
@@ -290,8 +290,8 @@ const Projects = () => {
                   variants={fadeInUp}
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.35, delay: (index % 4) * 0.07, ease: [0.16, 1, 0.3, 1] }}
                   className={`project-bento-item ${isLarge ? 'is-featured-span' : ''}`}
                 >
                   <GlassCard
