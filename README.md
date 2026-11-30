@@ -2,6 +2,8 @@
 
 A developer portfolio for **Prajwal S A**, Software Developer & Java Full Stack Developer (B.Tech Computer Science student at REVA University, Bengaluru).
 
+**Live site:** https://prajwalangadi45.vercel.app
+
 Built using **React.js, Vite, Framer Motion, React Icons, and 100% Custom CSS** (zero Tailwind, Bootstrap, or component UI libraries).
 
 ---
@@ -29,7 +31,11 @@ Built using **React.js, Vite, Framer Motion, React Icons, and 100% Custom CSS** 
   - Client-side validated contact form (name, email, subject, min 10-char message).
   - Direct `mailto:` transmission without simulating fake backends.
   - Plug-and-play connection guide and config in `src/services/contactService.js` for EmailJS, Formspree, Web3Forms, or custom REST APIs.
+- **Performance & SEO**:
+  - Below-the-fold sections are code-split and prefetched in idle time; vendor libraries ship as separate cacheable chunks.
+  - Canonical URL, Open Graph / Twitter share image, JSON-LD `Person` schema, `robots.txt` and `sitemap.xml`.
 - **Accessibility & Responsiveness**:
+  - Skip-to-content link and visible keyboard focus rings.
   - Full support for `prefers-reduced-motion: reduce`.
   - Tested across 360px, 390px, 768px, 1024px, 1440px, and 1920px viewports with zero horizontal overflow.
 
@@ -38,10 +44,12 @@ Built using **React.js, Vite, Framer Motion, React Icons, and 100% Custom CSS** 
 ## 📂 Project Architecture
 
 ```
-Portfolio/
+prajwal-portfolio/
 ├── public/
 │   ├── favicon.svg          # Cyber SVG monogram favicon
-│   └── robots.txt           # SEO robots configuration
+│   ├── og-image.png         # 1200x630 social share preview
+│   ├── robots.txt           # SEO robots configuration
+│   └── sitemap.xml          # Sitemap for search engines
 ├── src/
 │   ├── components/          # Reusable UI & interaction components
 │   │   ├── AmbientBackground.jsx  # Moving orbs, spotlight & CSS particles
@@ -120,7 +128,7 @@ npm run preview
 ### Deploying to Vercel (Recommended)
 1. Push your repository to GitHub.
 2. Sign in to [Vercel](https://vercel.com/) and click **Add New Project**.
-3. Import `Prajwal-S-45/Portfolio`.
+3. Import `Prajwal-S-45/prajwal-portfolio`.
 4. Framework Preset: **Vite**.
 5. Click **Deploy**.
 
@@ -133,7 +141,7 @@ npm run preview
 6. Click **Deploy Site**.
 
 ### Deploying to GitHub Pages
-1. In `vite.config.js`, set `base: '/Portfolio/'` (matching your repo name).
+1. In `vite.config.js`, set `base: '/prajwal-portfolio/'` (matching your repo name).
 2. Run `npm run build`.
 3. Use `gh-pages` or GitHub Actions to publish the `dist` folder.
 

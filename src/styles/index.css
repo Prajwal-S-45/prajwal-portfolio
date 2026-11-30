@@ -239,3 +239,33 @@ code, pre {
     --container-padding-x: 18px;
   }
 }
+
+
+/* Accessibility: skip link, keyboard focus and loading placeholder */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #00f0ff;
+  color: #040711;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 3px;
+}
+
+.section-loading {
+  min-height: 100vh;
+}
