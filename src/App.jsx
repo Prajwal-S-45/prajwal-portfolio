@@ -1,20 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import ScrollProgress from './components/ScrollProgress';
 import CustomCursor from './components/CustomCursor';
 import AmbientBackground from './components/AmbientBackground';
 import CursorSpotlight from './components/CursorSpotlight';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
-import About from './sections/About';
-import ProfessionalSummary from './sections/ProfessionalSummary';
-import TechnicalSkills from './sections/TechnicalSkills';
-import TechStack from './sections/TechStack';
-import Projects from './sections/Projects';
-import Journey from './sections/Journey';
-import Certifications from './sections/Certifications';
-import CodingProfiles from './sections/CodingProfiles';
-import Resume from './sections/Resume';
-import Contact from './sections/Contact';
+
+// Below-the-fold sections are code-split so the hero paints quickly
+const sectionLoaders = [
+  () => import('./sections/About'),
+  () => import('./sections/ProfessionalSummary'),
+  () => import('./sections/TechnicalSkills'),
+  () => import('./sections/TechStack'),
+  () => import('./sections/Projects'),
+  () => import('./sections/Journey'),
+  () => import('./sections/Certifications'),
+  () => import('./sections/CodingProfiles'),
+  () => import('./sections/Resume'),
+  () => import('./sections/Contact')
+];
+const [About, ProfessionalSummary, TechnicalSkills, TechStack, Projects, Journey, Certifications, CodingProfiles, Resume, Contact] =
+  sectionLoaders.map((load) => lazy(load));
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import EducationModal from './components/EducationModal';
@@ -35,6 +41,24 @@ function App() {
     return () => window.removeEventListener('hashchange', checkHash);
   }, []);
 
+  // After first paint, fetch the remaining sections in idle time, then honour any deep link (e.g. /#projects)
+  useEffect(() => {
+    let cancelled = false;
+    const prefetch = () => {
+      Promise.all(sectionLoaders.map((load) => load())).then(() => {
+        const id = window.location.hash.slice(1);
+        if (cancelled || !id || id === 'education') return;
+        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+      });
+    };
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 300));
+    const handle = idle(prefetch);
+    return () => {
+      cancelled = true;
+      if (window.cancelIdleCallback && typeof handle === 'number') window.cancelIdleCallback(handle);
+    };
+  }, []);
+
   const handleCloseEducation = () => {
     setIsEducationModalOpen(false);
     // Clear hash if it was #education without jumping
@@ -45,6 +69,8 @@ function App() {
 
   return (
     <div className="portfolio-app-root">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+
       {/* 1. Viewport Top Neon Scroll Progress Bar */}
       <ScrollProgress />
 
@@ -65,35 +91,18 @@ function App() {
         {/* Hero */}
         <Hero />
 
-        {/* About Me */}
-        <About />
-
-        {/* Professional Summary */}
-        <ProfessionalSummary />
-
-        {/* Technical Skills */}
-        <TechnicalSkills />
-
-        {/* Tech Stack */}
-        <TechStack />
-
-        {/* Featured Projects */}
-        <Projects />
-
-        {/* Professional Journey */}
-        <Journey />
-
-        {/* Certifications and Achievements */}
-        <Certifications />
-
-        {/* Coding Profiles & Stats */}
-        <CodingProfiles />
-
-        {/* Resume */}
-        <Resume />
-
-        {/* Contact */}
-        <Contact />
+        <Suspense fallback={<div className="section-loading" aria-hidden="true" />}>
+          <About />
+          <ProfessionalSummary />
+          <TechnicalSkills />
+          <TechStack />
+          <Projects />
+          <Journey />
+          <Certifications />
+          <CodingProfiles />
+          <Resume />
+          <Contact />
+        </Suspense>
       </main>
 
       {/* Footer with Education Modal Trigger */}
