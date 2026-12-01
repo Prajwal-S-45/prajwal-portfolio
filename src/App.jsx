@@ -1,4 +1,6 @@
 import React from 'react';
+import Aurora from './components/Aurora';
+import ScrollBar from './components/ScrollBar';
 import Header from './components/Header';
 import Hero from './sections/Hero';
 import Work from './sections/Work';
@@ -10,6 +12,8 @@ export default function App() {
   return (
     <>
       <a href="#main" className="skip-link">Skip to main content</a>
+      <Aurora />
+      <ScrollBar />
       <Header />
       <main id="main">
         <Hero />

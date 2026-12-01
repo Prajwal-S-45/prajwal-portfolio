@@ -1,20 +1,40 @@
 import React from 'react';
 import RequestTrace from '../components/RequestTrace';
+import Typewriter from '../components/Typewriter';
+import Counter from '../components/Counter';
+import Marquee from '../components/Marquee';
 import { portfolioData } from '../data/portfolioData';
+
+const roles = ['Java full-stack developer', 'Backend engineer', 'React interface builder', 'Problem solver'];
+const headline = 'I build the parts of web apps that have to keep working.'.split(' ');
 
 export default function Hero() {
   const { socials } = portfolioData.personal;
+  const { projects, techStack, codingProfiles } = portfolioData;
+
   return (
     <section id="top" className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
+          <p className="status-pill">
+            <span className="status-dot" aria-hidden="true" />
+            Open to internships and first roles
+          </p>
           <h1 className="hero-title">
-            I build the parts of web apps that have to keep working.
+            {headline.map((word, i) => (
+              <React.Fragment key={`${word}-${i}`}>
+                <span className="hero-word">
+                  <span className="hero-word-inner" style={{ '--i': i }}>{word}</span>
+                </span>{' '}
+              </React.Fragment>
+            ))}
           </h1>
+          <p className="hero-role">
+            Prajwal S A, <Typewriter words={roles} />
+          </p>
           <p className="hero-lede">
-            I'm Prajwal, a computer science student at REVA University in Bengaluru. I write Java
-            backends, MySQL schemas and React interfaces, and I'm looking for a software
-            engineering internship or first role.
+            I'm a computer science student at REVA University in Bengaluru. I write Java backends,
+            MySQL schemas and React interfaces.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#work">See my projects</a>
@@ -22,9 +42,21 @@ export default function Hero() {
               GitHub profile
             </a>
           </div>
+          <div className="stats">
+            <Counter to={projects.length} label="projects" />
+            <Counter to={techStack.length} label="technologies" />
+            <Counter to={codingProfiles.length} label="coding profiles" />
+          </div>
         </div>
-        <RequestTrace />
+        <div className="hero-visual">
+          <span className="chip chip-a" aria-hidden="true">Java</span>
+          <span className="chip chip-b" aria-hidden="true">React</span>
+          <span className="chip chip-c" aria-hidden="true">MySQL</span>
+          <span className="chip chip-d" aria-hidden="true">Spring Boot</span>
+          <RequestTrace />
+        </div>
       </div>
+      <Marquee items={techStack.map((t) => t.name)} />
     </section>
   );
 }

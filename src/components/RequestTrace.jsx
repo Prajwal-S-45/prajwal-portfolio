@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 // Illustrative walk-through of one request in a typical Java full-stack app.
 const layers = [
@@ -22,40 +22,64 @@ const stepText = [
 
 export default function RequestTrace() {
   const [step, setStep] = useState(-1);
-  const timer = useRef(null);
+  const [dotY, setDotY] = useState(0);
+  const listRef = useRef(null);
+  const itemRefs = useRef([]);
   const running = step >= 0 && step < steps.length - 1;
+  const done = step === steps.length - 1;
+  const active = step >= 0 ? steps[step] : 0;
 
   useEffect(() => {
     if (!running) return undefined;
-    timer.current = setTimeout(() => setStep((s) => s + 1), 650);
-    return () => clearTimeout(timer.current);
+    const timer = setTimeout(() => setStep((s) => s + 1), 750);
+    return () => clearTimeout(timer);
   }, [step, running]);
 
-  const active = step >= 0 ? steps[step] : -1;
+  // Keep the glowing dot centred on the active layer, even after a resize.
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = itemRefs.current[active];
+      if (el) setDotY(el.offsetTop + el.offsetHeight / 2);
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [active]);
 
   return (
     <figure className="trace">
-      <figcaption className="trace-title">One request through a typical full-stack app</figcaption>
-      <ol className="trace-layers">
+      <figcaption className="trace-title">
+        <span className="trace-live" aria-hidden="true" />
+        One request through a typical full-stack app
+      </figcaption>
+      <ol className="trace-layers" ref={listRef}>
+        <span className="trace-rail" aria-hidden="true" />
+        <span
+          className={`trace-dot${running ? ' is-moving' : ''}`}
+          style={{ transform: `translateY(${dotY}px)` }}
+          aria-hidden="true"
+        />
         {layers.map((layer, i) => (
-          <li key={layer.name} className={`trace-layer${active === i ? ' is-active' : ''}`}>
+          <li
+            key={layer.name}
+            ref={(el) => (itemRefs.current[i] = el)}
+            className={`trace-layer${step >= 0 && active === i ? ' is-active' : ''}`}
+          >
             <span className="trace-name">{layer.name}</span>
             <span className="trace-tech">{layer.tech}</span>
             <span className="trace-note">{layer.note}</span>
           </li>
         ))}
       </ol>
+      <div className="trace-progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${step < 0 ? 0 : (step + 1) / steps.length})` }} />
+      </div>
       <div className="trace-footer">
-        <p className="trace-log" aria-live="polite">
+        <p className={`trace-log${done ? ' is-done' : ''}`} aria-live="polite">
           {step >= 0 ? stepText[step] : 'Press the button to send a request.'}
         </p>
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={() => setStep(0)}
-          disabled={running}
-        >
-          {step === steps.length - 1 ? 'Send again' : running ? 'Sending' : 'Send request'}
+        <button type="button" className="btn btn-primary" onClick={() => setStep(0)} disabled={running}>
+          {done ? 'Send again' : running ? 'Sending' : 'Send request'}
         </button>
       </div>
     </figure>
