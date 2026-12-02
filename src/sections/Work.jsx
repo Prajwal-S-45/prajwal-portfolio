@@ -1,66 +1,63 @@
 import React, { useState } from 'react';
+import Reveal from '../components/Reveal';
+import Scramble from '../components/Scramble';
+import ProjectModal from '../components/ProjectModal';
 import { portfolioData } from '../data/portfolioData';
+
+// Heights for the little animated chart on each project preview.
+const bars = [38, 62, 46, 80, 58, 92, 70];
 
 export default function Work() {
   const { projects } = portfolioData;
-  const [open, setOpen] = useState(projects[0].id);
+  const [selected, setSelected] = useState(null);
 
   return (
     <section id="work" className="section">
       <div className="wrap">
-        <h2 className="section-title">Projects</h2>
-        <p className="section-intro">
-          Six things I've built. Open one to see what problem it solves and how it's put together.
-        </p>
-        <ul className="work-list">
-          {projects.map((p) => {
-            const isOpen = open === p.id;
-            return (
-              <li key={p.id} className={`work-item${isOpen ? ' is-open' : ''}`}>
-                <h3 className="work-heading">
-                  <button
-                    type="button"
-                    className="work-toggle"
-                    aria-expanded={isOpen}
-                    aria-controls={`panel-${p.id}`}
-                    onClick={() => setOpen(isOpen ? null : p.id)}
-                  >
-                    <span className="work-name">{p.title}</span>
-                    <span className="work-kind">{p.category}</span>
-                    <span className="work-icon" aria-hidden="true" />
-                  </button>
-                </h3>
-                <div id={`panel-${p.id}`} className="work-panel" hidden={!isOpen}>
-                  <p className="work-summary">{p.shortDescription}</p>
-                  <dl className="work-facts">
-                    <div>
-                      <dt>The problem</dt>
-                      <dd>{p.problemSolved}</dd>
+        <Reveal>
+          <Scramble text="Projects" className="section-title" />
+          <p className="section-intro">
+            Six things I've built. Scroll to stack them up, and select one to see the problem it
+            solves and how it's put together.
+          </p>
+        </Reveal>
+        <ul className="stack">
+          {projects.map((p, i) => (
+            <li key={p.id} className="stack-item" style={{ '--i': i, '--accent': p.accentColor }}>
+              <article className="stack-card" data-fx data-cursor="Open">
+                <div className="stack-visual" aria-hidden="true">
+                  <div className="mock">
+                    <span className="mock-top"><i /><i /><i /></span>
+                    <span className="mock-line mock-line-1" />
+                    <span className="mock-line mock-line-2" />
+                    <div className="mock-chart">
+                      {bars.map((h, k) => (
+                        <i key={k} style={{ '--h': `${h}%`, '--k': k }} />
+                      ))}
                     </div>
-                    <div>
-                      <dt>How it's built</dt>
-                      <dd>{p.architecture}</dd>
-                    </div>
-                  </dl>
-                  <ul className="chips" aria-label="Technologies">
-                    {p.tags.map((t) => (
+                  </div>
+                  <span className="stack-kind">{p.category}</span>
+                </div>
+                <div className="stack-info">
+                  <h3 className="stack-title">
+                    <button type="button" className="card-btn" onClick={() => setSelected(p)}>
+                      {p.title}
+                    </button>
+                  </h3>
+                  <p className="stack-text">{p.shortDescription}</p>
+                  <ul className="card-tags" aria-label="Main technologies">
+                    {p.tags.slice(0, 4).map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
-                  <a
-                    className="text-link"
-                    href={p.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View the code on GitHub
-                  </a>
+                  <span className="stack-cta" aria-hidden="true">Open details</span>
                 </div>
-              </li>
-            );
-          })}
+              </article>
+            </li>
+          ))}
         </ul>
       </div>
+      <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }
