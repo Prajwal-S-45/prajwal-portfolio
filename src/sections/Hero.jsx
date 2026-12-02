@@ -37,8 +37,8 @@ export default function Hero() {
             MySQL schemas and React interfaces.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#work">See my projects</a>
-            <a className="btn btn-ghost" href={socials.github} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-primary" href="#work" data-magnetic>See my projects</a>
+            <a className="btn btn-ghost" href={socials.github} target="_blank" rel="noopener noreferrer" data-magnetic>
               GitHub profile
             </a>
           </div>
@@ -49,6 +49,8 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-visual">
+          <span className="orbit orbit-1" aria-hidden="true" />
+          <span className="orbit orbit-2" aria-hidden="true" />
           <span className="chip chip-a" aria-hidden="true">Java</span>
           <span className="chip chip-b" aria-hidden="true">React</span>
           <span className="chip chip-c" aria-hidden="true">MySQL</span>

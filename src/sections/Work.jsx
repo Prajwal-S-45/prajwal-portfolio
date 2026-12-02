@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import Reveal from '../components/Reveal';
+import Scramble from '../components/Scramble';
 import ProjectModal from '../components/ProjectModal';
 import { portfolioData } from '../data/portfolioData';
+
+// Heights for the little animated chart on each project preview.
+const bars = [38, 62, 46, 80, 58, 92, 70];
 
 export default function Work() {
   const { projects } = portfolioData;
@@ -11,42 +15,45 @@ export default function Work() {
     <section id="work" className="section">
       <div className="wrap">
         <Reveal>
-          <h2 className="section-title">Projects</h2>
+          <Scramble text="Projects" className="section-title" />
           <p className="section-intro">
-            Six things I've built. Select one to see the problem it solves and how it's put together.
+            Six things I've built. Scroll to stack them up, and select one to see the problem it
+            solves and how it's put together.
           </p>
         </Reveal>
-        <ul className="work-grid">
+        <ul className="stack">
           {projects.map((p, i) => (
-            <Reveal
-              as="li"
-              key={p.id}
-              delay={(i % 3) * 90}
-              className={`card-wrap card-${i + 1}`}
-            >
-              <article className="card" style={{ '--accent': p.accentColor }}>
-                <div className="card-preview" aria-hidden="true">
-                  <span className="card-dots"><i /><i /><i /></span>
-                  <span className="card-bar card-bar-1" />
-                  <span className="card-bar card-bar-2" />
-                  <span className="card-bar card-bar-3" />
-                  <span className="card-kind">{p.category}</span>
+            <li key={p.id} className="stack-item" style={{ '--i': i, '--accent': p.accentColor }}>
+              <article className="stack-card" data-fx data-cursor="Open">
+                <div className="stack-visual" aria-hidden="true">
+                  <div className="mock">
+                    <span className="mock-top"><i /><i /><i /></span>
+                    <span className="mock-line mock-line-1" />
+                    <span className="mock-line mock-line-2" />
+                    <div className="mock-chart">
+                      {bars.map((h, k) => (
+                        <i key={k} style={{ '--h': `${h}%`, '--k': k }} />
+                      ))}
+                    </div>
+                  </div>
+                  <span className="stack-kind">{p.category}</span>
                 </div>
-                <div className="card-body">
-                  <h3 className="card-title">
+                <div className="stack-info">
+                  <h3 className="stack-title">
                     <button type="button" className="card-btn" onClick={() => setSelected(p)}>
                       {p.title}
                     </button>
                   </h3>
-                  <p className="card-text">{p.shortDescription}</p>
+                  <p className="stack-text">{p.shortDescription}</p>
                   <ul className="card-tags" aria-label="Main technologies">
-                    {p.tags.slice(0, 3).map((t) => (
+                    {p.tags.slice(0, 4).map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
+                  <span className="stack-cta" aria-hidden="true">Open details</span>
                 </div>
               </article>
-            </Reveal>
+            </li>
           ))}
         </ul>
       </div>

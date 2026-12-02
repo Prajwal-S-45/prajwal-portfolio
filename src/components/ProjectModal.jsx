@@ -10,10 +10,12 @@ export default function ProjectModal({ project, onClose }) {
     if (project && !dialog.open) {
       dialog.showModal();
       document.body.style.overflow = 'hidden';
+      document.documentElement.classList.add('modal-open');
     }
     if (!project && dialog.open) dialog.close();
     return () => {
       document.body.style.overflow = '';
+      document.documentElement.classList.remove('modal-open');
     };
   }, [project]);
 
@@ -22,7 +24,10 @@ export default function ProjectModal({ project, onClose }) {
       ref={ref}
       className="modal"
       aria-labelledby="modal-title"
-      onClose={onClose}
+      onClose={() => {
+        document.documentElement.classList.remove('modal-open');
+        onClose();
+      }}
       onClick={(e) => {
         if (e.target === ref.current) ref.current.close();
       }}

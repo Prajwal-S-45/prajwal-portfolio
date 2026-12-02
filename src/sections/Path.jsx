@@ -1,5 +1,6 @@
 import React from 'react';
 import Reveal from '../components/Reveal';
+import Scramble from '../components/Scramble';
 import { portfolioData } from '../data/portfolioData';
 
 // Only the steps that read as a real progression; step 08 was generic filler.
@@ -14,7 +15,7 @@ export default function Path() {
       <div className="wrap path-grid">
         <div>
           <Reveal>
-            <h2 className="section-title">How I got here</h2>
+            <Scramble text="How I got here" className="section-title" />
             <p className="section-intro">
               Studying Computer Science and Engineering at REVA University, Bengaluru, and learning
               by building.
@@ -33,7 +34,7 @@ export default function Path() {
             ))}
           </Reveal>
         </div>
-        <Reveal as="aside" className="practice" aria-labelledby="practice-title" delay={120}>
+        <Reveal as="aside" className="practice" aria-labelledby="practice-title" delay={120} data-fx>
           <h3 id="practice-title">Practice profiles</h3>
           <ul>
             {practice.map((p) => (

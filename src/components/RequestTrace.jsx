@@ -47,7 +47,11 @@ export default function RequestTrace() {
   }, [active]);
 
   return (
-    <figure className="trace">
+    <figure className="trace" data-fx data-tilt>
+      <span className="hud hud-tl" aria-hidden="true" />
+      <span className="hud hud-tr" aria-hidden="true" />
+      <span className="hud hud-bl" aria-hidden="true" />
+      <span className="hud hud-br" aria-hidden="true" />
       <figcaption className="trace-title">
         <span className="trace-live" aria-hidden="true" />
         One request through a typical full-stack app
@@ -78,7 +82,7 @@ export default function RequestTrace() {
         <p className={`trace-log${done ? ' is-done' : ''}`} aria-live="polite">
           {step >= 0 ? stepText[step] : 'Press the button to send a request.'}
         </p>
-        <button type="button" className="btn btn-primary" onClick={() => setStep(0)} disabled={running}>
+        <button type="button" className="btn btn-primary" onClick={() => setStep(0)} disabled={running} data-magnetic>
           {done ? 'Send again' : running ? 'Sending' : 'Send request'}
         </button>
       </div>

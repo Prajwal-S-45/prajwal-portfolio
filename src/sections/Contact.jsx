@@ -27,8 +27,8 @@ export default function Contact() {
           Email is the quickest way to reach me.
         </p>
         <div className="hero-actions">
-          <a className="btn btn-light" href={personal.socials.email}>Email me</a>
-          <button type="button" className="btn btn-outline-light" onClick={copyEmail}>
+          <a className="btn btn-light" href={personal.socials.email} data-magnetic>Email me</a>
+          <button type="button" className="btn btn-outline-light" onClick={copyEmail} data-magnetic>
             {copied ? 'Email copied' : 'Copy email address'}
           </button>
         </div>
@@ -39,6 +39,12 @@ export default function Contact() {
           <li><a href={personal.socials.hackerrank} target="_blank" rel="noopener noreferrer">HackerRank</a></li>
         </ul>
       </Reveal>
+      <div className="outline-marquee" aria-hidden="true">
+        <div className="outline-track">
+          <span>Let's build something together</span>
+          <span>Let's build something together</span>
+        </div>
+      </div>
     </section>
   );
 }
