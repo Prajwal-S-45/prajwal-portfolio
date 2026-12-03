@@ -27,6 +27,7 @@ export const portfolioData = {
       email: "mailto:angadiprajwal88@gmail.com"
     },
     profileImage: null, // Place custom image in public/ or src/assets/ and specify path, or uses futuristic avatar showcase
+    resumeUrl: "/Prajwal_S_Angadi_Resume.pdf",
     quickStats: [
       { label: "Core Foundation", value: "Java & OOP" },
       { label: "Institution", value: "REVA University" },

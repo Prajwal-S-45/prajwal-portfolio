@@ -8,7 +8,7 @@ const links = [
   { id: 'contact', label: 'Contact' }
 ];
 
-export default function Header() {
+export default function Header({ onOpenResume }) {
   const active = useActiveSection(['top', ...links.map((l) => l.id)]);
   const [theme, setTheme] = useState('light');
 
@@ -45,6 +45,20 @@ export default function Header() {
             ))}
           </ul>
         </nav>
+        <button
+          type="button"
+          onClick={onOpenResume}
+          className="header-resume"
+          aria-label="Preview and download resume"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Resume</span>
+        </button>
         <button
           type="button"
           className="theme-toggle"
