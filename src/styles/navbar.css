@@ -302,7 +302,10 @@
     0 24px 50px rgba(0, 0, 0, 0.8),
     0 0 30px rgba(0, 240, 255, 0.1);
   padding: 18px;
-  overflow: hidden;
+  max-height: calc(100vh - 104px);
+  max-height: calc(100dvh - 104px);
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .mobile-menu-list {
