@@ -24,7 +24,6 @@ export const portfolioData = {
       github: "https://github.com/Prajwal-S-45",
       linkedin: "https://www.linkedin.com/in/prajwal-angadi-45ps/",
       leetcode: "https://leetcode.com/u/Prajwal_S_A/",
-      hackerrank: "https://hackerrank.com/profile/prajwal_sa",
       email: "mailto:angadiprajwal88@gmail.com"
     },
     profileImage: null, // Place custom image in public/ or src/assets/ and specify path, or uses futuristic avatar showcase
@@ -333,7 +332,7 @@ export const portfolioData = {
       step: "07",
       title: "Practiced Coding Problems",
       category: "Problem Solving",
-      description: "Consistently practice Data Structures and Algorithms on LeetCode and HackerRank, focusing on Arrays, Strings, HashMaps, Linked Lists, Trees, and algorithmic efficiency.",
+      description: "Consistently practice Data Structures and Algorithms on LeetCode, focusing on Arrays, Strings, HashMaps, Linked Lists, Trees, and algorithmic efficiency.",
       icon: "dsa"
     },
     {
@@ -414,16 +413,6 @@ export const portfolioData = {
         "Key patterns: Two Pointers, Sliding Window, Binary Search & Tree Traversals",
         "Dedicated tracking repository on GitHub: Leetcode-Problem-Solved"
       ]
-    },
-    {
-      platform: "HackerRank",
-      username: "prajwal_sa",
-      focus: "Java & Database Proficiency",
-      metrics: "Verified Skills",
-      description: "Demonstrating verified proficiency in Core Java, Object-Oriented principles, and relational SQL query challenges.",
-      url: "https://hackerrank.com/profile/prajwal_sa",
-      color: "#2ec866",
-      icon: "SiHackerrank"
     },
     {
       platform: "GeeksforGeeks",

@@ -36,7 +36,6 @@ export default function Contact() {
           <li><a href={personal.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href={personal.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href={personal.socials.leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a></li>
-          <li><a href={personal.socials.hackerrank} target="_blank" rel="noopener noreferrer">HackerRank</a></li>
         </ul>
       </Reveal>
       <div className="outline-marquee" aria-hidden="true">
