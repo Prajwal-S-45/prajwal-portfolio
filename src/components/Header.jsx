@@ -8,8 +8,8 @@ const links = [
   { id: 'contact', label: 'Contact' }
 ];
 
-export default function Header({ onOpenResume }) {
-  const active = useActiveSection(['top', ...links.map((l) => l.id)]);
+export default function Header({ onOpenResume, page }) {
+  const active = useActiveSection(['top', ...links.map((l) => l.id)], page);
   const [theme, setTheme] = useState('light');
 
   useEffect(() => {
@@ -38,7 +38,14 @@ export default function Header({ onOpenResume }) {
           <ul className="nav-list">
             {links.map((l) => (
               <li key={l.id} className={l.id === 'toolbox' ? 'nav-optional' : undefined}>
-                <a href={`#${l.id}`} aria-current={active === l.id ? 'true' : undefined}>
+                <a
+                  href={`#${l.id}`}
+                  aria-current={
+                    (page === 'projects' && l.id === 'work') || (page === 'home' && active === l.id)
+                      ? 'true'
+                      : undefined
+                  }
+                >
                   {l.label}
                 </a>
               </li>
