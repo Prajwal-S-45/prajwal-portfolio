@@ -4,9 +4,6 @@ import Scramble from '../components/Scramble';
 import ProjectModal from '../components/ProjectModal';
 import { portfolioData } from '../data/portfolioData';
 
-// Heights for the little animated chart on each project preview.
-const bars = [38, 62, 46, 80, 58, 92, 70];
-
 export default function Work() {
   const { projects } = portfolioData;
   const [selected, setSelected] = useState(null);
@@ -25,16 +22,16 @@ export default function Work() {
           {projects.map((p, i) => (
             <li key={p.id} className="stack-item" style={{ '--i': i, '--accent': p.accentColor }}>
               <article className="stack-card" data-fx data-cursor="Open">
-                <div className="stack-visual" aria-hidden="true">
-                  <div className="mock">
-                    <span className="mock-top"><i /><i /><i /></span>
-                    <span className="mock-line mock-line-1" />
-                    <span className="mock-line mock-line-2" />
-                    <div className="mock-chart">
-                      {bars.map((h, k) => (
-                        <i key={k} style={{ '--h': `${h}%`, '--k': k }} />
-                      ))}
-                    </div>
+                <div className="stack-visual">
+                  <div className="shot">
+                    <img
+                      src={`/projects/${p.id}.webp`}
+                      alt={`Illustrative web interface for ${p.title}`}
+                      width="1100"
+                      height="688"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <span className="stack-kind">{p.category}</span>
                 </div>

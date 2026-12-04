@@ -6,8 +6,9 @@ A bright, futuristic personal portfolio built with **React, Vite and plain CSS**
 
 ## What's on the page
 - **Animated hero**: word-by-word headline reveal, typing role line, count-up stats and a scrolling technology strip, with orbit rings and floating technology chips.
-- **Request trace**: press the button to watch one request travel through the browser, API, service and MySQL layers of a typical Java full-stack app. The card tilts and glows under the pointer.
-- **Projects**: cards that stack as you scroll, each opening a detail popup (problem, architecture, features, code link).
+- **Portrait hero**: a photo of me in a glowing, tilting frame with orbit rings and floating technology chips.
+- **Request trace** ("Under the hood"): press the button to watch one request travel through the browser, API, service and MySQL layers of a typical Java full-stack app. The card tilts and glows under the pointer.
+- **Projects**: cards that stack as you scroll. Each shows an illustrative web-app interface for that project and opens a detail popup (problem, architecture, features, code link).
 - **Toolbox**, **How I got here** (a timeline that draws itself) and an animated **Contact** section.
 
 ## Effects
@@ -31,3 +32,7 @@ npm run build    # production build in dist/
 
 ## Edit the content
 Projects, skills, links and the journey steps all live in `src/data/portfolioData.js`.
+
+## Images
+- `public/prajwal.webp` is the hero portrait.
+- `public/projects/<project-id>.webp` are illustrative interface images, one per project id in `src/data/portfolioData.js`. Replace any of them with a real screenshot of the same name to update the card and popup.
