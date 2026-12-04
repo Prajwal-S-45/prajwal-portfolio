@@ -169,7 +169,8 @@ button { font: inherit; color: inherit; }
 html.has-cursor:not(.modal-open),
 html.has-cursor:not(.modal-open) * { cursor: none !important; }
 
-.cursor { position: fixed; inset: 0; z-index: 500; pointer-events: none; }
+.cursor { position: fixed; inset: 0; z-index: 500; pointer-events: none; transition: opacity 0.15s ease; }
+html.cursor-paused .cursor { opacity: 0; }
 .cursor-dot,
 .cursor-ring,
 .cursor-trail {
@@ -329,6 +330,26 @@ html.has-cursor:not(.modal-open) * { cursor: none !important; }
 }
 .nav-list a:hover { background: color-mix(in srgb, var(--violet) 14%, transparent); color: var(--ink); }
 .nav-list a[aria-current='true'] { background: var(--ink); color: var(--bg); }
+.header-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--gradient);
+  background-size: 160% 100%;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(108, 60, 255, 0.28);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+.header-resume:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 191, 255, 0.36);
+}
+.header-resume:active { transform: scale(0.97); }
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -386,6 +407,7 @@ html.has-cursor:not(.modal-open) * { cursor: none !important; }
 .btn-light { background: #fff; color: #5a2fe6; box-shadow: 0 10px 28px rgba(20, 17, 46, 0.25); }
 .btn-outline-light { background: transparent; border-color: #fff; color: #fff; }
 .btn-outline-light:hover { background: #fff; color: #5a2fe6; }
+.btn-icon { gap: 8px; }
 
 @keyframes sheen { to { background-position: 100% 0; } }
 
@@ -992,7 +1014,91 @@ html.has-cursor:not(.modal-open) * { cursor: none !important; }
 .modal-features { display: grid; gap: 8px; padding-left: 20px; list-style: disc; color: var(--ink-soft); }
 .modal .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
 
-/* ---------- Toolbox ---------- */
+/* ---------- Resume preview dialog ---------- */
+.resume-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(30, 20, 80, 0.5);
+  backdrop-filter: blur(6px);
+  animation: fade 0.3s ease;
+}
+.modal-resume {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(940px, 100%);
+  height: min(92vh, 940px);
+  max-height: 92vh;
+  padding-top: 48px;
+  animation: pop 0.4s var(--ease);
+}
+.resume-modal-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 40px 100px rgba(40, 20, 120, 0.4);
+}
+.resume-close-btn {
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  box-shadow: 0 8px 24px rgba(20, 17, 46, 0.25);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+}
+.resume-close-btn:hover {
+  transform: scale(1.06);
+}
+.resume-close-tip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease);
+}
+.resume-close-btn:hover .resume-close-tip,
+.resume-close-btn:focus-visible .resume-close-tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.resume-frame-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--surface-2);
+}
+.resume-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+html.has-cursor .resume-frame {
+  cursor: auto !important;
+}/* ---------- Toolbox ---------- */
 .toolbox-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -1158,6 +1264,10 @@ html.has-cursor:not(.modal-open) * { cursor: none !important; }
 @media (max-width: 640px) {
   .nav-optional { display: none; }
   .brand-name { display: none; }
+  .header-pill { gap: 8px; padding: 6px 8px; }
+  .nav-list a { padding: 6px 10px; font-size: 0.9rem; }
+  .header-resume { padding: 7px 11px; font-size: 0.85rem; }
+  .header-resume svg { display: none; }
   .toolbox-grid { grid-template-columns: 1fr; }
   .toolbox-group:last-child { grid-column: span 1; }
   .chip-b, .chip-c { display: none; }

@@ -7,7 +7,7 @@ import { portfolioData } from '../data/portfolioData';
 const roles = ['Java full-stack developer', 'Backend engineer', 'React interface builder', 'Problem solver'];
 const headline = 'I build the parts of web apps that have to keep working.'.split(' ');
 
-export default function Hero() {
+export default function Hero({ onOpenResume }) {
   const { socials } = portfolioData.personal;
   const { projects, techStack, codingProfiles } = portfolioData;
 
@@ -40,6 +40,20 @@ export default function Hero() {
             <a className="btn btn-ghost" href={socials.github} target="_blank" rel="noopener noreferrer" data-magnetic>
               GitHub profile
             </a>
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon"
+              onClick={onOpenResume}
+              data-magnetic
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              Resume
+            </button>
           </div>
           <div className="stats">
             <Counter to={projects.length} label="projects" />
