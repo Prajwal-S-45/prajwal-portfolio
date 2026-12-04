@@ -6,10 +6,12 @@ import { portfolioData } from '../data/portfolioData';
 
 // Heights for the little animated chart on each project preview.
 const bars = [38, 62, 46, 80, 58, 92, 70];
+const FEATURED_LIMIT = 5;
 
 export default function Work() {
   const { projects } = portfolioData;
   const [selected, setSelected] = useState(null);
+  const visibleProjects = projects.slice(0, FEATURED_LIMIT);
 
   return (
     <section id="work" className="section">
@@ -17,12 +19,12 @@ export default function Work() {
         <Reveal>
           <Scramble text="Projects" className="section-title" />
           <p className="section-intro">
-            Six things I've built. Scroll to stack them up, and select one to see the problem it
-            solves and how it's put together.
+            Five featured projects from my work. Scroll to stack them up, select one to see the
+            problem it solves, or view all {projects.length} projects on the full page.
           </p>
         </Reveal>
         <ul className="stack">
-          {projects.map((p, i) => (
+          {visibleProjects.map((p, i) => (
             <li key={p.id} className="stack-item" style={{ '--i': i, '--accent': p.accentColor }}>
               <article className="stack-card" data-fx data-cursor="Open">
                 <div className="stack-visual" aria-hidden="true">
@@ -36,7 +38,6 @@ export default function Work() {
                       ))}
                     </div>
                   </div>
-                  <span className="stack-kind">{p.category}</span>
                 </div>
                 <div className="stack-info">
                   <h3 className="stack-title">
@@ -56,6 +57,14 @@ export default function Work() {
             </li>
           ))}
         </ul>
+        <div className="work-more">
+          <a className="btn btn-primary btn-icon" href="#/projects" data-magnetic>
+            View more
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
       <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
