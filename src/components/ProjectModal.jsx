@@ -38,7 +38,6 @@ export default function ProjectModal({ project, onClose }) {
           <button type="button" className="modal-close" onClick={() => ref.current.close()}>
             Close
           </button>
-          <p className="modal-kind">{project.category}</p>
           <h3 id="modal-title" className="modal-title">{project.title}</h3>
           <p className="modal-summary">{project.shortDescription}</p>
           <h4>The problem</h4>
@@ -56,9 +55,16 @@ export default function ProjectModal({ project, onClose }) {
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <a className="btn btn-primary" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-            View the code on GitHub
-          </a>
+          <div className="modal-actions">
+            <a className="btn btn-primary" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+              View the code on GitHub
+            </a>
+            {project.liveUrl && (
+              <a className="btn btn-ghost" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                Live demo
+              </a>
+            )}
+          </div>
         </div>
       )}
     </dialog>
