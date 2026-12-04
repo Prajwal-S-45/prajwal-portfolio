@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Aurora from './components/Aurora';
 import NetworkBackground from './components/NetworkBackground';
 import CustomCursor from './components/CustomCursor';
@@ -13,9 +13,34 @@ import Work from './sections/Work';
 import Toolbox from './sections/Toolbox';
 import Path from './sections/Path';
 import Contact from './sections/Contact';
+import ProjectsPage from './pages/ProjectsPage';
+
+const getPageFromHash = () => (window.location.hash === '#/projects' ? 'projects' : 'home');
 
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [page, setPage] = useState(getPageFromHash);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = getPageFromHash();
+      setPage(next);
+      if (next === 'projects') {
+        window.scrollTo(0, 0);
+      } else {
+        const id = window.location.hash.replace(/^#/, '');
+        requestAnimationFrame(() => {
+          if (id) {
+            document.getElementById(id)?.scrollIntoView();
+          } else {
+            window.scrollTo(0, 0);
+          }
+        });
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   return (
     <>
@@ -23,17 +48,22 @@ export default function App() {
       <Aurora />
       <NetworkBackground />
       <CustomCursor />
-      <PointerFx />
+      <PointerFx routeKey={page} />
       <ScrollBar />
-      <SectionRail />
-      <Header onOpenResume={() => setResumeOpen(true)} />
+      {page === 'home' && <SectionRail />}
+      <Header onOpenResume={() => setResumeOpen(true)} page={page} />
       <main id="main">
-        <Hero onOpenResume={() => setResumeOpen(true)} />
-        <UnderTheHood />
-        <Work />
-        <Toolbox />
-        <Path />
-        <Contact />
+        {page === 'projects' ? (
+          <ProjectsPage />
+        ) : (
+          <>
+            <Hero onOpenResume={() => setResumeOpen(true)} />
+            <Work />
+            <Toolbox />
+            <Path />
+            <Contact />
+          </>
+        )}
       </main>
       <footer className="footer">
         <div className="wrap footer-inner">

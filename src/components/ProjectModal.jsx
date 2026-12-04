@@ -63,9 +63,16 @@ export default function ProjectModal({ project, onClose }) {
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <a className="btn btn-primary" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-            View the code on GitHub
-          </a>
+          <div className="modal-actions">
+            <a className="btn btn-primary" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+              View the code on GitHub
+            </a>
+            {project.liveUrl && (
+              <a className="btn btn-ghost" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                Live demo
+              </a>
+            )}
+          </div>
         </div>
       )}
     </dialog>

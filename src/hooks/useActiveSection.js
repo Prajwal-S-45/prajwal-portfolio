@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 // Returns the id of the section currently crossing the middle of the viewport.
-export default function useActiveSection(ids) {
+export default function useActiveSection(ids, routeKey) {
   const [active, setActive] = useState(ids[0]);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function useActiveSection(ids) {
     });
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [routeKey]);
 
   return active;
 }

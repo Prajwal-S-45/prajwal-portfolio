@@ -7,7 +7,7 @@ const MAGNET_RADIUS = 110;
 //   [data-fx]       a glow that follows the pointer across the element
 //   [data-tilt]     a gentle 3D tilt (use together with data-fx)
 //   [data-magnetic] buttons that lean toward the pointer
-export default function PointerFx() {
+export default function PointerFx({ routeKey }) {
   useEffect(() => {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,7 +73,7 @@ export default function PointerFx() {
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('mouseleave', onLeave);
     };
-  }, []);
+  }, [routeKey]);
 
   return null;
 }

@@ -113,10 +113,27 @@ export const portfolioData = {
 
   projects: [
     {
+      id: "deforestnet",
+      title: "DeforestNet — AI-Based Deforestation Detection",
+      featured: true,
+      shortDescription: "Satellite-based 6-class deforestation detection system using fused Sentinel-1 SAR and Sentinel-2 optical imagery with real-time alerting and an interactive monitoring map.",
+      problemSolved: "Enables continuous forest monitoring even through dense cloud cover and classifies six deforestation causes (logging, mining, fire, agriculture, infrastructure, forest) with automated field-officer alerts.",
+      architecture: "Python / PyTorch U-Net (ResNet-34, 24.4M params) / Flask REST API (37 endpoints) / SQLite / Leaflet.js",
+      tags: ["Python", "PyTorch", "U-Net", "Flask", "SQLite", "Leaflet.js", "GradCAM"],
+      keyFeatures: [
+        "11-band Sentinel-1 SAR and Sentinel-2 optical fusion pipeline with 6-class segmentation using a 24.4M-parameter U-Net (ResNet-34 encoder)",
+        "GradCAM visual explainability heatmaps highlighting model predictions for regulatory and audit transparency",
+        "Automated severity-based alert manager with SQLite persistence, officer auto-assignment, and 3-tier notifications (FCM, Telegram Bot, Gmail SMTP)",
+        "6-page monitoring dashboard with Chart.js analytics, interactive Leaflet alert map, and a 37-endpoint Flask REST API"
+      ],
+      githubUrl: "https://github.com/Prajwal-S-45/DeforestNet",
+      liveUrl: "https://deforestnet.onrender.com",
+      mockupType: "ai",
+      accentColor: "#16a34a"
+    },
+    {
       id: "dayflow-hrms",
       title: "Dayflow — Human Resource Management System",
-      category: "Full Stack",
-      categories: ["All", "Full Stack", "Backend"],
       featured: true,
       shortDescription: "An all-in-one HR operations portal managing employee records, attendance monitoring, and multi-tier leave authorization workflows.",
       problemSolved: "Replaces fragmented spreadsheets and manual personnel administration with a consolidated enterprise portal that enforces role permissions and transparent attendance auditing.",
@@ -130,15 +147,12 @@ export const portfolioData = {
       ],
       githubUrl: "https://github.com/Prajwal-S-45/Dayflow---Human-Resource-Management-System-",
       liveUrl: null,
-      status: "Active Repository",
       mockupType: "hr",
       accentColor: "#00f0ff"
     },
     {
       id: "music-app",
       title: "Music-app — Real-Time Synchronized Streaming Platform",
-      category: "Full Stack",
-      categories: ["All", "Full Stack", "Frontend", "Backend"],
       featured: true,
       shortDescription: "A collaborative real-time audio streaming platform that synchronizes music playback, scrubbing, and room playlists across remote users.",
       problemSolved: "Enables seamless communal music listening across long distances without playback lag or audio desynchronization between participants.",
@@ -152,15 +166,12 @@ export const portfolioData = {
       ],
       githubUrl: "https://github.com/Prajwal-S-45/Music-app",
       liveUrl: null,
-      status: "Verified Open Source",
       mockupType: "music",
       accentColor: "#a855f7"
     },
     {
       id: "multi-vendor-ecommerce",
       title: "Multi-Vendor E-Commerce Platform",
-      category: "Backend",
-      categories: ["All", "Backend", "Full Stack"],
       featured: true,
       shortDescription: "A scalable marketplace engine providing independent merchant management, dynamic cart synchronization, and transactional order checkout.",
       problemSolved: "Solves multi-merchant inventory isolation, commission reconciliation, and concurrent stock deduction without race conditions in high-volume stores.",
@@ -174,15 +185,12 @@ export const portfolioData = {
       ],
       githubUrl: "https://github.com/Prajwal-S-45/Multi-Vendor-E-Commerce-Platform",
       liveUrl: null,
-      status: "Core Java Project",
       mockupType: "ecommerce",
       accentColor: "#f89820"
     },
     {
       id: "ai-architecture-review",
       title: "AI-Powered Architecture Review Assistant",
-      category: "AI / ML",
-      categories: ["All", "AI / ML", "Backend"],
       featured: false,
       shortDescription: "An intelligent developer tooling assistant evaluating distributed system designs, architectural diagrams, and scalability vulnerabilities.",
       problemSolved: "Automates tedious peer architecture audits by proactively spotting single points of failure, microservice anti-patterns, and unoptimized coupling before code deployment.",
@@ -196,20 +204,17 @@ export const portfolioData = {
       ],
       githubUrl: "https://github.com/Prajwal-S-45/AI-Powered-Architecture-Review-Assistant",
       liveUrl: null,
-      status: "AI Engineering",
       mockupType: "architecture",
       accentColor: "#38bdf8"
     },
     {
       id: "arbitrage-detection-engine",
       title: "AI-Powered Real-Time Arbitrage Detection Engine",
-      category: "AI / ML",
-      categories: ["All", "AI / ML", "Backend"],
       featured: false,
       shortDescription: "A high-frequency algorithmic detection engine that monitors live price feeds to detect cross-exchange triangular arbitrage opportunities.",
       problemSolved: "Discovers and evaluates spatial price differences across trading pairs in fractions of a second, factoring in network fees and slippage to find profitable opportunities.",
       architecture: "Node.js / JavaScript / WebSocket Stream Processing / Algorithmic Graph Solver",
-      tags: ["JavaScript", "Node.js", "WebSockets", "Data Pipelines", "Algorithms", "AI/ML"],
+      tags: ["JavaScript", "Node.js", "WebSockets", "Data Pipelines", "Algorithms"],
       keyFeatures: [
         "Low-latency streaming pipeline ingesting concurrent live market order book data",
         "Negative cycle detection and Bellman-Ford graph algorithms for triangular currency arbitrage",
@@ -218,20 +223,17 @@ export const portfolioData = {
       ],
       githubUrl: "https://github.com/Prajwal-S-45/AI-Powered-Real-Time-Arbitrage-Detection-Engine",
       liveUrl: null,
-      status: "Algorithmic Engine",
       mockupType: "arbitrage",
       accentColor: "#10b981"
     },
     {
       id: "climax-climate-intelligence",
       title: "ClimaX — AI-Powered Climate Intelligence for MSMEs",
-      category: "AI / ML",
-      categories: ["All", "AI / ML", "Full Stack", "Frontend"],
       featured: false,
       shortDescription: "An AI-powered sustainability analytics platform for MSMEs that translates utility bills and business metrics into actionable emissions and cost-reduction plans.",
       problemSolved: "Helps small enterprises identify clear, budget-friendly carbon and energy efficiency measures without hiring costly sustainability consultants.",
       architecture: "TypeScript / React / AI Analytics Engine / Data Visualization Dashboard",
-      tags: ["TypeScript", "React", "AI Analytics", "ESG Metrics", "Full Stack"],
+      tags: ["TypeScript", "React", "AI Analytics", "ESG Metrics"],
       keyFeatures: [
         "Automated utility billing ingestion and energy consumption pattern breakdown",
         "Algorithmic climate action recommendations tailored to enterprise budget constraints",
@@ -240,9 +242,27 @@ export const portfolioData = {
       ],
       githubUrl: "https://github.com/Prajwal-S-45/ClimaX-AI-Powered-Climate-Intelligence-for-MSMEs",
       liveUrl: null,
-      status: "Climate Intelligence",
       mockupType: "climax",
       accentColor: "#14b8a6"
+    },
+    {
+      id: "bulk-certificate-generator",
+      title: "Bulk Certificate Generator — FastAPI Backend",
+      featured: false,
+      shortDescription: "Production-oriented FastAPI backend for creating bulk PDF certificates asynchronously with Pydantic validation, bounded thread-pool workers, and per-certificate status tracking.",
+      problemSolved: "Prevents HTTP timeouts during large certificate batches while isolating individual generation failures so one bad record never stops other recipients.",
+      architecture: "Python / FastAPI / ReportLab PDF Engine / SQLite Relational Schema / ThreadPoolExecutor",
+      tags: ["Python", "FastAPI", "SQLite", "ReportLab", "Pydantic", "Pytest"],
+      keyFeatures: [
+        "Asynchronous 202 Accepted job creation endpoint backed by a bounded 4-worker ThreadPoolExecutor",
+        "Strict Pydantic validation for batch requests up to 10,000 recipients with unknown-field rejection",
+        "SQLite state tracking per certificate (queued, processing, completed, failed) and job-level progress reporting",
+        "ReportLab PDF certificate generation, individual PDF download endpoint, and automated Pytest API suite"
+      ],
+      githubUrl: "https://github.com/Prajwal-S-45/AEREO_Company_Assignment",
+      liveUrl: null,
+      mockupType: "backend",
+      accentColor: "#2563eb"
     }
   ],
 
@@ -277,7 +297,6 @@ export const portfolioData = {
       period: "2019 – 2021",
       location: "Karnataka, India",
       academicScore: "Aggregate: First Class with Distinction", // Editable in centralized data
-      status: "Completed",
       description: "Completed higher secondary education with a rigorous analytical focus on mathematics, logical reasoning, and physical sciences.",
       coursework: ["Mathematics", "Physics", "Chemistry", "Logical Reasoning"],
       highlights: [
@@ -290,56 +309,49 @@ export const portfolioData = {
     {
       step: "01",
       title: "Started Programming",
-      category: "Foundations",
       description: "Began my journey into computer science by mastering fundamental programming concepts, basic algorithms, and procedural problem-solving logic.",
       icon: "start"
     },
     {
       step: "02",
       title: "Learned Java & Programming Fundamentals",
-      category: "Core Language",
       description: "Dove deep into Object-Oriented Programming (OOP) with Java—mastering classes, encapsulation, inheritance, polymorphism, abstraction, and the Java Collections Framework.",
       icon: "java"
     },
     {
       step: "03",
       title: "Explored Web Development",
-      category: "Frontend",
       description: "Discovered the world of web technologies. Built responsive interfaces using semantic HTML5, modern CSS3 layouts (Flexbox/Grid), and asynchronous JavaScript (ES6+).",
       icon: "web"
     },
     {
       step: "04",
       title: "Developed Full-Stack Applications",
-      category: "Full Stack",
       description: "Connected interactive client-side frontends (React.js) with server-side runtimes (Node.js/Express and Java Servlets), mastering RESTful API design and JSON data exchange.",
       icon: "fullstack"
     },
     {
       step: "05",
       title: "Database Management & Relational Modeling",
-      category: "Databases",
       description: "Mastered relational database management systems using MySQL. Engineered normalized schemas, enforced foreign key constraints, and wrote optimized multi-table SQL queries.",
       icon: "database"
     },
     {
       step: "06",
       title: "Worked on Practical Projects",
-      category: "Applied Engineering",
       description: "Applied full-stack knowledge to build real-world applications including Dayflow HRMS, a real-time synchronized music streaming app with WebSockets, and a multi-vendor marketplace.",
       icon: "projects"
     },
     {
       step: "07",
       title: "Practiced Coding Problems",
+      description: "Consistently practice Data Structures and Algorithms on LeetCode and HackerRank, focusing on Arrays, Strings, HashMaps, Linked Lists, Trees, and algorithmic efficiency.",
       category: "Problem Solving",
-      description: "Consistently practice Data Structures and Algorithms on LeetCode, focusing on Arrays, Strings, HashMaps, Linked Lists, Trees, and algorithmic efficiency.",
       icon: "dsa"
     },
     {
       step: "08",
       title: "Continued Learning Software Development",
-      category: "Continuous Growth",
       description: "Continuously deepening my expertise in enterprise backend architectures, clean code principles, system design, and emerging industry technologies.",
       icon: "growth"
     }
