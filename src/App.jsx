@@ -8,6 +8,7 @@ import SectionRail from './components/SectionRail';
 import Header from './components/Header';
 import ResumeModal from './components/ResumeModal';
 import Hero from './sections/Hero';
+import UnderTheHood from './sections/UnderTheHood';
 import Work from './sections/Work';
 import Toolbox from './sections/Toolbox';
 import Path from './sections/Path';

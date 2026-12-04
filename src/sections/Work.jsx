@@ -27,16 +27,16 @@ export default function Work() {
           {visibleProjects.map((p, i) => (
             <li key={p.id} className="stack-item" style={{ '--i': i, '--accent': p.accentColor }}>
               <article className="stack-card" data-fx data-cursor="Open">
-                <div className="stack-visual" aria-hidden="true">
-                  <div className="mock">
-                    <span className="mock-top"><i /><i /><i /></span>
-                    <span className="mock-line mock-line-1" />
-                    <span className="mock-line mock-line-2" />
-                    <div className="mock-chart">
-                      {bars.map((h, k) => (
-                        <i key={k} style={{ '--h': `${h}%`, '--k': k }} />
-                      ))}
-                    </div>
+                <div className="stack-visual">
+                  <div className="shot">
+                    <img
+                      src={`/projects/${p.id}.webp`}
+                      alt={`Illustrative web interface for ${p.title}`}
+                      width="1100"
+                      height="688"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 </div>
                 <div className="stack-info">

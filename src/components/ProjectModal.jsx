@@ -38,6 +38,14 @@ export default function ProjectModal({ project, onClose }) {
           <button type="button" className="modal-close" onClick={() => ref.current.close()}>
             Close
           </button>
+          <img
+            className="modal-shot"
+            src={`/projects/${project.id}.webp`}
+            alt={`Illustrative web interface for ${project.title}`}
+            width="1100"
+            height="688"
+          />
+          <p className="modal-kind">{project.category}</p>
           <h3 id="modal-title" className="modal-title">{project.title}</h3>
           <p className="modal-summary">{project.shortDescription}</p>
           <h4>The problem</h4>

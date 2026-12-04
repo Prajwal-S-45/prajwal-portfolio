@@ -8,7 +8,7 @@ const steps = portfolioData.journey.slice(0, 7);
 
 export default function Path() {
   const { codingProfiles } = portfolioData;
-  const practice = codingProfiles.filter((p) => ['LeetCode', 'HackerRank'].includes(p.platform));
+  const practice = codingProfiles.filter((p) => p.platform === 'LeetCode');
 
   return (
     <section id="path" className="section">
