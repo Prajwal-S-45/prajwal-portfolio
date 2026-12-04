@@ -1,5 +1,4 @@
 import React from 'react';
-import RequestTrace from '../components/RequestTrace';
 import Typewriter from '../components/Typewriter';
 import Counter from '../components/Counter';
 import Marquee from '../components/Marquee';
@@ -48,6 +47,7 @@ export default function Hero() {
             <Counter to={codingProfiles.length} label="coding profiles" />
           </div>
         </div>
+
         <div className="hero-visual">
           <span className="orbit orbit-1" aria-hidden="true" />
           <span className="orbit orbit-2" aria-hidden="true" />
@@ -55,7 +55,24 @@ export default function Hero() {
           <span className="chip chip-b" aria-hidden="true">React</span>
           <span className="chip chip-c" aria-hidden="true">MySQL</span>
           <span className="chip chip-d" aria-hidden="true">Spring Boot</span>
-          <RequestTrace />
+          <figure className="portrait" data-fx data-tilt>
+            <span className="hud hud-tl" aria-hidden="true" />
+            <span className="hud hud-tr" aria-hidden="true" />
+            <span className="hud hud-bl" aria-hidden="true" />
+            <span className="hud hud-br" aria-hidden="true" />
+            <img
+              src="/prajwal.webp"
+              alt="Portrait of Prajwal S A"
+              width="960"
+              height="960"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <figcaption className="portrait-tag">
+              <span className="portrait-dot" aria-hidden="true" />
+              Prajwal S A, Bengaluru
+            </figcaption>
+          </figure>
         </div>
       </div>
       <Marquee items={techStack.map((t) => t.name)} />
