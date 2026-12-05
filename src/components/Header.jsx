@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import useActiveSection from '../hooks/useActiveSection';
 
 const links = [
+  { id: 'about', label: 'About' },
   { id: 'work', label: 'Projects' },
   { id: 'toolbox', label: 'Toolbox' },
   { id: 'path', label: 'Path' },
@@ -37,7 +38,7 @@ export default function Header({ onOpenResume, page }) {
         <nav aria-label="Main">
           <ul className="nav-list">
             {links.map((l) => (
-              <li key={l.id} className={l.id === 'toolbox' ? 'nav-optional' : undefined}>
+              <li key={l.id} className={l.id === 'toolbox' || l.id === 'about' ? 'nav-optional' : undefined}>
                 <a
                   href={`#${l.id}`}
                   aria-current={

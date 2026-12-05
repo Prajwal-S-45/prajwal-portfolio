@@ -3,6 +3,7 @@ import useActiveSection from '../hooks/useActiveSection';
 
 const sections = [
   { id: 'top', label: 'Intro' },
+  { id: 'about', label: 'About' },
   { id: 'work', label: 'Projects' },
   { id: 'toolbox', label: 'Toolbox' },
   { id: 'path', label: 'Path' },
