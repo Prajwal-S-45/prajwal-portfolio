@@ -2049,17 +2049,14 @@ html.has-cursor .resume-frame {
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--brand);
-  color: var(--ink-mark, #fff);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: -0.02em;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid rgba(20, 20, 43, 0.1);
 }
-.tech-mark-lg { width: 60px; height: 60px; border-radius: 18px; font-size: 1.15rem; }
+.tech-mark img { width: 60%; height: 60%; object-fit: contain; }
+.tech-mark-lg { width: 64px; height: 64px; border-radius: 18px; }
 .tech-detail {
   display: flex;
   align-items: center;

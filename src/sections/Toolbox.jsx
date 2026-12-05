@@ -3,12 +3,6 @@ import Reveal from '../components/Reveal';
 import Scramble from '../components/Scramble';
 import { stackLayers } from '../data/stack';
 
-// Dark text on light brand colours (yellow, cyan), white text otherwise.
-const markInk = (hex) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#14142b' : '#fff';
-};
-
 // Layers read like an app: frontend on top, tools underneath. Pick a layer, then a
 // technology to see what it is used for.
 export default function Toolbox() {
@@ -67,7 +61,7 @@ export default function Toolbox() {
             <p className="stack-line">{layer.line}</p>
             <ul className="tech-grid" key={layer.id}>
               {layer.tech.map((t, i) => (
-                <li key={t.name} style={{ '--i': i, '--brand': t.color, '--ink-mark': markInk(t.color) }}>
+                <li key={t.name} style={{ '--i': i, '--brand': t.color }}>
                   <button
                     type="button"
                     className="tech-tile"
@@ -76,14 +70,14 @@ export default function Toolbox() {
                     onMouseEnter={() => setTechName(t.name)}
                     onFocus={() => setTechName(t.name)}
                   >
-                    <span className="tech-mark">{t.mark}</span>
+                    <span className="tech-mark"><img src={`/logos/${t.logo}.svg`} alt="" width="28" height="28" loading="lazy" /></span>
                     <span className="tech-name">{t.name}</span>
                   </button>
                 </li>
               ))}
             </ul>
-            <div className="tech-detail" style={{ '--brand': tech.color, '--ink-mark': markInk(tech.color) }} aria-live="polite">
-              <span className="tech-mark tech-mark-lg">{tech.mark}</span>
+            <div className="tech-detail" style={{ '--brand': tech.color }} aria-live="polite">
+              <span className="tech-mark tech-mark-lg"><img src={`/logos/${tech.logo}.svg`} alt="" width="40" height="40" /></span>
               <div>
                 <h3>{tech.name}</h3>
                 <p>{tech.note}</p>
