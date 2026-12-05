@@ -4,7 +4,7 @@ import useActiveSection from '../hooks/useActiveSection';
 const links = [
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Projects' },
-  { id: 'toolbox', label: 'Toolbox' },
+  { id: 'toolbox', label: 'Stack' },
   { id: 'path', label: 'Path' },
   { id: 'contact', label: 'Contact' }
 ];
