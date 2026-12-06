@@ -113,25 +113,6 @@ export const portfolioData = {
 
   projects: [
     {
-      id: "deforestnet",
-      title: "DeforestNet — AI-Based Deforestation Detection",
-      featured: true,
-      shortDescription: "Satellite-based 6-class deforestation detection system using fused Sentinel-1 SAR and Sentinel-2 optical imagery with real-time alerting and an interactive monitoring map.",
-      problemSolved: "Enables continuous forest monitoring even through dense cloud cover and classifies six deforestation causes (logging, mining, fire, agriculture, infrastructure, forest) with automated field-officer alerts.",
-      architecture: "Python / PyTorch U-Net (ResNet-34, 24.4M params) / Flask REST API (37 endpoints) / SQLite / Leaflet.js",
-      tags: ["Python", "PyTorch", "U-Net", "Flask", "SQLite", "Leaflet.js", "GradCAM"],
-      keyFeatures: [
-        "11-band Sentinel-1 SAR and Sentinel-2 optical fusion pipeline with 6-class segmentation using a 24.4M-parameter U-Net (ResNet-34 encoder)",
-        "GradCAM visual explainability heatmaps highlighting model predictions for regulatory and audit transparency",
-        "Automated severity-based alert manager with SQLite persistence, officer auto-assignment, and 3-tier notifications (FCM, Telegram Bot, Gmail SMTP)",
-        "6-page monitoring dashboard with Chart.js analytics, interactive Leaflet alert map, and a 37-endpoint Flask REST API"
-      ],
-      githubUrl: "https://github.com/Prajwal-S-45/DeforestNet",
-      liveUrl: "https://deforestnet.onrender.com",
-      mockupType: "ai",
-      accentColor: "#16a34a"
-    },
-    {
       id: "dayflow-hrms",
       title: "Dayflow — Human Resource Management System",
       featured: true,
@@ -149,6 +130,25 @@ export const portfolioData = {
       liveUrl: null,
       mockupType: "hr",
       accentColor: "#00f0ff"
+    },
+    {
+      id: "deforestnet",
+      title: "DeforestNet — AI-Based Deforestation Detection",
+      featured: true,
+      shortDescription: "Satellite-based 6-class deforestation detection system using fused Sentinel-1 SAR and Sentinel-2 optical imagery with real-time alerting and an interactive monitoring map.",
+      problemSolved: "Enables continuous forest monitoring even through dense cloud cover and classifies six deforestation causes (logging, mining, fire, agriculture, infrastructure, forest) with automated field-officer alerts.",
+      architecture: "Python / PyTorch U-Net (ResNet-34, 24.4M params) / Flask REST API (37 endpoints) / SQLite / Leaflet.js",
+      tags: ["Python", "PyTorch", "U-Net", "Flask", "SQLite", "Leaflet.js", "GradCAM"],
+      keyFeatures: [
+        "11-band Sentinel-1 SAR and Sentinel-2 optical fusion pipeline with 6-class segmentation using a 24.4M-parameter U-Net (ResNet-34 encoder)",
+        "GradCAM visual explainability heatmaps highlighting model predictions for regulatory and audit transparency",
+        "Automated severity-based alert manager with SQLite persistence, officer auto-assignment, and 3-tier notifications (FCM, Telegram Bot, Gmail SMTP)",
+        "6-page monitoring dashboard with Chart.js analytics, interactive Leaflet alert map, and a 37-endpoint Flask REST API"
+      ],
+      githubUrl: "https://github.com/Prajwal-S-45/DeforestNet",
+      liveUrl: "https://deforestnet.onrender.com",
+      mockupType: "ai",
+      accentColor: "#16a34a"
     },
     {
       id: "music-app",
@@ -170,47 +170,9 @@ export const portfolioData = {
       accentColor: "#a855f7"
     },
     {
-      id: "multi-vendor-ecommerce",
-      title: "Multi-Vendor E-Commerce Platform",
-      featured: true,
-      shortDescription: "A scalable marketplace engine providing independent merchant management, dynamic cart synchronization, and transactional order checkout.",
-      problemSolved: "Solves multi-merchant inventory isolation, commission reconciliation, and concurrent stock deduction without race conditions in high-volume stores.",
-      architecture: "Java / Spring MVC Architecture / MySQL Relational Database / RESTful API",
-      tags: ["Java", "Spring Boot", "MySQL", "REST APIs", "JDBC", "ACID Transactions"],
-      keyFeatures: [
-        "Merchant isolation architecture allowing independent store vendors to manage catalog pricing and stock",
-        "Relational database schema with foreign key constraints, indexes, and ACID transaction safety",
-        "Customer cart calculations with discount rules, tax estimations, and simulated checkout pipelines",
-        "Comprehensive administrative dashboard for vendor approvals and category hierarchy management"
-      ],
-      githubUrl: "https://github.com/Prajwal-S-45/Multi-Vendor-E-Commerce-Platform",
-      liveUrl: null,
-      mockupType: "ecommerce",
-      accentColor: "#f89820"
-    },
-    {
-      id: "ai-architecture-review",
-      title: "AI-Powered Architecture Review Assistant",
-      featured: false,
-      shortDescription: "An intelligent developer tooling assistant evaluating distributed system designs, architectural diagrams, and scalability vulnerabilities.",
-      problemSolved: "Automates tedious peer architecture audits by proactively spotting single points of failure, microservice anti-patterns, and unoptimized coupling before code deployment.",
-      architecture: "JavaScript / Node.js / Generative LLM Prompts / System Design Parser",
-      tags: ["JavaScript", "Node.js", "AI/LLM Integration", "System Architecture", "REST APIs"],
-      keyFeatures: [
-        "Automated parsing of architecture specifications and structural component diagrams",
-        "Identification of single points of failure, network bottlenecks, and database read/write limits",
-        "Contextual optimization suggestions referencing cloud-native best practices (12-factor apps, CQRS)",
-        "Structured glassmorphic report generation with severity rankings and mitigation guides"
-      ],
-      githubUrl: "https://github.com/Prajwal-S-45/AI-Powered-Architecture-Review-Assistant",
-      liveUrl: null,
-      mockupType: "architecture",
-      accentColor: "#38bdf8"
-    },
-    {
       id: "arbitrage-detection-engine",
       title: "AI-Powered Real-Time Arbitrage Detection Engine",
-      featured: false,
+      featured: true,
       shortDescription: "A high-frequency algorithmic detection engine that monitors live price feeds to detect cross-exchange triangular arbitrage opportunities.",
       problemSolved: "Discovers and evaluates spatial price differences across trading pairs in fractions of a second, factoring in network fees and slippage to find profitable opportunities.",
       architecture: "Node.js / JavaScript / WebSocket Stream Processing / Algorithmic Graph Solver",
@@ -229,7 +191,7 @@ export const portfolioData = {
     {
       id: "climax-climate-intelligence",
       title: "ClimaX — AI-Powered Climate Intelligence for MSMEs",
-      featured: false,
+      featured: true,
       shortDescription: "An AI-powered sustainability analytics platform for MSMEs that translates utility bills and business metrics into actionable emissions and cost-reduction plans.",
       problemSolved: "Helps small enterprises identify clear, budget-friendly carbon and energy efficiency measures without hiring costly sustainability consultants.",
       architecture: "TypeScript / React / AI Analytics Engine / Data Visualization Dashboard",
@@ -263,7 +225,46 @@ export const portfolioData = {
       liveUrl: null,
       mockupType: "backend",
       accentColor: "#2563eb"
+    },
+    {
+      id: "ai-architecture-review",
+      title: "AI-Powered Architecture Review Assistant",
+      featured: false,
+      shortDescription: "An intelligent developer tooling assistant evaluating distributed system designs, architectural diagrams, and scalability vulnerabilities.",
+      problemSolved: "Automates tedious peer architecture audits by proactively spotting single points of failure, microservice anti-patterns, and unoptimized coupling before code deployment.",
+      architecture: "JavaScript / Node.js / Generative LLM Prompts / System Design Parser",
+      tags: ["JavaScript", "Node.js", "AI/LLM Integration", "System Architecture", "REST APIs"],
+      keyFeatures: [
+        "Automated parsing of architecture specifications and structural component diagrams",
+        "Identification of single points of failure, network bottlenecks, and database read/write limits",
+        "Contextual optimization suggestions referencing cloud-native best practices (12-factor apps, CQRS)",
+        "Structured glassmorphic report generation with severity rankings and mitigation guides"
+      ],
+      githubUrl: "https://github.com/Prajwal-S-45/AI-Powered-Architecture-Review-Assistant",
+      liveUrl: null,
+      mockupType: "architecture",
+      accentColor: "#38bdf8"
+    },
+    {
+      id: "multi-vendor-ecommerce",
+      title: "Multi-Vendor E-Commerce Platform",
+      featured: false,
+      shortDescription: "A scalable marketplace engine providing independent merchant management, dynamic cart synchronization, and transactional order checkout.",
+      problemSolved: "Solves multi-merchant inventory isolation, commission reconciliation, and concurrent stock deduction without race conditions in high-volume stores.",
+      architecture: "Java / Spring MVC Architecture / MySQL Relational Database / RESTful API",
+      tags: ["Java", "Spring Boot", "MySQL", "REST APIs", "JDBC", "ACID Transactions"],
+      keyFeatures: [
+        "Merchant isolation architecture allowing independent store vendors to manage catalog pricing and stock",
+        "Relational database schema with foreign key constraints, indexes, and ACID transaction safety",
+        "Customer cart calculations with discount rules, tax estimations, and simulated checkout pipelines",
+        "Comprehensive administrative dashboard for vendor approvals and category hierarchy management"
+      ],
+      githubUrl: "https://github.com/Prajwal-S-45/Multi-Vendor-E-Commerce-Platform",
+      liveUrl: null,
+      mockupType: "ecommerce",
+      accentColor: "#f89820"
     }
+
   ],
 
   education: [
