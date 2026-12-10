@@ -3,8 +3,6 @@ import Scramble from '../components/Scramble';
 import ProjectModal from '../components/ProjectModal';
 import { portfolioData } from '../data/portfolioData';
 
-const bars = [38, 62, 46, 80, 58, 92, 70];
-
 // Complete standalone page listing every project (including the 5 shown on the landing page).
 export default function ProjectsPage() {
   const { projects } = portfolioData;
@@ -37,16 +35,16 @@ export default function ProjectsPage() {
           {projects.map((p) => (
             <li key={p.id} className="all-project-item" style={{ '--accent': p.accentColor }}>
               <article className="all-project-card" data-fx data-cursor="Open">
-                <div className="stack-visual all-project-visual" aria-hidden="true">
-                  <div className="mock">
-                    <span className="mock-top"><i /><i /><i /></span>
-                    <span className="mock-line mock-line-1" />
-                    <span className="mock-line mock-line-2" />
-                    <div className="mock-chart">
-                      {bars.map((h, k) => (
-                        <i key={k} style={{ '--h': `${h}%`, '--k': k }} />
-                      ))}
-                    </div>
+                <div className="stack-visual all-project-visual">
+                  <div className="shot">
+                    <img
+                      src={`/projects/${p.id}.webp`}
+                      alt={`Illustrative web interface for ${p.title}`}
+                      width="1100"
+                      height="688"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 </div>
                 <div className="all-project-info">
