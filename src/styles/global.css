@@ -1690,8 +1690,14 @@ html.cursor-paused .cursor {
   outline: 3px solid var(--violet);
   outline-offset: 3px;
 }
-.all-project-card:hover .mock {
-  transform: translateY(-6px) rotate(-1.5deg);
+/* Same-size screenshots, so cards line up even when an image has a different shape */
+.all-project-visual .shot img {
+  aspect-ratio: 1100 / 688;
+  object-fit: cover;
+  object-position: top;
+}
+.all-project-card:hover .shot {
+  transform: perspective(900px) rotateY(0deg) rotateX(0deg) translateY(-6px) scale(1.02);
 }
 .all-project-card:hover .stack-cta::after {
   width: 48px;
